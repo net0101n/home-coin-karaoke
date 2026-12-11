@@ -46,43 +46,43 @@
     { id: 'cGIqKQj6KIs', t: '사랑인가 봐', a: '멜로망스', g: '10s', sec: 189, ch: '은성 반주기', m: ['ballad', 'love'] },
 
     /* 20대 */
-    { id: 'GpLpwOcdb3o', t: '밤편지', a: '아이유', g: '20s', sec: 253, ch: 'MR. Acoustic', m: ['ballad', 'female'] },
-    { id: '4WkAVZ_ZsYM', t: '좋은 날', a: '아이유', g: '20s', sec: 236, ch: '어깨너머 통기타', m: ['female', 'party'] },
-    { id: 'fffhc7JAYvE', t: '너의 모든 순간', a: '성시경', g: '20s', sec: 241, ch: '진짜 반주 올려요', m: ['ballad', 'love'] },
-    { id: 'S2EIX7hGxNc', t: '모든 날, 모든 순간', a: '폴킴', g: '20s', sec: 215, ch: '어깨너머 통기타', m: ['love', 'ballad'] },
-    { id: '3i9Va1OPChM', t: '주저하는 연인들을 위해', a: '잔나비', g: '20s', sec: 265, ch: '진짜 반주 올려요', m: ['ballad', 'female'] },
-    { id: 'jtspgzwwlI0', t: '사건의 지평선', a: '윤하', g: '20s', sec: 301, ch: '진짜 반주 올려요', m: ['ballad', 'female'] },
-    { id: 'Q1PMjjeYnlg', t: '선물', a: '멜로망스', g: '20s', sec: 261, ch: '진짜 반주 올려요', m: ['love', 'ballad'] },
+    { id: 'GpLpwOcdb3o', t: '밤편지', a: '아이유', g: '20s', sec: 253, ch: 'MR. Acoustic', m: ['ballad', 'female'], alt: ['p8zZdl5mKug'] },
+    { id: '4WkAVZ_ZsYM', t: '좋은 날', a: '아이유', g: '20s', sec: 236, ch: '어깨너머 통기타', m: ['female', 'party'], alt: ['ccqycCN5JTI'] },
+    { id: 'fffhc7JAYvE', t: '너의 모든 순간', a: '성시경', g: '20s', sec: 241, ch: '진짜 반주 올려요', m: ['ballad', 'love'], alt: ['Ja4cIsLZ8YI'] },
+    { id: 'S2EIX7hGxNc', t: '모든 날, 모든 순간', a: '폴킴', g: '20s', sec: 215, ch: '어깨너머 통기타', m: ['love', 'ballad'], alt: ['ZQXq4Kv5ppQ'] },
+    { id: '3i9Va1OPChM', t: '주저하는 연인들을 위해', a: '잔나비', g: '20s', sec: 265, ch: '진짜 반주 올려요', m: ['ballad', 'female'], alt: ['eo9lV1mb7CU'] },
+    { id: 'jtspgzwwlI0', t: '사건의 지평선', a: '윤하', g: '20s', sec: 301, ch: '진짜 반주 올려요', m: ['ballad', 'female'], alt: ['buXuKj0qmtM'] },
+    { id: 'Q1PMjjeYnlg', t: '선물', a: '멜로망스', g: '20s', sec: 261, ch: '진짜 반주 올려요', m: ['love', 'ballad'], alt: ['2Y7EbvijtcE'] },
     { id: 'FebQCsS0I44', t: '양화대교', a: '자이언티', g: '20s', sec: 243, ch: '라라노래방', m: ['ballad'] },
-    { id: 'v_9jE9dbbBk', t: '취중고백', a: '김민석', g: '20s', sec: 229, ch: '진짜 반주 올려요', m: ['love', 'ballad'] },
+    { id: 'v_9jE9dbbBk', t: '취중고백', a: '김민석', g: '20s', sec: 229, ch: '진짜 반주 올려요', m: ['love', 'ballad'], alt: ['5C4r7SDw0Jg'] },
     { id: 'f1HYdZfImOU', t: 'Love Lee', a: 'AKMU', g: '20s', sec: 180, ch: 'Lirisoo', m: ['party', 'female'] },
-    { id: 'OtSaoSOhdxI', t: '한숨', a: '이하이', g: '20s', sec: 295, ch: '어깨너머 통기타', m: ['ballad', 'female'] },
-    { id: 'nbfcMUasAw0', t: '비도 오고 그래서', a: '헤이즈', g: '20s', sec: 221, ch: '싱잇 Singit', m: ['ballad', 'love', 'female'] },
-    { id: 'qLF_80fx7Kw', t: 'Square (2017)', a: '백예린', g: '20s', sec: 263, ch: '어송포유', m: ['female', 'ballad'] },
-    { id: 'ugJwr-prZHw', t: '사계', a: '태연', g: '20s', sec: 201, ch: '어라한', m: ['female', 'ballad'] },
-    { id: 'x8xuS0k85TE', t: 'ANTIFRAGILE', a: 'LE SSERAFIM', g: '20s', sec: 205, ch: 'Made Instrumental', m: ['party', 'female'] },
-    { id: 'VNVya9sWMGo', t: 'TOMBOY', a: '(여자)아이들', g: '20s', sec: 197, ch: 'KPOP INSTRUMENTALS', m: ['party', 'female'] },
-    { id: '6ogr3gHpfAk', t: '오늘 헤어졌어요', a: '윤하', g: '20s', sec: 258, ch: '어깨너머 통기타', m: ['ballad', 'female'] },
-    { id: 'W09RHlHP6q0', t: 'Super Shy', a: 'NewJeans', g: '20s', sec: 175, ch: 'Made Instrumental', m: ['party', 'female'] },
-    { id: 'lHIcn8isZrA', t: '오랜 날 오랜 밤', a: 'AKMU', g: '20s', sec: 285, ch: '어깨너머 통기타', m: ['ballad', 'female'] },
+    { id: 'OtSaoSOhdxI', t: '한숨', a: '이하이', g: '20s', sec: 295, ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['eiPqgzfvF4I'] },
+    { id: 'nbfcMUasAw0', t: '비도 오고 그래서', a: '헤이즈', g: '20s', sec: 221, ch: '싱잇 Singit', m: ['ballad', 'love', 'female'], alt: ['6BVWj-LfAks'] },
+    { id: 'qLF_80fx7Kw', t: 'Square (2017)', a: '백예린', g: '20s', sec: 263, ch: '어송포유', m: ['female', 'ballad'], alt: ['LjwxsxPyeGw'] },
+    { id: 'ugJwr-prZHw', t: '사계', a: '태연', g: '20s', sec: 201, ch: '어라한', m: ['female', 'ballad'], alt: ['pn4pTNDT_Ns'] },
+    { id: 'x8xuS0k85TE', t: 'ANTIFRAGILE', a: 'LE SSERAFIM', g: '20s', sec: 205, ch: 'Made Instrumental', m: ['party', 'female'], alt: ['_GUw7_z7MdY'] },
+    { id: 'VNVya9sWMGo', t: 'TOMBOY', a: '(여자)아이들', g: '20s', sec: 197, ch: 'KPOP INSTRUMENTALS', m: ['party', 'female'], alt: ['k6JEWJA24Tk'] },
+    { id: '6ogr3gHpfAk', t: '오늘 헤어졌어요', a: '윤하', g: '20s', sec: 258, ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['enDM1kuFfmE'] },
+    { id: 'W09RHlHP6q0', t: 'Super Shy', a: 'NewJeans', g: '20s', sec: 175, ch: 'Made Instrumental', m: ['party', 'female'], alt: ['fG7cceDfPQA'] },
+    { id: 'lHIcn8isZrA', t: '오랜 날 오랜 밤', a: 'AKMU', g: '20s', sec: 285, ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['aJl-_voCAwM'] },
     { id: 'izdJuupft_0', t: '팔레트', a: '아이유', g: '20s', sec: 220, ch: 'Yonji Vinsumōku', m: ['female'] },
 
     /* 30대 */
-    { id: 'Eg-HVY6pQBk', t: '벚꽃 엔딩', a: '버스커버스커', g: '30s', sec: 257, ch: '어깨너머 통기타', m: ['memory', 'party'] },
+    { id: 'Eg-HVY6pQBk', t: '벚꽃 엔딩', a: '버스커버스커', g: '30s', sec: 257, ch: '어깨너머 통기타', m: ['memory', 'party'], alt: ['uoEMFBTZXFA'] },
     { id: 'Fbr4W5GE_qM', t: '너에게 난, 나에게 넌', a: '자전거 탄 풍경', g: '30s', sec: 231, ch: '어깨너머 통기타', m: ['memory'] },
     { id: 'gt-HD0avICQ', t: '기억의 습작', a: '전람회', g: '30s', sec: 333, ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
     { id: 'qhaY-LMjRHY', t: '좋은 사람', a: '토이', g: '30s', sec: 272, ch: '은성 반주기', m: ['love', 'ballad'] },
     { id: 'OYRXEu03osA', t: '나는 나비', a: 'YB', g: '30s', sec: 215, ch: 'RockCrabSinabro', m: ['party'] },
     { id: '49D_hVpQh8w', t: '거리에서', a: '성시경', g: '30s', sec: 279, ch: '시현이', m: ['ballad', 'love'] },
     { id: 'm9hAqpMAIdM', t: '여행을 떠나요', a: '조용필', g: '30s', sec: 209, ch: '은성 반주기', m: ['memory', 'party'] },
-    { id: 'CazxTstnZ9k', t: '사랑했나봐', a: '윤도현', g: '30s', sec: 242, ch: '어깨너머 통기타', m: ['ballad', 'love'] },
+    { id: 'CazxTstnZ9k', t: '사랑했나봐', a: '윤도현', g: '30s', sec: 242, ch: '어깨너머 통기타', m: ['ballad', 'love'], alt: ['ILWImsB6SeE'] },
     { id: '9PUB6WqZugY', t: '비와 당신', a: '박중훈', g: '30s', sec: 228, ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
     { id: 'pm7KUBTAuGo', t: '날씨의 요정', a: '신인류', g: '30s', sec: 227, ch: '이 바보야', m: ['ballad'] },
     { id: 'ImpdSYQpshM', t: '두사람', a: '성시경', g: '30s', sec: 258, ch: 'MR', m: ['love', 'ballad'] },
-    { id: 'XncGHCau54U', t: '희재', a: '성시경', g: '30s', sec: 281, ch: 'Release - Topic', m: ['ballad', 'love'] },
+    { id: 'XncGHCau54U', t: '희재', a: '성시경', g: '30s', sec: 281, ch: 'Release - Topic', m: ['ballad', 'love'], alt: ['N2vufhC9uak'] },
 
     /* 40대 */
-    { id: '7DtGGZP96RE', t: '서른 즈음에', a: '김광석', g: '40s', sec: 284, ch: 'RockCrabSinabro', m: ['memory', 'ballad'] },
+    { id: '7DtGGZP96RE', t: '서른 즈음에', a: '김광석', g: '40s', sec: 284, ch: 'RockCrabSinabro', m: ['memory', 'ballad'], alt: ['LqZLO-X23Qg'] },
     { id: 'jlosNKIupHs', t: '사랑했지만', a: '김광석', g: '40s', sec: 279, ch: '어깨너머 통기타', m: ['ballad', 'memory'] },
     { id: 'o23VIAZK5a8', t: '광화문 연가', a: '이문세', g: '40s', sec: 226, ch: '어깨너머 통기타', m: ['memory'] },
     { id: 'hX6mbx91hMQ', t: '붉은 노을', a: '이문세', g: '40s', sec: 221, ch: '어깨너머 통기타', m: ['memory'] },
@@ -94,7 +94,7 @@
     { id: 'waWA2S5g9Ew', t: '제발', a: '들국화', g: '40s', sec: 268, ch: '은성 반주기', m: ['memory'] },
     { id: '_QU9lZuPqqY', t: '아침 이슬', a: '양희은', g: '40s', sec: 217, ch: '어깨너머 통기타', m: ['memory'] },
     { id: 'FFSz49J7dss', t: '너를 위해', a: '임재범', g: '40s', sec: 245, ch: '임재범 Official', m: ['memory', 'ballad'] },
-    { id: 'YVZ4na-3ON8', t: '한잔 더', a: '바비킴', g: '40s', sec: 228, ch: '은성 반주기', m: ['party', 'memory'] },
+    { id: 'YVZ4na-3ON8', t: '한잔 더', a: '바비킴', g: '40s', sec: 228, ch: '은성 반주기', m: ['party', 'memory'], alt: ['mJ6xHJCuCK8'] },
 
     /* 50대 이상 */
     { id: 'LZI_qrFb3Vo', t: '동반자', a: '태진아', g: '50s', sec: 187, ch: 'Tae Jin A - Topic', m: ['memory'] },
@@ -136,7 +136,7 @@
   var K = {
     cur: 'ck.current', queue: 'ck.queue', hist: 'ck.history', credit: 'ck.credit',
     off: 'ck.lyrOffset', size: 'ck.lyrSize', custom: 'ck.lyrCustom', group: 'ck.group',
-    theme: 'hk.theme', vol: 'hk.vol', adAuto: 'hk.adAuto', bg: 'hk.bg', install: 'ck.installOff'
+    theme: 'hk.theme', vol: 'hk.vol', adAuto: 'hk.adAuto', adMem: 'hk.adMem', bg: 'hk.bg', install: 'ck.installOff'
   };
 
   /* =========================================================
@@ -210,12 +210,14 @@
     mood: 'all',
     theme: read(K.theme, 'dark'),
     bg: read(K.bg, 'video'),
-    adAuto: read(K.adAuto, false),
+    adAuto: read(K.adAuto, true),
+    adMem: read(K.adMem, {}),
     vol: read(K.vol, 80)
   };
   if (!Array.isArray(st.queue)) st.queue = [];
   if (!Array.isArray(st.history)) st.history = [];
   if (!st.custom || typeof st.custom !== 'object' || Array.isArray(st.custom)) st.custom = {};
+  if (!st.adMem || typeof st.adMem !== 'object' || Array.isArray(st.adMem)) st.adMem = {};
   if (!AGES.some(function (a) { return a.k === st.group; })) st.group = 'all';
 
   function save() {
@@ -224,6 +226,21 @@
   }
 
   function songById(id) { for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i]; return null; }
+  function nowId() { return (st.current && (st.current.baseId || st.current.id)) || ''; }
+  function altList(s) {
+    if (!s) return [];
+    var base = songById(s.baseId || s.id);
+    var list = (s.alt && s.alt.length ? s.alt : (base && base.alt)) || [];
+    return list.slice();
+  }
+  function adCount(id) { var m = st.adMem[id]; return m && m.n ? m.n : 0; }
+  function markAd(id) {
+    if (!id) return;
+    var m = st.adMem[id] || { n: 0 };
+    m.n++; m.t = Date.now();
+    st.adMem[id] = m;
+    write(K.adMem, st.adMem);
+  }
 
   /* =========================================================
      3. 뷰 전환
@@ -289,7 +306,7 @@
     $('#listTitle').textContent = q ? '‘' + q + '’ 검색 결과' : (mood.k === 'all' ? (st.group === 'all' ? '큐레이션' : age.label + ' 인기곡') : mood.label);
     $('#listCount').textContent = items.length + '곡';
     $('#songs').innerHTML = items.length ? items.map(function (s) {
-      var now = st.current && st.current.id === s.id;
+      var now = !!st.current && nowId() === s.id;
       return '<li class="song' + (now ? ' now' : '') + '" data-id="' + s.id + '">' +
         '<span class="art"><img loading="lazy" src="' + thumb(s.id) + '" alt="">' +
           '<span class="eq"><i></i><i></i><i></i></span></span>' +
@@ -313,14 +330,14 @@
 
   function updateNowMarkers() {
     $$('#songs .song').forEach(function (li) {
-      li.classList.toggle('now', !!(st.current && st.current.id === li.getAttribute('data-id')));
+      li.classList.toggle('now', !!st.current && nowId() === li.getAttribute('data-id'));
     });
   }
 
   /* =========================================================
      5. 예약 · 기록
      ========================================================= */
-  function queueItem(s) { return { id: s.id, title: s.t || s.title, artist: s.a || s.artist || '', dur: s.sec ? fmt(s.sec) : (s.dur || ''), sec: s.sec || 0, ch: s.ch || '', uid: uid() }; }
+  function queueItem(s) { return { id: s.id, baseId: s.baseId || s.id, alt: altList(s), title: s.t || s.title, artist: s.a || s.artist || '', dur: s.sec ? fmt(s.sec) : (s.dur || ''), sec: s.sec || 0, ch: s.ch || '', uid: uid() }; }
 
   function renderQueue() {
     var q = st.queue;
@@ -457,7 +474,7 @@
   var HTTP_OK = /^https?:$/.test(location.protocol);
   var mode = HTTP_OK ? 'api' : 'file';
   var player = null, apiPromise = null, gen = 0;
-  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adLog = [];
+  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [];
   var tickTimer = 0;
 
   function loadAPI() {
@@ -574,9 +591,22 @@
     norm2.title = norm2.title || norm2.t || '유튜브 영상';
     norm2.artist = norm2.artist || norm2.a || '';
     norm2.sec = norm2.sec || 0;
+    norm2.baseId = norm2.baseId || norm2.id;
+    if (!norm2.alt) norm2.alt = altList(norm2);
     st.current = Object.assign(norm2, { uid: song.uid || uid() });
+    var usedAlt = false;
+    /* 지난번 광고가 있던 영상이면, 대체 반주가 있을 때 그것으로 시작합니다. */
+    if (isNew && adCount(st.current.id) > 0 && st.current.alt.length) {
+      var altId = st.current.alt.filter(function (x) { return x !== st.current.id; })[0];
+      if (altId) {
+        st.current.id = altId;
+        st.current.ch = '대체 반주';
+        st.current.sec = 0;
+        usedAlt = true;
+      }
+    }
     if (isNew) {
-      adReloads = 0;
+      adReloads = 0; adSwitchTried = false;
       lyr.reset();
       renderLyrics();
       $('#lyYt').hidden = true;
@@ -592,6 +622,7 @@
     loadLyrics(st.current);
     syncWake();
     if (isNew) vibrate(8);
+    if (usedAlt) toast('지난번 광고가 있던 영상이라 다른 반주로 시작합니다', 2800);
   }
 
   function playNext(auto) {
@@ -651,13 +682,14 @@
     if (sig) {
       if (!adVisible) {
         adLog.push({ at: Date.now(), kind: sig, id: st.current.id });
-        showAd(true);
-        if (st.adAuto && adReloads < 2 && !adTimer) {
+        if (sig !== 'ad-empty') markAd(st.current.id);
+        showAd(true, hasAltNow());
+        if (sig !== 'ad-empty' && st.adAuto && !adTimer) {
           adTimer = setTimeout(function () {
             adTimer = 0;
             if (!adVisible) return;
-            toast('광고를 넘기고 다시 불러옵니다', 1800);
-            refreshPlayer(true);
+            if (hasAltNow() && !adSwitchTried) { switchAlt('ad'); }
+            else if (adReloads < 1) { toast('광고를 넘기고 다시 불러옵니다', 1800); refreshPlayer(true); }
           }, 1400);
         }
       }
@@ -669,14 +701,47 @@
     if (!adVisible) return;
     if (performance.now() - adShownAt > 1500) showAd(false);
   }
-  function showAd(on) {
+  function hasAltNow() {
+    if (!st.current) return false;
+    return altList(st.current).some(function (id) { return id !== st.current.id; });
+  }
+  function showAd(on, hasAlt) {
     adVisible = !!on;
     if (on) adShownAt = performance.now();
     $('#stAd').hidden = !on;
+    $('#adAlt').hidden = !hasAlt;
   }
 
   function skipAd() {
+    if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
+    if (hasAltNow() && !adSwitchTried) { switchAlt('ad'); return; }
     refreshPlayer(true);
+  }
+
+  function switchAlt(reason) {
+    var s = st.current;
+    if (!s) return false;
+    var list = altList(s);
+    var next = null;
+    for (var i = 0; i < list.length; i++) { if (list[i] !== s.id) { next = list[i]; break; } }
+    if (!next) { toast('이 곡에는 대체 반주가 없습니다'); return false; }
+    st.current = Object.assign({}, s, {
+      id: next,
+      baseId: s.baseId || s.id,
+      alt: list,
+      ch: '대체 반주',
+      sec: 0
+    });
+    adSwitchTried = true;
+    adReloads = 0;
+    save();
+    renderStage(); renderList(); renderRail(); renderMini();
+    showAd(false);
+    mountPlayer(st.current, true);
+    loadLyrics(st.current);
+    toast(reason === 'ad' ? '광고를 피해 다른 반주로 바꿨습니다' : '다른 반주로 바꿨습니다', 2600);
+    vibrate(8);
+    return true;
   }
 
   function refreshPlayer(keepPos) {
@@ -1236,7 +1301,8 @@
       if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
       skipAd();
     });
-    $('#adSkip').addEventListener('click', skipAd);
+    $('#adSkip').addEventListener('click', function () { refreshPlayer(true); });
+    $('#adAlt').addEventListener('click', function () { switchAlt('ad'); });
     $('#adClose').addEventListener('click', function () { showAd(false); });
     $('#tTheme').addEventListener('click', function () { setTheme(st.theme === 'dark' ? 'light' : 'dark'); vibrate(4); });
     $('#tWake').addEventListener('click', function () {
@@ -1290,6 +1356,7 @@
       st.queue.push(queueItem(st.current)); save(); renderQueue();
       toast('예약에 담았습니다');
     });
+    $('#actAlt').addEventListener('click', function () { switchAlt('alt'); });
 
     /* 가사 시트 */
     function openLyricsSheet() {
@@ -1520,9 +1587,11 @@
     /* 진단용(읽기 전용) — 광고 판정 로직을 그대로 검사할 수 있게 둡니다. */
     window.__HK = {
       version: 'v2',
-      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), theme: st.theme, adAuto: st.adAuto, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view }; },
+      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), theme: st.theme, adAuto: st.adAuto, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view, alt: altList(st.current).length }; },
+      get adMem() { return st.adMem; },
       get adLog() { return adLog.slice(); },
       adEvaluate: adEvaluate,
+      simulateAd: function () { if (st.current) { showAd(true, hasAltNow()); adLog.push({ at: Date.now(), kind: 'simulated', id: st.current.id }); } },
       songs: CATALOG.length
     };
   }
