@@ -574,16 +574,17 @@ body.sleeping{overflow:hidden}
   .key .lb{font-size:9px}
 }
 
-/* 휴대폰 무대: 반주 영상 → 곡 정보 → 주요 조작 → 가사 → 보조 조작 순으로 두어 가사가 첫 화면에 들어오게 합니다. */
+/* 휴대폰 무대: 반주 영상 → 곡 정보 → 가사 → 조작 순으로 두어 가사판이 첫 화면에 통째로 들어오게 합니다. */
 @media (max-width:959px){
   .stage > .machine{order:1}
-  .stage > .now{order:2;padding-top:13px;gap:4px}
-  .stage > .transport:not(.more){order:3}
-  .stage > .plate{order:4}
+  .stage > .now{order:2;padding-top:11px;gap:4px}
+  .stage > .plate{order:3}
+  .stage > .transport:not(.more){order:4}
   .stage > .transport.more{order:5}
   .stage > #btnDone{order:6}
-  .now h2{font-size:clamp(19px,5vw,24px)}
-  .stage{gap:15px}
+  .now h2{font-size:clamp(18px,4.8vw,22px)}
+  .stage{gap:13px}
+  .machine{padding:8px 8px 10px}
 }
 @media (max-width:400px){
   .brand p{display:none}
