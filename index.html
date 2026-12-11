@@ -1010,6 +1010,11 @@ function renderAgeTabs(){
     return '<button class="age' + (g.k === st.group ? ' on' : '') + '" data-g="' + g.k + '" role="tab" aria-selected="' + (g.k===st.group) + '">' +
       esc(g.label) + '<small>' + g.sub + '</small></button>';
   }).join('');
+  var box = $('#ageTabs'), act = box.querySelector('.age.on');
+  if(act){
+    var left = act.offsetLeft - (box.clientWidth - act.offsetWidth) / 2;
+    try{ box.scrollLeft = Math.max(0, left); }catch(e){}
+  }
 }
 
 function searchQuery(){ return $('#searchInput').value.trim(); }
