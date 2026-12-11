@@ -1435,6 +1435,8 @@ function searchLyrics(params){
     .catch(function(){ return []; });
 }
 
+function hangulCount(t){ var m = String(t||'').match(/[가-힣]/g); return m ? m.length : 0; }
+
 function lyricScore(i, artistHint, trackHint){
   var a = nfc(i.artistName || '').toLowerCase();
   var t = nfc(i.trackName || '').toLowerCase();
@@ -1444,6 +1446,11 @@ function lyricScore(i, artistHint, trackHint){
   if(th && t && (t.indexOf(th) >= 0 || th.indexOf(t) === 0)) s += 1;
   if(th && t && normKey(t) === normKey(th)) s += 1;
   if(th && t && t.length > th.length + 8) s -= 1;
+  // 한국어 가사를 먼저 고릅니다(로마자 표기만 있는 버전은 뒤로)
+  var body = (i.syncedLyrics || '') + ' ' + (i.plainLyrics || '');
+  var hg = hangulCount(body);
+  if(hg >= 12) s += 6;
+  else if(hg < 3) s -= 6;
   return s * 3 + ((i.syncedLyrics||'').trim() ? 1 : 0);
 }
 function pickLyricItem(items, artistHint, trackHint){
