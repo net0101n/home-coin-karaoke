@@ -541,7 +541,7 @@ body.sleeping{overflow:hidden}
   .brand .seal{width:36px;height:36px;border-radius:10px}
   main{grid-template-columns:minmax(0,1.2fr) minmax(340px,.8fr);align-items:start;gap:32px;padding:22px 28px 40px}
   #view-find{grid-column:2;grid-row:1}
-  #view-stage{grid-column:1;grid-row:1/span 3;position:sticky;top:20px}
+  #view-stage{grid-column:1;grid-row:1/span 3;position:sticky;top:78px}
   #view-queue,#view-hist{grid-column:2}
   .stage{grid-template-columns:minmax(0,1fr)}
   .tabs{
@@ -1117,7 +1117,9 @@ var sleepOn = false;
 function keepAwakeWanted(){
   if(!wake.supported) return false;
   if(!wake.want) return false;
-  return sleepOn || (currentView === 'stage' && !!st.current);
+  if(sleepOn) return true;
+  if(!st.current) return false;
+  return currentView === 'stage' || isWide();
 }
 function updateWakeUI(){
   var b = $('#btnWake');
