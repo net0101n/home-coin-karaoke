@@ -1,11 +1,11 @@
 /* 희철's 노래방 — 오프라인 셸 캐시 (v6) */
-const CACHE = 'home-coin-karaoke-v7';
+const CACHE = 'home-coin-karaoke-v8';
 const FONT_CACHE = 'home-coin-karaoke-fonts-v1';
 const SHELL = [
   './',
   './index.html',
-  './styles.css',
-  './app.js',
+  './styles.css?v=3',
+  './app.js?v=3',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
