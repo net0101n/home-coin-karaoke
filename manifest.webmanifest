@@ -1,9 +1,10 @@
 {
-  "name": "희철이네 Web노래방",
-  "short_name": "희철이네 Web노래방",
-  "description": "은성 반주기 MR로 바로 부르는 희철이네 Web노래방 — 연령별 베스트 10곡, 가사 싱크, 예약, 채점.",
+  "name": "희철's 노래방",
+  "short_name": "희철's 노래방",
+  "description": "은성 반주기 MR로 바로 부르는 희철's 노래방 — 연령별 베스트 10곡, 가사 싱크, 예약, 채점.",
   "lang": "ko",
   "dir": "ltr",
+  "id": "./index.html",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",

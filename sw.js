@@ -1,5 +1,5 @@
-/* 희철이네 Web노래방 — 오프라인 셸 캐시 */
-const CACHE = 'home-coin-karaoke-v4';
+/* 희철's 노래방 — 오프라인 셸 캐시 */
+const CACHE = 'home-coin-karaoke-v5';
 const FONT_CACHE = 'home-coin-karaoke-fonts-v1';
 const SHELL = [
   './',
