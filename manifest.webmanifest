@@ -1,7 +1,7 @@
 {
-  "name": "우리집 코인노래방",
-  "short_name": "코인노래방",
-  "description": "은성 반주기 MR로 바로 부르는 우리집 코인노래방 — 연령별 베스트 10곡, 가사 싱크, 예약, 채점.",
+  "name": "희철이네 Web노래방",
+  "short_name": "희철이네 Web노래방",
+  "description": "은성 반주기 MR로 바로 부르는 희철이네 Web노래방 — 연령별 베스트 10곡, 가사 싱크, 예약, 채점.",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./index.html",
