@@ -618,6 +618,7 @@
     renderRail();
     renderMini();
     openStage();
+    toggleAdView(false);
     mountPlayer(st.current, true);
     loadLyrics(st.current);
     syncWake();
@@ -657,10 +658,12 @@
 
   /* ---------- 광고 감지 ---------- */
   function adEvaluate(x) {
-    if (!x || x.state !== 1) return null;
+    if (!x || x.state === -1) return null;
+    if (x.state !== 1 && x.state !== 3) return null;
     if (x.vid && x.songId && x.vid !== x.songId) return 'ad-id';
     if (x.exp > 40 && x.dur > 4 && Math.abs(x.dur - x.exp) > 25 && x.cur < 30) return 'ad-length';
     if (!x.dur && x.waited > 2.5) return 'ad-empty';
+    if (x.state === 3 && x.cur > 1 && x.waited > 4 && x.cur < 60) return 'ad-buffer';
     return null;
   }
 
@@ -682,7 +685,7 @@
     if (sig) {
       if (!adVisible) {
         adLog.push({ at: Date.now(), kind: sig, id: st.current.id });
-        if (sig !== 'ad-empty') markAd(st.current.id);
+        if (sig === 'ad-id' || sig === 'ad-length' || sig === 'ad-empty') markAd(st.current.id);
         showAd(true, hasAltNow());
         if (sig !== 'ad-empty' && st.adAuto && !adTimer) {
           adTimer = setTimeout(function () {
@@ -710,6 +713,14 @@
     if (on) adShownAt = performance.now();
     $('#stAd').hidden = !on;
     $('#adAlt').hidden = !hasAlt;
+    if (!on) toggleAdView(false);
+  }
+
+  function toggleAdView(on) {
+    var stg = $('#stage');
+    var next = (typeof on === 'boolean') ? on : !stg.classList.contains('adview');
+    stg.classList.toggle('adview', next);
+    $('#adView').textContent = next ? '무대 복귀' : '광고 화면';
   }
 
   function skipAd() {
@@ -989,6 +1000,7 @@
     $('#stage').setAttribute('aria-hidden', 'true');
     document.body.classList.remove('locked');
     $('#volPop').hidden = true;
+    toggleAdView(false);
     renderMini();
     syncWake();
   }
@@ -1303,6 +1315,7 @@
     });
     $('#adSkip').addEventListener('click', function () { refreshPlayer(true); });
     $('#adAlt').addEventListener('click', function () { switchAlt('ad'); });
+    $('#adView').addEventListener('click', function () { toggleAdView(); vibrate(4); });
     $('#adClose').addEventListener('click', function () { showAd(false); });
     $('#tTheme').addEventListener('click', function () { setTheme(st.theme === 'dark' ? 'light' : 'dark'); vibrate(4); });
     $('#tWake').addEventListener('click', function () {

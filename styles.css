@@ -351,18 +351,25 @@ body.searching .moods,body.searching .ages{display:none}
 
 /* ad banner */
 .st-ad{
-  position:relative;z-index:4;margin:0 18px 8px;display:flex;align-items:center;gap:10px;
+  position:relative;z-index:4;margin:0 18px 8px;display:block;
   padding:10px 12px;border-radius:13px;border:1px solid rgba(255,255,255,.14);
   background:rgba(28,28,32,.86);backdrop-filter:blur(14px);color:#fff;
   animation:up .3s ease;
 }
 .st-ad[hidden]{display:none}
-.st-ad .txt{flex:1;min-width:0;font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.74)}
+.st-ad .txt{font-size:11.5px;line-height:1.45;color:rgba(255,255,255,.72)}
 .st-ad .txt b{display:block;font-size:12px;color:#fff;font-weight:700;margin-bottom:2px}
-.st-ad button{flex:none;height:30px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:700}
+.st-ad .acts{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap;align-items:center}
+.st-ad .acts button{flex:none;height:30px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:700;background:rgba(255,255,255,.12);color:#fff}
+.st-ad #adView{background:#fff;color:#141416}
 .st-ad #adAlt{background:#8DF0CE;color:#0B2B22}
-.st-ad #adSkip{background:rgba(255,255,255,.12);color:#fff}
 .st-ad #adClose{width:30px;padding:0;color:rgba(255,255,255,.6);background:rgba(255,255,255,.08)}
+
+/* 광고 화면 — 유튜브 자체 건너뛰기 버튼을 누를 수 있게 플레이어를 드러냄 */
+.stage.adview .bg-video{opacity:1;filter:none;transform:none;z-index:7;pointer-events:auto}
+.stage.adview .bg-img,.stage.adview .bg-scrim{opacity:0}
+.stage.adview .st-top,.stage.adview .st-prog,.stage.adview .st-lyrics,.stage.adview .st-tools,.stage.adview .st-controls{opacity:0;pointer-events:none}
+.stage.adview .st-ad{z-index:9;background:rgba(20,20,23,.92)}
 
 /* tools */
 .st-tools{position:relative;z-index:3;display:flex;justify-content:center;gap:4px;padding:2px 8px 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
