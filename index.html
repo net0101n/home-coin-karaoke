@@ -1196,6 +1196,22 @@ function loadLyrics(song, manualQuery){
     // 내장 가사가 있는 곡은 "같은 곡"의 싱크 가사일 때만 바꿔 끼웁니다(가사 내용은 내장본이 우선).
     var sameSong = shownBuiltin ? (normKey(pickedTrack) === normKey(bi.title) || normKey(pickedTrack).indexOf(normKey(bi.title)) >= 0) : true;
     if(synced && sameSong){
+      // 내장 가사가 있는 곡: 줄 수가 같으면 내장 가사 글자에 lrclib의 시간만 붙여
+      // (예: 애국가처럼 lrclib 표기가 조금 어긋난 경우) 글자는 내장본을 쓰고 싱크는 살립니다.
+      var ls = parseLRC(synced);
+      var merged = null;
+      if(shownBuiltin && ls.length){
+        var bt = bi.text.split('\n').map(function(l){ return l.trim(); }).filter(Boolean);
+        if(bt.length === ls.length){
+          merged = ls.map(function(l, i){ return { t: l.t, text: bt[i] }; });
+        }
+      }
+      if(merged){
+        lyr = { lines: merged, plain: '', mode: 'synced', lastIdx: -1, raw: synced };
+        renderLyrics();
+        setLyrStatus('싱크 가사(내장 글자) · ' + bi.title + ' · lrclib 시간축');
+        return;
+      }
       applyLyricText(synced);
       lyr.mode = 'synced';
       renderLyrics();
