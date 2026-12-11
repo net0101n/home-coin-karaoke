@@ -174,6 +174,8 @@ input:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(255,47,146,.12)}
 .rbtn[disabled]{opacity:.35}
 .rbtn.accent{border-color:var(--line2);background:rgba(255,47,146,.13);color:#fff}
 .rbtn.wide{grid-column:span 2}
+.rbtn.hot{border-color:rgba(58,231,255,.5);background:rgba(58,231,255,.13);color:#e6fbff}
+.rbtn.hot .ic{filter:drop-shadow(0 0 6px rgba(58,231,255,.8))}
 
 /* lyrics */
 .lyrpanel{background:linear-gradient(180deg,rgba(18,28,70,.92),rgba(9,15,42,.92));border:1px solid var(--line);border-radius:var(--r);padding:10px 12px 4px}
@@ -194,6 +196,15 @@ input:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(255,47,146,.12)}
 .lyrics .empty{padding:22px 8px;text-align:center;color:var(--dim2);font-size:13px;line-height:1.6}
 .lyrsearch{display:none;gap:6px;margin:2px 0 8px}
 .lyrsearch.on{display:flex}
+.lyredit{display:none;margin:2px 0 8px}
+.lyredit.on{display:block}
+.lyredit textarea{
+  width:100%;min-height:120px;resize:vertical;padding:9px 10px;border-radius:10px;
+  background:rgba(3,6,20,.72);border:1px solid var(--line);color:var(--ink);
+  font-family:'Gowun Dodum','Malgun Gothic',system-ui,sans-serif;font-size:13px;line-height:1.55;
+}
+.lyredit .acts{display:flex;gap:6px;margin-top:6px}
+.lyredit .acts .btn{flex:1}
 
 /* queue */
 .qrow{display:grid;grid-template-columns:22px 40px 1fr auto;align-items:center;gap:9px;padding:8px;border-radius:12px;background:rgba(255,255,255,.035)}
@@ -362,7 +373,7 @@ input:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(255,47,146,.12)}
     <div class="panel">
       <h2>🎵 애창곡 <span class="count" id="presetCount">7</span></h2>
       <ul class="songlist" id="presetList"></ul>
-      <p class="hint">모두 실제로 ‘화면 안 재생’이 되는 영상으로 하나씩 확인한 곡입니다. TJ·금영 공식 노래방 영상은 유튜브가 외부 사이트 재생을 막아 두어 반주(MR) 채널 영상으로 담았습니다.</p>
+      <p class="hint">모두 실제로 ‘화면 안 재생’이 되는 영상으로 하나씩 확인한 곡입니다. TJ·금영 공식 노래방 영상은 유튜브가 외부 사이트 재생을 막아 두어(오류 150) 반주 채널 영상으로 담았습니다. 광고가 길게 나오면 무대의 🔄 새로고침을 눌러 보세요.</p>
     </div>
   </section>
 
@@ -391,8 +402,9 @@ input:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(255,47,146,.12)}
         <button class="rbtn" id="btnPause"><span class="ic">⏸</span>일시정지</button>
         <button class="rbtn" id="btnNext"><span class="ic">⏭</span>다음 곡</button>
         <button class="rbtn" id="btnOpenYT"><span class="ic">↗</span>유튜브</button>
+        <button class="rbtn hot" id="btnRefresh"><span class="ic">🔄</span>새로고침</button>
         <button class="rbtn accent wide" id="btnDone"><span class="ic">🎤</span>다 불렀어요 · 채점</button>
-        <button class="rbtn wide" id="btnQueueJump"><span class="ic">📋</span>예약 보기</button>
+        <button class="rbtn" id="btnQueueJump"><span class="ic">📋</span>예약 보기</button>
       </div>
 
       <div class="lyrpanel">
@@ -404,10 +416,19 @@ input:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(255,47,146,.12)}
           <button class="tiny" id="lyrOffMinus">가사 늦게</button>
           <button class="tiny" id="lyrOffPlus">가사 빠르게</button>
           <button class="tiny" id="lyrFind">🔍</button>
+          <button class="tiny" id="lyrEdit">✎ 가사 직접</button>
         </div>
         <div class="lyrsearch" id="lyrSearchRow">
           <input type="text" id="lyrQuery" placeholder="가사 검색어 (예: 한잔 더 바비킴)" autocomplete="off">
           <button class="btn small primary" id="lyrGo">검색</button>
+        </div>
+        <div class="lyredit" id="lyrEditRow">
+          <textarea id="lyrEditor" placeholder="가사를 붙여넣으세요. [00:12.34] 같은 시간 태그가 있으면 반주에 맞춰 한 줄씩 밝아집니다." spellcheck="false"></textarea>
+          <div class="acts">
+            <button class="btn small primary" id="lyrSave">이 곡 가사로 저장</button>
+            <button class="btn small ghost" id="lyrUndo">저장한 가사 지우기</button>
+            <button class="btn small ghost" id="lyrClose">닫기</button>
+          </div>
         </div>
         <div class="lyrics" id="lyrics"><p class="empty">가사를 불러오면 반주에 맞춰 한 줄씩 밝아집니다.<br>위의 🔍 버튼으로 검색어를 직접 넣을 수도 있어요.</p></div>
       </div>
@@ -489,8 +510,9 @@ input:focus{border-color:var(--line2);box-shadow:0 0 0 3px rgba(255,47,146,.12)}
     <h3>알아 두실 점</h3>
     <ul>
       <li>마이크로 목소리를 받아 채점하지는 않습니다(브라우저 파일 페이지에서 마이크·음성 분석은 쓰지 않습니다). 점수는 60~100점 무작위입니다.</li>
-      <li>가사는 lrclib.net에서 받아 옵니다. 한국 노래방 곡은 수록이 적어 못 찾는 곡이 있습니다.</li>
-      <li>TJ·금영 공식 노래방 영상은 유튜브가 다른 사이트에서의 재생을 자체 차단합니다(‘표시되지 않도록 차단된 콘텐츠’). 이런 영상은 화면 안에서 재생되지 않으니 ‘유튜브로 열기’로 틀어 주세요.</li>
+      <li>가사는 lrclib.net에서 받아 오고, 애창곡 7곱은 가사가 내장되어 있습니다. 그래도 없는 곡은 ‘✎ 가사 직접’ 버튼으로 붙여넣어 저장할 수 있습니다(직접 넣은 가사는 이 브라우저에 저장되고, [00:12.34] 시간 태그가 있으면 싱크 가사로 보여 줍니다).</li>
+      <li>TJ·금영 공식 노래방 영상은 유튜브가 다른 사이트에서의 재생을 자체 차단합니다(오류 150). 그래서 애창곡은 일반 반주 채널 영상으로 담았습니다.</li>
+      <li>반주 앞에 유튜브 광고가 붙습니다. 무대의 <b>🔄 새로고침</b>은 플레이어를 통째로 다시 붙여 광고를 다시 넘겨 보는 기능입니다(광고를 반을지, 몇 초짜리를 틀지는 유튜브가 정해서 안 나온다는 보장은 없습니다).</li>
     </ul>
     <button class="btn primary close" id="helpClose">닫기</button>
   </div>
@@ -505,15 +527,26 @@ var PRESETS = [
   {num:'001', id:'F2WbRcu4WcM', title:'애국가',         artist:'의식곡 · 4절 반주', dur:'3:56'},
   {num:'002', id:'FZ-QsOQflmY', title:'생일 축하합니다', artist:'축하곡 · 기타 MR',  dur:'0:37'},
   {num:'003', id:'_HRC3HGoXu0', title:'고향의 봄',       artist:'동요 · 기타 MR',     dur:'2:10'},
-  {num:'004', id:'DuFffa3kMBU', title:'한잔 더',         artist:'바비 킴 · 금영 MR',  dur:'3:18'},
+  {num:'004', id:'YVZ4na-3ON8', title:'한잔 더',         artist:'바비 킴 · 은성 반주기 MR', dur:'3:48'},
   {num:'005', id:'Rx6wYALHEDw', title:'서른 즈음에',     artist:'김광석 · 기타 MR',   dur:'4:34'},
   {num:'006', id:'tUUEBugh1UU', title:'사랑했나봐',      artist:'윤도현 · 원곡 MR',   dur:'4:00'},
   {num:'007', id:'xg376UrsAX4', title:'여행을 떠나요',   artist:'조용필 · 기타 MR',   dur:'3:34'}
 ];
 
+/* 화면 안 재생이 확인된 애창곡 7곡은 네트워크와 무관하게 가사가 나오도록 내장했습니다. */
+var BUILTIN_LYRICS = {
+  "F2WbRcu4WcM": {title:"애국가", text:"동해물과 백두산이 마르고 닳도록\n하느님이 보우하사 우리나라 만세\n\n무궁화 삼천리 화려 강산\n대한 사람 대한으로 길이 보전하세\n\n남산 위에 저 소나무 철갑을 두른 듯\n바람서리 불변함은 우리 기상일세\n\n무궁화 삼천리 화려 강산\n대한 사람 대한으로 길이 보전하세\n\n가을 하늘 공활한데 높고 구름 없이\n밝은 달은 우리 가슴 일편단심일세\n\n무궁화 삼천리 화려 강산\n대한 사람 대한으로 길이 보전하세\n\n이 기상과 이 맘으로 충성을 다하여\n괴로우나 즐거우나 나라 사랑하세\n\n무궁화 삼천리 화려 강산\n대한 사람 대한으로 길이 보전하세"},
+  "FZ-QsOQflmY": {title:"생일 축하합니다", text:"생일 축하합니다\n생일 축하합니다\n사랑하는 ○○의 생일 축하합니다\n\n생일 축하합니다\n생일 축하합니다\n우리 ○○의 생일 축하합니다"},
+  "_HRC3HGoXu0": {title:"고향의 봄", text:"나의 살던 고향은 꽃피는 산골\n복숭아꽃 살구꽃 아기 진달래\n\n울긋불긋 꽃대궐 차리인 동네\n그 속에서 놀던 때가 그립습니다\n\n꽃동네 새동네 나의 옛고향\n파란들 남쪽에서 바람이 불면\n\n냇가에 수양버들 춤추는 동네\n그 속에서 놀던 때가 그립습니다\n그 속에서 놀던 때가 그립습니다."},
+  "YVZ4na-3ON8": {title:"한잔 더", text:"오늘도 역시 입이 심심해\n한잔 생각에 침이 고이네\n언제나 필름이 끊기지만\n어쨋든 집은 찾아가니까 Let's Go!\n\n첨에는 천천히 한잔씩\n건배해 술잔이 깨질듯이\n밑빠진 독에 물 채우듯이\n계속해 퍼부어 아침까지\n\n약해빠진 겁쟁이들 모두 다 덤벼\n상대방이 누구든지 난 상관없어\n남자라면 원샷 남기면 쪽 팔려\n견뎌 낼 수 있다면 한잔 더\n\n한잔 더 뭘 망설이는데\n어차피 망가지는 건 다 똑같애\n\n난 자신 있는 게임에만 레이스를 걸어\n내 앞에 있는 걸들에게 목숨을 걸어\n비틀비틀대는 꼴이 이미 게임 Set\n어떻하니 이제 시작인데\n\n한잔 더 뭘 망설이는데\n어차피 망가지는 건 다 똑같애\n\n첨에는 천천히 한잔씩\n건배해 술잔이 깨질듯이\n밑빠진 독에 물 채우듯이\n계속해 퍼부어 아침까지\n\n여러분 회사 끝나고 술마시러온 뚱땡이 juvie train\n\n요즘엔 맨 정신에 놀지도 못해\n그래서 난 술에 또 취해\n취해서 차비까지 다 써 나중에 골치 아프게\n에라이 똘아이 같은 J U V I E 야!\n아직도 술이 덜깻어 이런 아이고 내 머리야\n\n쉬지도 못하고 바쁘게 살아가 월화수목금토\n하루쯤 잊자고 마시긴 했지만 끝내 난 또 구토\n\n한잔 더 뭘 망설이는데\n어차피 망가지는 건 다 똑같애\n\n어차피 망가지는 건 다 똑같애\n\n어차피 망가지는 건 다 똑같애\n\n첨에는 천천히 한잔씩\n건배해 술잔이 깨질듯이\n밑빠진 독에 물채우듯이\n계속해 퍼부어 아침까지\n\n첨에는 천천히 한잔씩\n건배해 술잔이 깨질듯이\n밑빠진 독에 물채우듯이\n계속해 퍼부어 아침까지"},
+  "Rx6wYALHEDw": {title:"서른 즈음에", text:"또 하루 멀어져간다\n내뿜은 담배 연기처럼\n작기만한 내 기억속에\n무얼 채워 살고 있는지\n점점 더 멀어져간다\n머물러 있는 청춘인 줄 알았는데\n비어가는 내 가슴 속엔\n\n더 아무것도 찾을 수 없네\n계절은 다시 돌아 오지만\n떠나간 내 사랑은 어디에\n내가 떠나 보낸 것도 아닌데\n내가 떠나 온 것도 아닌데\n조금씩 잊혀져 간다\n\n머물러 있는 사랑인 줄 알았는데\n또 하루 멀어져 간다\n매일 이별하며 살고 있구나\n매일 이별하며 살고 있구나\n점점 더 멀어져 간다\n머물러 있는 청춘인 줄 알았는데\n비어가는 내 가슴 속엔\n더 아무 것도 찾을 수 없네\n\n계절은 다시 돌아 오지만\n떠나간 내 사랑은 어디에\n내가 떠나 보낸 것도 아닌데\n내가 떠나 온 것도 아닌데\n조금씩 잊혀져 간다\n\n머물러 있는 사랑인 줄 알았는데\n또 하루 멀어져 간다\n매일 이별하며 살고 있구나\n매일 이별하며 살고 있구나"},
+  "tUUEBugh1UU": {title:"사랑했나봐", text:"이별은 만남보다 참 쉬운 건가봐\n차갑기만 한 사람\n내 맘 다 가져간 걸 왜 알지\n못하나 보고 싶은 그 사람\n\n사랑했나봐 잊을 수 없나봐\n자꾸 생각나 견딜 수가 없어\n후회 하나봐 널 기다리나봐\n또 나도 몰래 가슴 설레어와\n\n저기 널 닮은 뒷모습에 기억은\n계절 따라 흩어져 가겠지\n차갑기만 한 사람\n빈 가슴 애태우며 난 기다리겠지\n어설픈 내 사랑은\n\n못되게 눈 돌리며\n외면한 네 모습 모른 척 할래\n한번쯤은 날 뒤돌아보며\n아파했다 믿을래\n\n바보인가 봐 한마디 못하는\n잘 지내냐는 그 쉬운 인사도\n행복한가봐 여전한 미소는\n자꾸만 날 작아지게 만들어\n멀어지는 네 모습처럼\n\n언젠가 다른 사람 만나게 되겠지\n널 닮은 미소 짓는\n하지만 그 사람은 네가 아니라서\n왠지 슬플 것 같아\n\n잊을 수 없는 사람 사랑할 수 없는 사람\n보고 싶은 그 사람 사랑할 수 없는 사람"},
+  "xg376UrsAX4": {title:"여행을 떠나요", text:"푸른 언덕에 배낭을 메고\n황금빛 태양 축제를 여는\n광야를 향해서 계곡을 향해서\n먼동이 트는 이른 아침에\n도시의 소음 수많은 사람\n빌딩 숲속을 벗어나봐요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n\n굽이 또굽이 깊은 산중에\n시원한 바람 나를 반기네\n하늘을 보며 노래부르세\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n\n먼동이 트는 이른 아침에\n도시의 소음 수많은 사람\n빌딩 숲속을 벗어나봐요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n여행을 떠나요 즐거운 마음으로\n모두 함께 떠나요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요"},
+};
+
 var K = {
   cur:'ck.current', queue:'ck.queue', hist:'ck.history', credit:'ck.credit',
-  off:'ck.lyrOffset', size:'ck.lyrSize', seeded:'ck.seed.v1'
+  off:'ck.lyrOffset', size:'ck.lyrSize', seeded:'ck.seed.v1', custom:'ck.lyrCustom'
 };
 
 /* ================= 도우미 ================= */
@@ -572,9 +605,11 @@ function parseSongTitle(raw){
   var track = (parts[0]||'').trim();
   var artist = (parts[1]||'').trim();
   function tidy(x){
-    return x.replace(/\([^)]*(?:karaoke|노래방|MR|TJ|KY|금영|태진|inst|원곡|가사|lyrics)[^)]*\)/ig,' ')
+    return x.replace(/\([^)]*(?:karaoke|노래방|MR|TJ|KY|금영|태진|inst|원곡|가사|lyrics|cover|커버|official|live|라이브|직캠|fancam|자막)[^)]*\)/ig,' ')
             .replace(/\([^)]*[A-Za-z]{2,}[^)]*\)/g,' ')
-            .replace(/(TJ\s*노래방|KY\s*노래방|금영\s*노래방|태진\s*노래방|노래방|반주|MR|가사포함|가사)/ig,' ')
+            .replace(/\(\s*\d[\d\s.,:]*\)/g,' ')
+            .replace(/(TJ\s*노래방|KY\s*노래방|금영\s*노래방|태진\s*노래방|노래방|반주|MR|가사포함|가사첨부|가사|lyrics|karaoke|instrumental|inst\.?|official|cover|커버|뮤직비디오|M\/V|MV|live|라이브|직캠|팬캠|fan\s*cam|1시간|반복재생|연속재생)/ig,' ')
+            .replace(/^[\s\-–—·|,]+|[\s\-–—·|,]+$/g,' ')
             .replace(/\s+/g,' ').trim();
   }
   track = tidy(track); artist = tidy(artist);
@@ -588,10 +623,25 @@ var st = {
   history: read(K.hist, []),
   credit: read(K.credit, 10),
   offset: read(K.off, 0),
-  size: read(K.size, 20)
+  size: read(K.size, 20),
+  custom: read(K.custom, {})
 };
 if(!Array.isArray(st.queue)) st.queue = [];
 if(!Array.isArray(st.history)) st.history = [];
+if(!st.custom || typeof st.custom !== 'object' || Array.isArray(st.custom)) st.custom = {};
+
+/* 예전 애창곡 중 '화면 안 재생은 되지만 다른 곡이 나오던 한잔 더' 링크를 새 링크로 옮깁니다. */
+var FIXED_IDS = { DuFffa3kMBU: 'YVZ4na-3ON8' };
+function fixedSong(song){
+  if(!song) return song;
+  var nid = FIXED_IDS[song.id];
+  if(!nid) return song;
+  var p = PRESETS.filter(function(x){ return x.id === nid; })[0];
+  if(!p) return song;
+  return Object.assign({}, song, {id: p.id, title: p.title, artist: p.artist, dur: p.dur});
+}
+st.current = fixedSong(st.current);
+st.queue = st.queue.map(fixedSong);
 
 if(!read(K.seeded, false)){
   // 미니앱('우리집 코인노래방')에 담겨 있던 곡으로 시작합니다.
@@ -978,7 +1028,7 @@ function renderLyrics(){
     var q = st.current ? (parseSongTitle(st.current.title).track || st.current.title) : '';
     var yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q + ' 가사');
     box.innerHTML = '<p class="empty">' + (lyr.mode === 'none'
-      ? '가사를 찾지 못했어요.<br>🔍 버튼으로 검색어를 직접 넣거나, 유튜브 가사 영상을 함께 띄워 보세요.'
+      ? '가사를 찾지 못했어요.<br>✎ 버튼으로 가사를 직접 붙여넣거나, 🔍 버튼으로 검색어를 넣어 보세요.'
       : '가사가 없습니다.') + '</p>' +
       (q ? '<div style="text-align:center;padding-bottom:16px"><a class="btn small ghost" style="text-decoration:none;display:inline-block" target="_blank" rel="noopener" href="' + yt + '">유튜브에서 가사 영상 찾기 ↗</a></div>' : '');
   }
@@ -1003,8 +1053,13 @@ function highlightLyric(t){
   }
 }
 
-function searchLyrics(q){
-  return fetch('https://lrclib.net/api/search?q=' + encodeURIComponent(q), { headers: { 'Accept': 'application/json' } })
+function lyricUrl(params){
+  var qs = Object.keys(params).map(function(k){ return k + '=' + encodeURIComponent(params[k]); }).join('&');
+  return 'https://lrclib.net/api/search?' + qs;
+}
+function searchLyrics(params){
+  var url = typeof params === 'string' ? lyricUrl({ q: params }) : lyricUrl(params);
+  return fetch(url, { headers: { 'Accept': 'application/json' } })
     .then(function(r){ if(!r.ok) throw new Error('http ' + r.status); return r.json(); })
     .then(function(arr){ return Array.isArray(arr) ? arr : []; })
     .catch(function(){ return []; });
@@ -1031,30 +1086,92 @@ function pickLyricItem(items, artistHint, trackHint){
   return best;
 }
 
+/* ===== 가사 넣기: 내장 / 직접 입력 / lrclib ===== */
+function normKey(x){
+  return nfc(x).toLowerCase().replace(/[\s\-–—.,'"()\[\]·\/]/g, '');
+}
+function allLinesTimed(text){
+  var lines = String(text||'').replace(/\r/g,'').split('\n').filter(function(l){ return l.trim(); });
+  if(!lines.length) return false;
+  for(var i = 0; i < lines.length; i++){ if(!/\[\d{1,2}:\d{2}/.test(lines[i])) return false; }
+  return true;
+}
+function applyLyricText(text){
+  var t = String(text == null ? '' : text).replace(/\r/g,'').replace(/[ \t]+$/gm,'').replace(/\s+$/,'');
+  lyr = { lines: [], plain: '', mode: 'none', lastIdx: -1, raw: t };
+  if(!t.trim()){ renderLyrics(); return; }
+  if(allLinesTimed(t)){
+    var ls = parseLRC(t);
+    if(ls.length){ lyr.lines = ls; lyr.mode = 'synced'; renderLyrics(); return; }
+  }
+  lyr.plain = t.trim();
+  lyr.mode = 'plain';
+  renderLyrics();
+}
+function customLyric(id){
+  var c = st.custom && st.custom[id];
+  return c && typeof c.text === 'string' ? c.text : '';
+}
+function lyricSourceText(){
+  if(lyr.mode === 'synced' && lyr.raw) return lyr.raw;
+  if(lyr.mode === 'synced' && lyr.lines.length){
+    return lyr.lines.map(function(l){ return l.text; }).join('\n');
+  }
+  return lyr.plain || '';
+}
+
 var lyricsSeq = 0;
 function loadLyrics(song, manualQuery){
   if(!song){ return; }
   var seq = ++lyricsSeq;
-  lyr = { lines: [], plain: '', mode: 'none', lastIdx: -1 };
-  setLyrStatus('가사 찾는 중…');
-  $('#lyrics').innerHTML = '<p class="empty">가사를 찾는 중입니다…</p>';
+  lyr = { lines: [], plain: '', mode: 'none', lastIdx: -1, raw: '' };
+
+  // 1) 직접 붙여넣은 가사가 있으면 그것부터
+  var custom = customLyric(song.id);
+  if(custom.trim()){
+    applyLyricText(custom);
+    setLyrStatus('직접 넣은 가사 · ' + song.title);
+    return;
+  }
+
+  // 2) 애창곡 내장 가사는 네트워크와 상관없이 바로 띄웁니다
+  var bi = BUILTIN_LYRICS[song.id];
+  var shownBuiltin = false;
+  if(bi && bi.text){
+    applyLyricText(bi.text);
+    shownBuiltin = true;
+    setLyrStatus('내장 가사 · ' + bi.title);
+  } else {
+    setLyrStatus('가사 찾는 중…');
+    $('#lyrics').innerHTML = '<p class="empty">가사를 찾는 중입니다…</p>';
+  }
 
   var parsed = parseSongTitle(song.title);
-  var queries = [];
-  if(manualQuery) queries.push(manualQuery);
-  else {
-    var cleanArtist = nfc((song.artist || '').split('·')[0].trim());
-    if(parsed.track && cleanArtist) queries.push(parsed.track + ' ' + cleanArtist);
-    if(parsed.track && parsed.artist) queries.push(parsed.track + ' ' + parsed.artist);
-    if(parsed.track) queries.push(parsed.track);
+  var cleanArtist = nfc(String(song.artist || '').split('·')[0].trim());
+  var track = nfc(parsed.track || '');
+  var attempts = [];
+  if(manualQuery){
+    attempts.push({ q: manualQuery });
+  } else {
+    if(track && cleanArtist) attempts.push({ track_name: track, artist_name: cleanArtist });
+    if(track && parsed.artist && normKey(parsed.artist) !== normKey(cleanArtist)) attempts.push({ track_name: track, artist_name: nfc(parsed.artist) });
+    if(track) attempts.push({ q: track });
+    if(!track && cleanArtist) attempts.push({ q: cleanArtist });
   }
-  var artistHint = manualQuery ? '' : (nfc((song.artist || '').split('·')[0].trim()) || nfc(parsed.artist) || '');
-  var trackHint = manualQuery ? '' : (parsed.track || '');
-  queries = queries.filter(function(q, i){ return q && queries.indexOf(q) === i; });
+  var seen = {};
+  attempts = attempts.filter(function(a){
+    var k = JSON.stringify(a);
+    if(seen[k]) return false;
+    seen[k] = 1;
+    return true;
+  });
+
+  var artistHint = manualQuery ? '' : (cleanArtist || nfc(parsed.artist) || '');
+  var trackHint = manualQuery ? '' : track;
 
   function step(i){
-    if(i >= queries.length || seq !== lyricsSeq) return Promise.resolve(null);
-    return searchLyrics(queries[i]).then(function(items){
+    if(i >= attempts.length || seq !== lyricsSeq) return Promise.resolve(null);
+    return searchLyrics(attempts[i]).then(function(items){
       var pick = pickLyricItem(items, artistHint, trackHint);
       if(pick) return pick;
       return step(i + 1);
@@ -1064,6 +1181,7 @@ function loadLyrics(song, manualQuery){
   step(0).then(function(item){
     if(seq !== lyricsSeq) return;
     if(!item){
+      if(shownBuiltin){ setLyrStatus('내장 가사 · ' + bi.title); return; }
       lyr.mode = 'none';
       renderLyrics();
       setLyrStatus('가사를 찾지 못했어요');
@@ -1071,25 +1189,57 @@ function loadLyrics(song, manualQuery){
     }
     var synced = (item.syncedLyrics || '').trim();
     var plain = (item.plainLyrics || '').trim();
-    if(synced){
-      lyr.lines = parseLRC(synced);
-      lyr.mode = lyr.lines.length ? 'synced' : (plain ? 'plain' : 'none');
-      if(lyr.mode !== 'synced') lyr.plain = plain;
-    } else if(plain){
-      lyr.plain = plain;
-      lyr.mode = 'plain';
-    }
-    renderLyrics();
     var pickedArtist = nfc(item.artistName || '');
+    var pickedTrack = nfc(item.trackName || '');
     var otherArtist = !!(artistHint && pickedArtist && pickedArtist.toLowerCase().indexOf(nfc(artistHint).toLowerCase()) < 0);
-    setLyrStatus((lyr.mode === 'synced' ? '싱크 가사' : '가사') +
-      ' · ' + nfc(item.trackName || parsed.track) + (item.artistName ? ' — ' + pickedArtist : '') +
-      ' · lrclib.net' + (otherArtist ? ' · ⚠️ 노래와 다른 가수 버전이에요' : ''));
+    var tag = ' · lrclib.net' + (otherArtist ? ' · ⚠️ 다른 가수 버전' : '');
+    // 내장 가사가 있는 곡은 "같은 곡"의 싱크 가사일 때만 바꿔 끼웁니다(가사 내용은 내장본이 우선).
+    var sameSong = shownBuiltin ? (normKey(pickedTrack) === normKey(bi.title) || normKey(pickedTrack).indexOf(normKey(bi.title)) >= 0) : true;
+    if(synced && sameSong){
+      applyLyricText(synced);
+      lyr.mode = 'synced';
+      renderLyrics();
+      setLyrStatus('싱크 가사 · ' + (pickedTrack || track) + (pickedArtist ? ' — ' + pickedArtist : '') + tag);
+      return;
+    }
+    if(shownBuiltin){ setLyrStatus('내장 가사 · ' + bi.title + (synced || plain ? ' · lrclib에도 있음' : '')); return; }
+    if(plain){
+      applyLyricText(plain);
+      setLyrStatus('가사 · ' + (pickedTrack || track) + (pickedArtist ? ' — ' + pickedArtist : '') + tag);
+      return;
+    }
+    lyr.mode = 'none'; renderLyrics(); setLyrStatus('가사를 찾지 못했어요');
   }).catch(function(){
     if(seq !== lyricsSeq) return;
+    if(shownBuiltin){ setLyrStatus('내장 가사 · ' + bi.title); return; }
     lyr.mode = 'none'; renderLyrics(); setLyrStatus('가사를 불러오지 못했어요');
   });
 }
+
+/* 직접 입력한 가사를 저장/삭제 */
+function saveCustomLyric(text){
+  var s = st.current;
+  if(!s){ toast('먼저 곡을 골라 주세요'); return; }
+  var t = String(text || '').trim();
+  if(!t){ toast('붙여넣은 가사가 없습니다'); return; }
+  st.custom[s.id] = { text: t, title: s.title, at: new Date().toISOString() };
+  write(K.custom, st.custom);
+  lyricsSeq++;                 // 진행 중이던 lrclib 조회 결과는 버립니다
+  applyLyricText(t);
+  setLyrStatus('직접 넣은 가사 · ' + s.title);
+  toast('이 곡 가사로 저장했습니다');
+}
+function removeCustomLyric(){
+  var s = st.current;
+  if(!s){ return; }
+  if(st.custom[s.id]){
+    delete st.custom[s.id];
+    write(K.custom, st.custom);
+    toast('저장한 가사를 지웠습니다');
+  }
+  loadLyrics(s);
+}
+
 
 /* ================= 재생 제어 ================= */
 function playSong(song, opts){
@@ -1130,6 +1280,50 @@ function restart(){
     return;
   }
   toast('⏮ 반주를 처음부터');
+}
+
+/* ================= 새로고침 (광고 넘기기 시도) ================= */
+var playerGen = 0;
+function refreshPlayer(){
+  var s = st.current;
+  if(!s){ toast('먼저 곡을 골라 주세요'); return; }
+  if(mode === 'file'){
+    startFileMode(s);
+    toast('파일로 연 페이지라 화면 안 재생이 막혀 있습니다. ‘유튜브에서 반주 열기’를 눌러 주세요.', 3600);
+    return;
+  }
+  if(mode === 'plain'){
+    startPlain(s, true);
+    clockReset();
+    toast('🔄 다시 불러왔어요. 광고가 또 나오면 한 번 더 눌러 보세요.', 3000);
+    return;
+  }
+  // api 모드: 플레이어를 완전히 버리고 새 칸에 새로 붙입니다.
+  try{ if(player && player.destroy) player.destroy(); }catch(e){}
+  player = null;
+  screenEmpty('<span class="big">🔄</span><p>반주를 다시 불러오는 중…</p>');
+  var sid = s.id;
+  loadYTapi().then(function(){
+    var box = 'ytbox' + (++playerGen);
+    $('#screenInner').innerHTML = '<div id="' + box + '" style="position:absolute;inset:0;width:100%;height:100%"></div>';
+    player = new window.YT.Player(box, {
+      videoId: sid,
+      width: '100%',
+      height: '100%',
+      playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1, iv_load_policy: 3 },
+      events: {
+        onReady: function(e){ try{ e.target.playVideo(); }catch(err){} },
+        onStateChange: onState,
+        onError: onError
+      }
+    });
+    clockReset();
+    toast('🔄 다시 불러왔어요. 광고가 또 나오면 한 번 더 눌러 보세요.', 3000);
+  }).catch(function(){
+    mode = 'plain';
+    startPlain(s, true);
+    toast('새로고침에 실패해 기본 재생으로 바꿨어요');
+  });
 }
 
 function togglePause(){
@@ -1311,6 +1505,7 @@ function bind(){
 
   // 무대
   $('#btnRestart').addEventListener('click', restart);
+  $('#btnRefresh').addEventListener('click', refreshPlayer);
   $('#btnPause').addEventListener('click', togglePause);
   $('#btnNext').addEventListener('click', function(){ playNext(false); });
   $('#btnDone').addEventListener('click', finishSong);
@@ -1345,6 +1540,21 @@ function bind(){
     loadLyrics(st.current, q);
   });
   $('#lyrQuery').addEventListener('keydown', function(e){ if(e.key === 'Enter'){ e.preventDefault(); $('#lyrGo').click(); } });
+  $('#lyrEdit').addEventListener('click', function(){
+    var row = $('#lyrEditRow');
+    var on = row.classList.toggle('on');
+    if(!on) return;
+    if(!st.current){ toast('먼저 곡을 골라 주세요'); return; }
+    var custom = customLyric(st.current.id);
+    $('#lyrEditor').value = custom || lyricSourceText();
+    $('#lyrEditor').focus();
+  });
+  $('#lyrSave').addEventListener('click', function(){ saveCustomLyric($('#lyrEditor').value); });
+  $('#lyrUndo').addEventListener('click', function(){
+    removeCustomLyric();
+    $('#lyrEditRow').classList.remove('on');
+  });
+  $('#lyrClose').addEventListener('click', function(){ $('#lyrEditRow').classList.remove('on'); });
 
   // 기록
   $('#btnClearHist').addEventListener('click', function(){
