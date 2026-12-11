@@ -351,7 +351,7 @@ body.searching .moods,body.searching .ages{display:none}
 
 /* ad banner */
 .st-ad{
-  position:relative;z-index:4;margin:0 18px 8px;display:block;
+  position:relative;z-index:4;justify-self:center;width:min(560px,calc(100% - 36px));margin:0 0 8px;display:block;
   padding:10px 12px;border-radius:13px;border:1px solid rgba(255,255,255,.14);
   background:rgba(28,28,32,.86);backdrop-filter:blur(14px);color:#fff;
   animation:up .3s ease;
@@ -369,7 +369,7 @@ body.searching .moods,body.searching .ages{display:none}
 .stage.adview .bg-video{opacity:1;filter:none;transform:none;z-index:7;pointer-events:auto}
 .stage.adview .bg-img,.stage.adview .bg-scrim{opacity:0}
 .stage.adview .st-top,.stage.adview .st-prog,.stage.adview .st-lyrics,.stage.adview .st-tools,.stage.adview .st-controls{opacity:0;pointer-events:none}
-.stage.adview .st-ad{z-index:9;background:rgba(20,20,23,.92)}
+.stage.adview .st-ad{z-index:9;background:rgba(20,20,23,.92);position:fixed;top:calc(10px + var(--safe-t));left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));margin:0}
 
 /* tools */
 .st-tools{position:relative;z-index:3;display:flex;justify-content:center;gap:4px;padding:2px 8px 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
