@@ -556,9 +556,15 @@ function parseYtId(input){
   return m ? m[1] : '';
 }
 
+/* 유튜브 제목·아티스트가 자모 분리(NFD) 한글로 오는 경우가 있어 NFC로 맞춥니다 */
+function nfc(x){
+  var s = String(x == null ? '' : x);
+  return s.normalize ? s.normalize('NFC') : s;
+}
+
 /* 제목 정리: "[TJ노래방] 서른즈음에 - 김광석 / TJ Karaoke" → {track, artist} */
 function parseSongTitle(raw){
-  var s = String(raw||'');
+  var s = nfc(raw);
   s = s.replace(/\[[^\]]*\]/g, ' ');
   s = s.split(/\s*\/\s*/)[0];
   s = s.replace(/\s*\|\s*/g, ' - ');
@@ -1247,7 +1253,7 @@ function bind(){
     fetchTitle(id).then(function(info){
       if(!info) return;
       var clean = parseSongTitle(info.title);
-      var titled = { title: clean.track || info.title, artist: clean.artist || info.author || '' };
+      var titled = { title: nfc(clean.track || info.title), artist: nfc(clean.artist || info.author || '') };
       if(/(TJ\s*노래방|TJ Karaoke|금영|KY Karaoke|KY Noraebang)/i.test(info.author || '')){
         toast('⚠️ TJ·금영 공식 노래방 영상은 유튜브가 화면 내 재생을 막습니다. ‘유튜브’ 버튼으로 틀어 주세요.', 4200);
       }
