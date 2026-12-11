@@ -597,7 +597,7 @@ body.sleeping{overflow:hidden}
   .view{padding-top:8px}
   .rail{grid-column:2;position:sticky;top:24px;display:block;padding-top:16px}
   .nav{position:static;width:max-content;margin:6px auto 0;display:flex;gap:2px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 10px 28px -22px rgba(22,22,25,.7)}
-  .nav button{padding:9px 18px;display:flex;align-items:center;gap:7px;border-radius:999px;font-size:11.5px}
+  .nav button{padding:9px 18px;min-height:44px;display:flex;align-items:center;gap:7px;border-radius:999px;font-size:11.5px}
   .nav button.on{background:var(--ink);color:#fff}
   .nav button.on::before{display:none}
   .nav .badge{position:static;margin-left:-2px}

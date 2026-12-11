@@ -901,7 +901,7 @@
         var aq = ((st.current.title || st.current.t || '') + ' ' + (st.current.artist || st.current.a || '') + ' MR').trim();
         $('#adOut').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(aq);
       }
-      if (manual) adManualTimer = setTimeout(function () { if (adManual) showAd(false); }, 6500);
+      if (manual) adManualTimer = setTimeout(function () { if (adManual) showAd(false); }, 12000);
     }
     if (!on) { adPinned = false; toggleAdView(false); }
   }
