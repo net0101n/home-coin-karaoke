@@ -748,7 +748,7 @@
     if (lyr.mode === 'synced') {
       $('#lyEmpty').hidden = true;
       box.innerHTML = lyr.lines.map(function (l, i) {
-        return '<p class="ly has-fill" data-i="' + i + '" data-text="' + esc(l.text) + '">' + esc(l.text) + '</p>';
+        return '<p class="ly has-fill" data-i="' + i + '"><span>' + esc(l.text) + '</span><span class="fl" aria-hidden="true">' + esc(l.text) + '</span></p>';
       }).join('');
       lyr.els = $$('#lyInner .ly');
       lyr.lastIdx = -2;
