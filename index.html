@@ -808,14 +808,17 @@ function loadYTapi(){
 }
 
 function startAPI(song, auto){
-  screenEmpty('<span class="big">🎤</span><p>반주 준비 중…</p>');
-  loadYTapi().then(function(){
-    if(player && player.loadVideoById){
-      try{
-        if(auto){ player.loadVideoById(song.id); } else { player.cueVideoById(song.id); }
-      }catch(e){ rebuild(song); }
+  // 이미 살아 있는 플레이어가 있으면 화면을 갈아치우지 않고 곡만 바꿉니다.
+  if(player && player.loadVideoById && document.getElementById('ytplayer')){
+    try{
+      if(auto){ player.loadVideoById(song.id); } else { player.cueVideoById(song.id); }
+      clockReset();
       return;
-    }
+    }catch(e){ /* 아래에서 새로 만듭니다 */ }
+  }
+  screenEmpty('<span class="big">🎤</span><p>반주 준비 중…</p>');
+  if(player){ try{ player.destroy(); }catch(e){} player = null; }
+  loadYTapi().then(function(){
     rebuild(song);
   }).catch(function(){
     mode = 'plain';
@@ -1001,11 +1004,25 @@ function searchLyrics(q){
     .catch(function(){ return []; });
 }
 
-function pickLyricItem(items){
+function lyricScore(i, artistHint, trackHint){
+  var a = String(i.artistName || '').toLowerCase();
+  var t = String(i.trackName || '').toLowerCase();
+  var s = 0;
+  var ah = String(artistHint || '').toLowerCase(), th = String(trackHint || '').toLowerCase();
+  if(ah && a && (a.indexOf(ah) >= 0 || ah.indexOf(a) === 0)) s += 2;
+  if(th && t && (t.indexOf(th) >= 0 || th.indexOf(t) === 0)) s += 1;
+  return s;
+}
+function pickLyricItem(items, artistHint, trackHint){
   var withSynced = items.filter(function(i){ return (i.syncedLyrics||'').trim(); });
-  if(withSynced.length) return withSynced[0];
-  var withPlain = items.filter(function(i){ return (i.plainLyrics||'').trim(); });
-  return withPlain.length ? withPlain[0] : null;
+  var pool = withSynced.length ? withSynced : items.filter(function(i){ return (i.plainLyrics||'').trim(); });
+  if(!pool.length) return null;
+  var best = pool[0], bestScore = lyricScore(pool[0], artistHint, trackHint);
+  for(var k = 1; k < pool.length; k++){
+    var sc = lyricScore(pool[k], artistHint, trackHint);
+    if(sc > bestScore){ best = pool[k]; bestScore = sc; }
+  }
+  return best;
 }
 
 var lyricsSeq = 0;
@@ -1021,16 +1038,18 @@ function loadLyrics(song, manualQuery){
   if(manualQuery) queries.push(manualQuery);
   else {
     var cleanArtist = (song.artist || '').split('·')[0].trim();
+    if(parsed.track && cleanArtist) queries.push(parsed.track + ' ' + cleanArtist);
     if(parsed.track && parsed.artist) queries.push(parsed.track + ' ' + parsed.artist);
     if(parsed.track) queries.push(parsed.track);
-    if(parsed.track && cleanArtist) queries.push(parsed.track + ' ' + cleanArtist);
   }
+  var artistHint = manualQuery ? '' : ((song.artist || '').split('·')[0].trim() || parsed.artist || '');
+  var trackHint = manualQuery ? '' : (parsed.track || '');
   queries = queries.filter(function(q, i){ return q && queries.indexOf(q) === i; });
 
   function step(i){
     if(i >= queries.length || seq !== lyricsSeq) return Promise.resolve(null);
     return searchLyrics(queries[i]).then(function(items){
-      var pick = pickLyricItem(items);
+      var pick = pickLyricItem(items, artistHint, trackHint);
       if(pick) return pick;
       return step(i + 1);
     });
