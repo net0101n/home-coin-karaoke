@@ -525,7 +525,9 @@ main{
 }
 @media (max-width:400px){
   .brand p{display:none}
-  .brand h1{font-size:17.5px}
+  /* '희철이네 Web노래방' — 좁은 화면에서도 이름이 잘리지 않도록 */
+  .top{gap:9px}
+  .brand h1{font-size:16.5px;letter-spacing:-.035em}
 }
 @media (max-width:360px){
   .track{grid-template-columns:22px 44px minmax(0,1fr) auto}
