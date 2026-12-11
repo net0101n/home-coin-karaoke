@@ -1011,10 +1011,10 @@ function searchLyrics(q){
 }
 
 function lyricScore(i, artistHint, trackHint){
-  var a = String(i.artistName || '').toLowerCase();
-  var t = String(i.trackName || '').toLowerCase();
+  var a = nfc(i.artistName || '').toLowerCase();
+  var t = nfc(i.trackName || '').toLowerCase();
   var s = 0;
-  var ah = String(artistHint || '').toLowerCase(), th = String(trackHint || '').toLowerCase();
+  var ah = nfc(artistHint).toLowerCase(), th = nfc(trackHint).toLowerCase();
   if(ah && a && (a.indexOf(ah) >= 0 || ah.indexOf(a) === 0)) s += 2;
   if(th && t && (t.indexOf(th) >= 0 || th.indexOf(t) === 0)) s += 1;
   return s;
@@ -1043,12 +1043,12 @@ function loadLyrics(song, manualQuery){
   var queries = [];
   if(manualQuery) queries.push(manualQuery);
   else {
-    var cleanArtist = (song.artist || '').split('·')[0].trim();
+    var cleanArtist = nfc((song.artist || '').split('·')[0].trim());
     if(parsed.track && cleanArtist) queries.push(parsed.track + ' ' + cleanArtist);
     if(parsed.track && parsed.artist) queries.push(parsed.track + ' ' + parsed.artist);
     if(parsed.track) queries.push(parsed.track);
   }
-  var artistHint = manualQuery ? '' : ((song.artist || '').split('·')[0].trim() || parsed.artist || '');
+  var artistHint = manualQuery ? '' : (nfc((song.artist || '').split('·')[0].trim()) || nfc(parsed.artist) || '');
   var trackHint = manualQuery ? '' : (parsed.track || '');
   queries = queries.filter(function(q, i){ return q && queries.indexOf(q) === i; });
 
