@@ -285,8 +285,8 @@
     var mood = MOODS.filter(function (m) { return m.k === st.mood; })[0] || MOODS[0];
     var age = AGES.filter(function (a) { return a.k === st.group; })[0];
     $('#qClear').hidden = !q;
-    $('#listTitle').textContent = q ? '검색 결과' : (mood.k === 'all' ? '큐레이션' : mood.label);
-    $('#listCount').textContent = q ? items.length + '곡' : (mood.label + (st.group !== 'all' ? ' · ' + age.label : ''));
+    $('#listTitle').textContent = q ? '검색 결과' : (mood.k === 'all' ? (st.group === 'all' ? '큐레이션' : age.label + ' 인기곡') : mood.label);
+    $('#listCount').textContent = items.length + '곡';
     $('#songs').innerHTML = items.length ? items.map(function (s) {
       var now = st.current && st.current.id === s.id;
       return '<li class="song' + (now ? ' now' : '') + '" data-id="' + s.id + '">' +

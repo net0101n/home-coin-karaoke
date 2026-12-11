@@ -116,10 +116,10 @@ main{max-width:760px;margin:0 auto;padding:0 18px}
 .chan.tj .i{color:var(--accent)}
 
 /* moods */
-.moods{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:22px -18px 0;padding:0 18px 4px}
+.moods{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:22px -18px 0;padding:0 18px 4px;scroll-snap-type:x mandatory;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 22px),transparent 100%)}
 .moods::-webkit-scrollbar{display:none}
 .mood{
-  position:relative;flex:none;width:148px;height:94px;border-radius:14px;overflow:hidden;
+  position:relative;flex:none;width:148px;height:94px;border-radius:14px;overflow:hidden;scroll-snap-align:start;
   background:#1B1B20;text-align:left;border:1px solid rgba(22,22,25,.08);
   box-shadow:0 14px 24px -22px rgba(22,22,25,.9);
 }
@@ -504,6 +504,7 @@ body.sleeping{overflow:hidden}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 
 /* ============================ desktop ============================ */
+.rail{display:none}
 @media (min-width:900px){
   body{padding-bottom:28px}
   .top{padding:18px 34px 14px;position:static;background:none;backdrop-filter:none;border-bottom:0}
@@ -527,7 +528,6 @@ body.sleeping{overflow:hidden}
   .toast{bottom:26px}
   .install{left:auto;right:26px;bottom:26px;width:360px}
 }
-.rail{display:none}
 .rail .rcard{padding:16px 16px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);margin-bottom:14px}
 .rail .rlabel{font-size:9px;font-weight:750;letter-spacing:.22em;color:var(--ink-4);text-transform:uppercase}
 .rail .rnow{display:flex;gap:11px;align-items:center;margin-top:10px}
