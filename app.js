@@ -374,6 +374,7 @@
   function renderMini() {
     var s = st.current;
     $('#miniPlayer').classList.toggle('on', !!s);
+    document.body.classList.toggle('has-mini', !!s);
     if (!s) return;
     $('#miniArt').src = thumb(s.id);
     $('#miniTitle').textContent = s.title || '—';

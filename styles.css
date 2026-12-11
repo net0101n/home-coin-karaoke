@@ -519,7 +519,7 @@ body.sleeping{overflow:hidden}
   .nav button.on{background:var(--ink);color:#fff}
   .nav button.on::before{display:none}
   .nav .badge{position:static;margin-left:-2px}
-  .mini-player{position:fixed;left:26px;right:auto;bottom:26px;width:330px;margin:0;z-index:38}
+  .mini-player{display:none!important}
   .stage{--ly-size:30px}
   .st-controls{gap:44px;padding-bottom:26px}
   .orb{width:70px;height:70px}
@@ -539,6 +539,11 @@ body.sleeping{overflow:hidden}
 .rail .rmini b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rail .rmini span{color:var(--ink-4);font-size:10.5px;flex:none;margin-left:8px}
 
+@media (max-width:900px){
+  html{scrollbar-width:none}
+  html::-webkit-scrollbar{display:none}
+  body.has-mini{padding-bottom:calc(var(--nav-h) + var(--safe-b) + 74px)}
+}
 @media (max-width:400px){
   .hero h2{font-size:29px}
   .song{grid-template-columns:56px minmax(0,1fr) auto;gap:11px}
