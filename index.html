@@ -551,7 +551,8 @@ body.sleeping{overflow:hidden}
     background:rgba(255,255,255,.9);border-radius:999px;
     box-shadow:0 6px 20px -14px rgba(22,22,24,.5);
   }
-  .tab{flex-direction:row;gap:8px;padding:8px 16px;font-size:11.5px;border-radius:999px;white-space:nowrap}
+  .tab{display:flex;align-items:center;justify-content:center;gap:8px;padding:9px 16px;font-size:11.5px;border-radius:999px;white-space:nowrap}
+  .tab .i{width:17px;height:17px}
   .tab.on::before{display:none}
   .tab.on{background:var(--ink);color:#fff}
   .tab.on .i{color:#fff}
