@@ -44,6 +44,7 @@
     { id: 'yjNXb6ri-Pw', t: '첫 만남은 계획대로 되지 않아', a: 'TWS', g: '10s', sec: 153, ch: 'ONECOER', m: ['party'] },
     { id: 'LW5fQzGiUKw', t: '에피소드', a: '이무진', g: '10s', sec: 205, ch: 'Dani Remedy', m: ['ballad'] },
     { id: 'cGIqKQj6KIs', t: '사랑인가 봐', a: '멜로망스', g: '10s', sec: 189, ch: '은성 반주기', m: ['ballad', 'love'] },
+    { id: 'VcllvzT5TJg', t: 'Attention', a: 'NewJeans', g: '10s', sec: 181, ch: 'oncezen mixes', m: ['party', 'female'], alt: ['OEDyl6EL4S8'] },
 
     /* 20대 */
     { id: 'GpLpwOcdb3o', t: '밤편지', a: '아이유', g: '20s', sec: 253, ch: 'MR. Acoustic', m: ['ballad', 'female'], alt: ['p8zZdl5mKug'] },
@@ -67,6 +68,17 @@
     { id: 'lHIcn8isZrA', t: '오랜 날 오랜 밤', a: 'AKMU', g: '20s', sec: 285, ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['aJl-_voCAwM'] },
     { id: 'izdJuupft_0', t: '팔레트', a: '아이유', g: '20s', sec: 220, ch: 'Yonji Vinsumōku', m: ['female'] },
 
+    /* 20대 — 2026-12-12 레드팀 2라운드 추가 (전부 IFrame 재생 실측) */
+    { id: 'Q-Wz1K3CIbI', t: '그건 아마 우리의 잘못은 아닐 거야', a: '백예린', g: '20s', sec: 234, ch: 'PROJECT8 TOWN', m: ['female', 'ballad'] },
+    { id: 'TwLEUWNyQKs', t: '폰서트', a: '10cm', g: '20s', sec: 198, ch: '10CM - Topic', m: ['love', 'female'] },
+    { id: '3xnrYX5jSew', t: '에잇', a: '아이유', g: '20s', sec: 169, ch: 'KPOP Special Archive', m: ['female', 'love'] },
+    { id: 'chTsYw7ypHk', t: '헤어지자 말해요', a: '박재정', g: '20s', sec: 244, ch: 'romanticfactory', m: ['ballad', 'love'] },
+    { id: 'AVf3Mpx2J9I', t: '한 페이지가 될 수 있게', a: 'DAY6', g: '20s', sec: 206, ch: '진짜 반주 올려요', m: ['party', 'love'], alt: ['sz2fTTeaWys'] },
+    { id: 'JinY9oMPLxA', t: 'INVU', a: '태연', g: '20s', sec: 209, ch: 'lonitx', m: ['female', 'party'], alt: ['xAUMIAi5KMg'] },
+    { id: 'Jag8hdMcKks', t: '오래된 노래', a: '스탠딩에그', g: '20s', sec: 273, ch: '진짜 반주 올려요', m: ['love', 'ballad'] },
+    { id: '_5q6kGmKJJ0', t: 'Beautiful', a: 'Crush', g: '20s', sec: 228, ch: 'Crush - Topic', m: ['love', 'female'], alt: ['HNEcD3xbizY'] },
+    { id: '77z9fwnpRMo', t: '신호등', a: '이무진', g: '20s', sec: 238, ch: 'BlankMusik', m: ['ballad'] },
+
     /* 30대 */
     { id: 'Eg-HVY6pQBk', t: '벚꽃 엔딩', a: '버스커버스커', g: '30s', sec: 257, ch: '어깨너머 통기타', m: ['memory', 'party'], alt: ['uoEMFBTZXFA'] },
     { id: 'Fbr4W5GE_qM', t: '너에게 난, 나에게 넌', a: '자전거 탄 풍경', g: '30s', sec: 231, ch: '어깨너머 통기타', m: ['memory'] },
@@ -80,6 +92,9 @@
     { id: 'pm7KUBTAuGo', t: '날씨의 요정', a: '신인류', g: '30s', sec: 227, ch: '이 바보야', m: ['ballad'] },
     { id: 'ImpdSYQpshM', t: '두사람', a: '성시경', g: '30s', sec: 258, ch: 'MR', m: ['love', 'ballad'] },
     { id: 'XncGHCau54U', t: '희재', a: '성시경', g: '30s', sec: 281, ch: 'Release - Topic', m: ['ballad', 'love'], alt: ['N2vufhC9uak'] },
+    { id: 'uwcG5Y7R3WA', t: '소녀', a: '오혁', g: '30s', sec: 227, ch: '진짜 반주 올려요', m: ['memory', 'ballad'] },
+    { id: '_BegycZzBaA', t: '좋니', a: '윤종신', g: '30s', sec: 329, ch: '진짜 반주 올려요', m: ['ballad', 'love'], alt: ['HlfpRGI_x3k'] },
+    { id: 'nV2tkWs2G9A', t: '왜 그래', a: '김현철', g: '30s', sec: 272, ch: 'Kim Hyun Chul - Topic', m: ['memory', 'party'], alt: ['zyn3zs2ljjU'] },
 
     /* 40대 */
     { id: '7DtGGZP96RE', t: '서른 즈음에', a: '김광석', g: '40s', sec: 284, ch: 'RockCrabSinabro', m: ['memory', 'ballad'], alt: ['LqZLO-X23Qg'] },
@@ -219,6 +234,16 @@
   if (!st.custom || typeof st.custom !== 'object' || Array.isArray(st.custom)) st.custom = {};
   if (!st.adMem || typeof st.adMem !== 'object' || Array.isArray(st.adMem)) st.adMem = {};
   if (!AGES.some(function (a) { return a.k === st.group; })) st.group = 'all';
+  /* 저장값이 깨져 있어도 앱이 멈추지 않게 형태를 보정합니다. */
+  if (!st.current || typeof st.current !== 'object' || !st.current.id || typeof st.current.id !== 'string') st.current = null;
+  st.queue = st.queue.filter(function (s) { return s && typeof s === 'object' && typeof s.id === 'string' && s.id.length === 11; });
+  st.history = st.history.filter(function (h) { return h && typeof h === 'object' && typeof h.score === 'number' && isFinite(h.score); });
+  st.credit = (typeof st.credit === 'number' && isFinite(st.credit)) ? clamp(Math.round(st.credit), 0, 999) : 10;
+  st.offset = (typeof st.offset === 'number' && isFinite(st.offset)) ? clamp(st.offset, -8, 8) : 0;
+  st.size = (typeof st.size === 'number' && isFinite(st.size)) ? clamp(st.size, 16, 38) : 22;
+  st.vol = (typeof st.vol === 'number' && isFinite(st.vol)) ? clamp(st.vol, 0, 100) : 80;
+  if (['dark', 'light'].indexOf(st.theme) < 0) st.theme = 'dark';
+  if (['video', 'art'].indexOf(st.bg) < 0) st.bg = 'video';
 
   function save() {
     write(K.cur, st.current); write(K.queue, st.queue);
@@ -226,6 +251,22 @@
   }
 
   function songById(id) { for (var i = 0; i < CATALOG.length; i++) if (CATALOG[i].id === id) return CATALOG[i]; return null; }
+  /* 붙여넣은 제목·가수로 카탈로그의 재생 확인된 반주를 찾습니다. */
+  function findSongByName(title, artist) {
+    var nt = norm(title || ''), na = norm(artist || '');
+    if (!nt) return null;
+    var best = null, bestScore = 0;
+    for (var i = 0; i < CATALOG.length; i++) {
+      var s = CATALOG[i], st2 = norm(s.t), sa = norm(s.a);
+      if (!st2) continue;
+      var sc = 0;
+      if (st2 === nt) sc = 100;
+      else if (nt.length >= 3 && (nt.indexOf(st2) >= 0 || st2.indexOf(nt) >= 0)) sc = 70 - Math.abs(st2.length - nt.length);
+      if (sc && na && (na.indexOf(sa) >= 0 || sa.indexOf(na) >= 0)) sc += 30;
+      if (sc > bestScore) { bestScore = sc; best = s; }
+    }
+    return bestScore >= 60 ? best : null;
+  }
   function nowId() { return (st.current && (st.current.baseId || st.current.id)) || ''; }
   function altList(s) {
     if (!s) return [];
@@ -317,14 +358,17 @@
           '<button class="sbtn" data-act="add" aria-label="예약에 담기"><svg class="i"><use href="#i-plus"/></svg></button>' +
           '<button class="sbtn go" data-act="now" aria-label="바로 부르기"><svg class="i"><use href="#i-play"/></svg></button>' +
         '</div></li>';
-    }).join('') : '<li class="empty">‘' + esc(q || mood.label) + '’에 맞는 곡이 목록에 없습니다.<br><b>TJ노래방 채널</b>에서 찾아 링크로 담아 보세요.' +
-      '<div class="links">' +
-        '<a class="mini tj" href="' + CHANNELS.tj.search + encodeURIComponent(q || '노래방') + '" target="_blank" rel="noopener">TJ노래방에서 ‘' + esc(q || '노래방') + '’ 찾기</a>' +
-        '<a class="mini" href="' + CHANNELS.yt.search + encodeURIComponent((q ? q + ' ' : '') + '노래방 MR') + '" target="_blank" rel="noopener">유튜브 전체</a>' +
-      '</div></li>';
+    }).join('') : '<li class="empty tjempty">' +
+        '<b class="etitle">‘' + esc(q || mood.label) + '’는 아직 목록에 없어요</b>' +
+        '<p class="esub">TJ노래방 채널에서 곡을 찾고, 재생되는 영상 주소를 붙여넣으면 바로 부를 수 있어요. TJ 공식 영상은 화면 재생이 막혀(오류 150) 담기지 않습니다.</p>' +
+        '<a class="tjlink" href="' + CHANNELS.tj.search + encodeURIComponent(q || '노래방') + '" target="_blank" rel="noopener">TJ노래방 채널에서 ‘' + esc(q || '노래방') + '’ 찾기</a>' +
+        '<div class="links">' +
+          '<button class="mini" data-do="paste">주소 붙여넣기</button>' +
+          '<a class="mini" href="' + CHANNELS.yt.search + encodeURIComponent((q ? q + ' ' : '') + '노래방 MR') + '" target="_blank" rel="noopener">유튜브 전체</a>' +
+        '</div></li>';
 
     $('#listNote').textContent = items.length
-      ? '총 ' + CATALOG.length + '곡 · 2026-12-11 화면 재생 실측 확인 · TJ 공식 채널 영상은 재생 차단(오류 150)으로 제외'
+      ? '총 ' + CATALOG.length + '곡 · 2026-12-12 화면 재생 실측 확인 · TJ 공식 채널 영상은 재생 차단(오류 150)으로 제외'
       : '목록에 없어도 TJ노래방 채널에서 찾아 주소만 붙여넣으면 부를 수 있습니다.';
   }
 
@@ -345,6 +389,12 @@
     $('#qBadge').hidden = !q.length;
     $('#qBadge').textContent = q.length;
     $('#tQ').textContent = q.length;
+    var total = q.reduce(function (a, s) { return a + (s.sec || 0); }, 0);
+    if ($('#qMeta')) {
+      $('#qMeta').innerHTML = q.length
+        ? '대기 <b>' + q.length + '곡</b>' + (total ? ' · 약 ' + Math.max(1, Math.round(total / 60)) + '분' : '') + ' · 곡이 끝나면 자동으로 이어집니다'
+        : '예약이 비어 있습니다. 찾기에서 곡을 담으면 무대에서 자동으로 이어집니다.';
+    }
     $('#queueList').innerHTML = q.length ? q.map(function (s, i) {
       return '<li class="qrow' + (i === 0 ? ' next' : '') + '" data-uid="' + esc(s.uid) + '">' +
         '<span class="no">' + (i === 0 ? 'NEXT' : ('0' + (i + 1)).slice(-2)) + '</span>' +
@@ -474,7 +524,7 @@
   var HTTP_OK = /^https?:$/.test(location.protocol);
   var mode = HTTP_OK ? 'api' : 'file';
   var player = null, apiPromise = null, gen = 0;
-  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [];
+  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1;
   var tickTimer = 0;
 
   function loadAPI() {
@@ -534,12 +584,26 @@
     });
   }
 
+  function syncSwap() {
+    var s = st.current, btn = $('#lySwap');
+    if (!btn) return;
+    var m = s ? findSongByName(s.title || s.t || '', s.artist || s.a || '') : null;
+    if (m && s && m.id !== s.id) {
+      btn.hidden = false;
+      btn.setAttribute('data-id', m.id);
+      btn.textContent = '‘' + m.t + '’ 반주로 바꾸기';
+    } else btn.hidden = true;
+  }
+
   function showEmbedFallback(song, reason) {
     setLive('화면 재생 불가');
     showAd(false);
     var yt = $('#lyYt');
     if (song) { yt.href = 'https://www.youtube.com/watch?v=' + song.id; yt.hidden = false; }
+    syncSwap();
     $('#lyEmpty').hidden = false;
+    $('#lyBig').textContent = reason === 'file' ? '앱으로 설치하면 재생됩니다' : '이 영상은 화면에 못 띄워요';
+    setLyNote('');
     $('#lyEmptyMsg').textContent = reason === 'file'
       ? '파일로 연 페이지(file://)라 브라우저가 화면 재생을 막습니다. 홈 화면 앱으로 설치하면 재생됩니다.'
       : '이 영상은 화면에 띄울 수 없습니다. 유튜브에서 바로 여세요.';
@@ -573,16 +637,22 @@
     var isTJ = s && /TJ\s*노래방|TJ Karaoke/i.test((s.ch || '') + ' ' + (s.title || ''));
     setLive('재생 불가');
     $('#lyEmpty').hidden = false;
+    $('#lyBig').textContent = '이 영상은 화면에 못 띄워요';
+    setLyNote('');
     $('#lyEmptyMsg').innerHTML = esc(msg) + (code === 150 || code === 101
       ? '<br><br>TJ노래방 공식 채널 영상은 이렇게 막혀 있습니다(오류 150 실측). 유튜브에서 열거나, 재생되는 MR로 바꿔 주세요.' : '');
     $('#lyInner').innerHTML = '';
     adLog.push({ at: Date.now(), kind: 'error', code: code, id: s && s.id });
     var yt = $('#lyYt');
     if (s) { yt.href = 'https://www.youtube.com/watch?v=' + s.id; yt.hidden = false; }
+    syncSwap();
     toast('유튜브에서 열어 반주를 틀어 주세요', 3000);
   }
 
-  function setLive(t) { $('#stLive').lastChild.nodeValue = t; }
+  function setLive(t) {
+    $('#stLive').lastChild.nodeValue = t;
+    $('#stLive').classList.toggle('idle', !/재생 중/.test(t));
+  }
 
   function playSong(song) {
     if (!song) return;
@@ -610,6 +680,7 @@
       lyr.reset();
       renderLyrics();
       $('#lyYt').hidden = true;
+      $('#lySwap').hidden = true;
       $('#lyEmptyMsg').textContent = '싱크 가사를 찾는 중입니다…';
     }
     save();
@@ -657,13 +728,15 @@
   }
 
   /* ---------- 광고 감지 ---------- */
+  /* 광고 판정은 보수적으로: 확실한 신호(영상 ID 불일치, 길이 이상)만 광고로 봅니다.
+     느린 버퍼링을 광고로 오인하면 멀쩡한 반주에 안내가 뜨므로 따로 처리합니다. */
   function adEvaluate(x) {
     if (!x || x.state === -1) return null;
     if (x.state !== 1 && x.state !== 3) return null;
     if (x.vid && x.songId && x.vid !== x.songId) return 'ad-id';
     if (x.exp > 40 && x.dur > 4 && Math.abs(x.dur - x.exp) > 25 && x.cur < 30) return 'ad-length';
-    if (!x.dur && x.waited > 2.5) return 'ad-empty';
-    if (x.state === 3 && x.cur > 1 && x.waited > 4 && x.cur < 60) return 'ad-buffer';
+    if (!x.dur && x.waited > 9 && !x.playing) return 'ad-empty';
+    if (x.state === 3 && x.waited > 14 && x.cur < 2) return 'slow';
     return null;
   }
 
@@ -680,8 +753,13 @@
       exp: st.current.sec || 0,
       vid: vd && vd.video_id,
       songId: st.current.id,
+      playing: state === 1,
       waited: (performance.now() - playerStartAt) / 1000
     });
+    if (sig === 'slow') {
+      if (!adVisible) setLive('준비 중 · 잠시 걸리고 있어요');
+      return;
+    }
     if (sig) {
       if (!adVisible) {
         adLog.push({ at: Date.now(), kind: sig, id: st.current.id });
@@ -692,7 +770,7 @@
             adTimer = 0;
             if (!adVisible) return;
             if (hasAltNow() && !adSwitchTried) { switchAlt('ad'); }
-            else if (adReloads < 1) { toast('광고를 넘기고 다시 불러옵니다', 1800); refreshPlayer(true); }
+            else if (adReloads < 1) { toast('광고를 피해 다시 불러옵니다', 1800); refreshPlayer(true); }
           }, 1400);
         }
       }
@@ -710,17 +788,38 @@
   }
   function showAd(on, hasAlt) {
     adVisible = !!on;
-    if (on) adShownAt = performance.now();
+    if (on) { adShownAt = performance.now(); adElapsed = 0; }
     $('#stAd').hidden = !on;
     $('#adAlt').hidden = !hasAlt;
+    $('#adStepAlt').hidden = !hasAlt;
+    if (on) {
+      $('#adTime').textContent = '0:00';
+      $('#adTitle').textContent = '광고가 재생되고 있어요';
+      $('#adWarn').textContent = '15초 광고는 유튜브 화면에서만 끝낼 수 있어요 · 새로고침하면 광고가 다시 붙을 수 있습니다.';
+      if (st.current) $('#adOut').href = 'https://www.youtube.com/watch?v=' + st.current.id;
+    }
     if (!on) toggleAdView(false);
+  }
+  function adTick() {
+    if (!adVisible) return;
+    var sec = Math.floor((performance.now() - adShownAt) / 1000);
+    if (sec === adElapsed) return;
+    adElapsed = sec;
+    $('#adTime').textContent = fmt(sec);
+    if (sec >= 20) {
+      $('#adTitle').textContent = '긴 광고가 이어지고 있어요';
+      $('#adWarn').textContent = '스킵이 없는 광고입니다. ‘다른 반주로’ 또는 ‘유튜브 앱’으로 넘어가는 편이 빨라요.';
+    } else if (sec >= 8) {
+      $('#adWarn').textContent = '건너뛰기 버튼이 아직 안 보이면 조금만 기다려 주세요 · 15초 광고는 끝까지 봐야 해요.';
+    }
   }
 
   function toggleAdView(on) {
     var stg = $('#stage');
     var next = (typeof on === 'boolean') ? on : !stg.classList.contains('adview');
     stg.classList.toggle('adview', next);
-    $('#adView').textContent = next ? '무대 복귀' : '광고 화면';
+    $('#adView').textContent = next ? '무대 복귀' : '유튜브 화면 열기';
+    if (next) toast('유튜브 화면에서 재생 중이에요 · 오른쪽 아래 ‘건너뛰기’를 누르세요', 3600);
   }
 
   function skipAd() {
@@ -736,6 +835,7 @@
     var next = null;
     for (var i = 0; i < list.length; i++) { if (list[i] !== s.id) { next = list[i]; break; } }
     if (!next) { toast('이 곡에는 대체 반주가 없습니다'); return false; }
+    var at = playerTime();
     st.current = Object.assign({}, s, {
       id: next,
       baseId: s.baseId || s.id,
@@ -750,6 +850,9 @@
     showAd(false);
     mountPlayer(st.current, true);
     loadLyrics(st.current);
+    if (at > 5) {
+      setTimeout(function () { try { if (player && player.seekTo) player.seekTo(at, true); } catch (e) {} }, 1800);
+    }
     toast(reason === 'ad' ? '광고를 피해 다른 반주로 바꿨습니다' : '다른 반주로 바꿨습니다', 2600);
     vibrate(8);
     return true;
@@ -826,6 +929,14 @@
     box.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }
 
+  function setLyNote(t) {
+    var el = $('#lyNote');
+    if (!el) return;
+    if (!t) { el.hidden = true; el.textContent = ''; return; }
+    el.textContent = t;
+    el.hidden = false;
+  }
+
   function renderLyrics() {
     var box = $('#lyInner');
     follow.on = true;
@@ -834,6 +945,7 @@
     lyr.els = [];
     if (lyr.mode === 'synced') {
       $('#lyEmpty').hidden = true;
+      setLyNote('');
       box.innerHTML = lyr.lines.map(function (l, i) {
         return '<p class="ly has-fill" data-i="' + i + '"><span>' + esc(l.text) + '</span><span class="fl" aria-hidden="true">' + esc(l.text) + '</span></p>';
       }).join('');
@@ -843,12 +955,14 @@
       paintLyrics(playerTime());
     } else if (lyr.mode === 'plain') {
       $('#lyEmpty').hidden = true;
+      setLyNote('싱크 없는 가사 · 누르면 직접 입력');
       box.innerHTML = lyr.raw.split(/\r?\n/).map(function (line) {
         return line.trim() ? '<p class="ly plain-line">' + esc(line) + '</p>' : '<p class="ly gap"></p>';
       }).join('');
       lyr.els = [];
     } else {
       box.innerHTML = '';
+      setLyNote('');
       $('#lyEmpty').hidden = false;
     }
   }
@@ -921,6 +1035,7 @@
       setLyricStatus('내장 가사 · ' + built.title);
     } else {
       $('#lyEmpty').hidden = false;
+      $('#lyBig').textContent = '가사를 준비하고 있어요';
       $('#lyEmptyMsg').textContent = '싱크 가사를 찾는 중입니다…';
       setLyricStatus('가사 찾는 중');
     }
@@ -956,6 +1071,7 @@
         if (shownBuiltin) { setLyricStatus('내장 가사 · ' + built.title); return; }
         lyr.mode = 'none'; renderLyrics();
         setLyricStatus('가사를 찾지 못했어요');
+        $('#lyBig').textContent = '가사가 없어도 부를 수 있어요';
         $('#lyEmptyMsg').textContent = '가사를 찾지 못했습니다. 직접 입력하거나 TJ 채널의 가사 영상을 참고하세요.';
         return;
       }
@@ -990,6 +1106,7 @@
      ========================================================= */
   function openStage() {
     $('#stage').classList.remove('hidden');
+    $('#stage').removeAttribute('inert');
     $('#stage').setAttribute('aria-hidden', 'false');
     document.body.classList.add('locked');
     syncWake();
@@ -998,9 +1115,12 @@
   function closeStage() {
     $('#stage').classList.add('hidden');
     $('#stage').setAttribute('aria-hidden', 'true');
+    $('#stage').setAttribute('inert', '');
     document.body.classList.remove('locked');
     $('#volPop').hidden = true;
     toggleAdView(false);
+    /* 무대를 나가면 브라우저 상단바 색을 탐색 화면 색으로 되돌립니다. */
+    document.querySelector('meta[name=theme-color]').setAttribute('content', '#F4F2EC');
     renderMini();
     syncWake();
   }
@@ -1035,6 +1155,7 @@
     }
     paintLyrics(cur);
     adCheck();
+    adTick();
     if (sleepOn) updateSleepText();
     if (!document.body.classList.contains('locked') || $('#miniPlayer').classList.contains('on')) {
       if (st.current && Math.floor(cur * 2) !== tick._last) {
@@ -1108,6 +1229,11 @@
     save();
     renderCredit(); renderHistory();
     lastScore = score;
+    /* 채점 카드가 뜰 때는 반주를 멈춥니다(점수 화면과 노래가 겹치지 않게). */
+    if (mode === 'api' && player && player.pauseVideo) { try { player.pauseVideo(); } catch (e) {} }
+    var grade = score >= 98 ? 'SSS' : score >= 94 ? 'SS' : score >= 88 ? 'S' : score >= 80 ? 'A' : score >= 72 ? 'B' : 'C';
+    $('#scoreGrade').textContent = grade;
+    $('#scoreGrade').classList.toggle('hot', score >= 88);
     var sorted = st.history.slice().sort(function (a, b) { return b.score - a.score; });
     var rank = sorted.findIndex(function (r) { return r.score === score && r.title === s.title; }) + 1;
     $('#scoreNum').innerHTML = '0<small>점</small>';
@@ -1115,6 +1241,7 @@
     $('#scoreMsg').textContent = tier.msg[Math.floor(Math.random() * tier.msg.length)];
     $('#scoreRank').textContent = st.history.length > 1 ? ('명예의 전당 ' + rank + '위 · 총 ' + st.history.length + '곡') : '첫 기록을 남겼습니다';
     $('#score').classList.add('on');
+    confetti(score);
     var n = 0, step = Math.max(1, Math.round(score / 26));
     var iv = setInterval(function () {
       n += step;
@@ -1125,10 +1252,26 @@
     vibrate(score >= 85 ? [20, 40, 30] : 12);
   }
 
+  function confetti(score) {
+    var box = $('#confetti');
+    if (!box) return;
+    box.innerHTML = '';
+    if (score < 84 || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var colors = ['#B8412E', '#0E7C66', '#A9812F', '#161619', '#E0A33B', '#7DEDC6'];
+    var n = score >= 94 ? 34 : 22;
+    var html = '';
+    for (var i = 0; i < n; i++) {
+      html += '<i style="left:' + (Math.random() * 100).toFixed(1) + '%;background:' + colors[i % colors.length] +
+        ';animation-duration:' + (1.6 + Math.random() * 1.4).toFixed(2) + 's;animation-delay:' + (Math.random() * .5).toFixed(2) + 's"></i>';
+    }
+    box.innerHTML = html;
+  }
+
   function shareScore() {
     var s = st.current;
     var score = lastScore || ($('#scoreNum').textContent || '').replace(/[^0-9]/g, '');
-    var text = "희철's 노래방에서 '" + (s ? s.title : '') + "' " + score + '점 불렀습니다 🎤';
+    var g = $('#scoreGrade') ? $('#scoreGrade').textContent : '';
+    var text = "희철's 노래방에서 '" + (s ? s.title : '') + "' " + score + '점' + (g ? ' (' + g + ')' : '') + ' 불렀습니다 🎤';
     if (navigator.share) {
       navigator.share({ title: "희철's 노래방", text: text, url: location.href }).catch(function () {});
       return;
@@ -1170,6 +1313,26 @@
   function bind() {
     $$('.nav button').forEach(function (b) {
       b.addEventListener('click', function () { showView(b.getAttribute('data-v')); });
+    });
+
+    /* 공통 동작 — 빈 목록·붙여넣기 결과·TJ 바로가기 */
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest ? e.target.closest('[data-do],[data-open]') : null;
+      if (!t) return;
+      var act = t.getAttribute('data-do');
+      var id = t.getAttribute('data-id');
+      if (act === 'paste') { showView('find'); scrollToPaste(); return; }
+      if (act === 'now' && id) { var s = songById(id); if (s) { playSong(s); linkRes(''); } return; }
+      if (act === 'add' && id) {
+        var s2 = songById(id);
+        if (s2) { st.queue.push(queueItem(s2)); save(); renderQueue(); toast('예약에 담았습니다 · ' + s2.t); }
+        return;
+      }
+      var open = t.getAttribute('data-open');
+      if (open && CHANNELS[open]) {
+        window.open(CHANNELS[open].search + encodeURIComponent(query() || '노래방'), '_blank', 'noopener');
+        toast(CHANNELS[open].name + ' 채널을 새 탭에서 엽니다', 2600);
+      }
     });
 
     /* 검색 */
@@ -1230,29 +1393,70 @@
     });
 
     /* 링크 담기 */
+    function linkRes(html, cls) {
+      var el = $('#linkRes'); if (!el) return;
+      if (!html) { el.hidden = true; el.innerHTML = ''; el.className = 'linkres'; return; }
+      el.className = 'linkres' + (cls ? ' ' + cls : '');
+      el.innerHTML = html;
+      el.hidden = false;
+    }
+    function scrollToPaste() {
+      var c = $('#pasteCard');
+      if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      setTimeout(function () { try { $('#ytInput').focus({ preventScroll: true }); } catch (e) { try { $('#ytInput').focus(); } catch (e2) {} } }, 360);
+    }
+    function matchRow(song) {
+      return '<div class="lrow"><button class="mini primary" data-do="now" data-id="' + song.id + '">바로 부르기</button>' +
+        '<button class="mini" data-do="add" data-id="' + song.id + '">예약에 담기</button></div>';
+    }
     function addLink(now) {
       var id = parseYtId($('#ytInput').value);
       if (!id) { toast('유튜브 주소나 11자리 영상 ID를 넣어 주세요'); return; }
       var base = { id: id, title: '유튜브 영상 ' + id, artist: '', sec: 0, ch: 'YouTube', m: [] };
       $('#ytInput').value = '';
-      if (now) playSong(base);
-      else { st.queue.push(queueItem(base)); save(); renderQueue(); toast('예약에 담았습니다. 제목을 읽어 오는 중…'); }
+      linkRes('<b>영상을 확인하는 중…</b><span class="lsub">제목을 읽어 TJ 공식 영상인지 확인합니다.</span>', 'neutral');
       fetch('https://www.youtube.com/oembed?url=' + encodeURIComponent('https://www.youtube.com/watch?v=' + id) + '&format=json')
         .then(function (r) { if (!r.ok) throw new Error('oembed'); return r.json(); })
         .then(function (j) {
-          var clean = parseSongTitle(j.title || '');
-          var info = { title: nfc(clean.track || j.title || ''), artist: nfc(clean.artist || j.author_name || ''), ch: nfc(j.author_name || 'YouTube') };
-          if (/TJ\s*노래방|TJ Karaoke|금영|KY Karaoke/i.test(j.author_name || j.title || '')) {
-            info.tj = true;
-            toast('TJ·금영 공식 영상은 화면 재생이 막힙니다(오류 150). 유튜브로 열어 주세요.', 4200);
+          var rawTitle = j.title || '';
+          var author = nfc(j.author_name || 'YouTube');
+          var clean = parseSongTitle(rawTitle);
+          var info = { title: nfc(clean.track || rawTitle), artist: nfc(clean.artist || ''), ch: author };
+          var isOfficial = /TJ\s*노래방|TJ Karaoke|금영|KY Karaoke|태진/i.test(author + ' ' + rawTitle);
+          var match = findSongByName(clean.track || rawTitle, clean.artist || '') || findSongByName(rawTitle, '');
+
+          if (isOfficial) {
+            if (match) {
+              linkRes('<b>TJ 공식 영상은 화면 재생이 막혀요 (오류 150)</b>' +
+                '<span class="lsub">대신 <b>' + esc(match.t) + ' — ' + esc(match.a) + '</b>의 재생 확인된 반주가 있습니다.</span>' + matchRow(match));
+            } else {
+              linkRes('<b>이 곡은 아직 재생 확인된 반주가 없어요</b>' +
+                '<span class="lsub">TJ 공식 영상은 앱 안에서 열리지 않습니다. 유튜브에서 부르거나, 다른 반주 주소를 붙여넣어 주세요.</span>' +
+                '<div class="lrow"><a class="mini" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">유튜브에서 열기</a></div>', 'neutral');
+            }
+            return;
           }
+
+          if (now) playSong(base);
+          else { st.queue.push(queueItem(base)); save(); renderQueue(); }
+
           if (now && st.current && st.current.id === id) {
             Object.assign(st.current, info); save(); renderStage(); loadLyrics(st.current);
           } else {
             st.queue.forEach(function (s) { if (s.id === id) { s.title = info.title; s.artist = info.artist; s.ch = info.ch; } });
             save(); renderQueue();
           }
-        }).catch(function () {});
+          linkRes('<b>' + (now ? '무대에 올렸습니다' : '예약에 담았습니다') + ' — ' + esc(info.title) + '</b>' +
+            '<span class="lsub">' + esc(author) + ' · 화면에서 재생되지 않으면 유튜브로 열어 주세요.</span>' +
+            (match && match.id !== id ? '<div class="lrow"><button class="mini" data-do="now" data-id="' + match.id + '">‘' + esc(match.t) + '’ 확인된 반주로 부르기</button></div>' : ''), 'neutral');
+          toast(now ? '무대를 엽니다 · ' + info.title : '예약에 담았습니다 · ' + info.title);
+        })
+        .catch(function () {
+          if (now) playSong(base);
+          else { st.queue.push(queueItem(base)); save(); renderQueue(); toast('예약에 담았습니다. 제목은 나중에 읽어 옵니다'); }
+          linkRes('<b>제목을 읽지 못했지만 담았습니다</b><span class="lsub">영상이 화면에서 열리지 않으면 유튜브로 열어 주세요.</span>' +
+            '<div class="lrow"><a class="mini" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener">유튜브에서 열기</a></div>', 'neutral');
+        });
     }
     $('#btnAdd').addEventListener('click', function () { addLink(false); });
     $('#btnNow').addEventListener('click', function () { addLink(true); });
@@ -1311,7 +1515,9 @@
     }, { passive: true });
     $('#tAd').addEventListener('click', function () {
       if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
-      skipAd();
+      if (adVisible) { skipAd(); return; }
+      showAd(true, hasAltNow());
+      toast('광고가 감지되면 이 안내에서 바로 넘길 수 있어요', 2600);
     });
     $('#adSkip').addEventListener('click', function () { refreshPlayer(true); });
     $('#adAlt').addEventListener('click', function () { switchAlt('ad'); });
@@ -1380,6 +1586,22 @@
     }
     $('#lyFind').addEventListener('click', openLyricsSheet);
     $('#lyEdit').addEventListener('click', openLyricsSheet);
+    $('#lySwap').addEventListener('click', function () {
+      var id = this.getAttribute('data-id');
+      var s = id ? songById(id) : null;
+      if (s) { playSong(s); toast('‘' + s.t + '’ 재생 확인된 반주로 바꿨습니다', 2600); }
+    });
+    $('#lyNote').addEventListener('click', function () { if (st.current) openLyricsSheet(); });
+    $('#lyInner').addEventListener('click', function (e) {
+      if (lyr.mode !== 'synced') return;
+      var p = e.target.closest ? e.target.closest('.ly[data-i]') : null;
+      if (!p || !player || !player.seekTo) return;
+      var i = parseInt(p.getAttribute('data-i'), 10);
+      if (!(i >= 0) || !lyr.lines[i]) return;
+      try { player.seekTo(lyr.lines[i].t, true); player.playVideo(); } catch (x) { return; }
+      lyr.lastIdx = -2;
+      toast('가사 위치로 이동했습니다', 1400);
+    });
     $('#lyrSheetClose').addEventListener('click', function () { $('#sheetLyrics').classList.remove('on'); });
     $('#lyrGo').addEventListener('click', function () {
       var q = $('#lyrQuery').value.trim();
@@ -1439,14 +1661,16 @@
     });
 
     /* 채점 카드 */
-    $('#scoreClose').addEventListener('click', function () { $('#score').classList.remove('on'); });
+    $('#scoreClose').addEventListener('click', function () { $('#score').classList.remove('on'); $('#confetti').innerHTML = ''; });
     $('#scoreShare').addEventListener('click', shareScore);
     $('#scoreAgain').addEventListener('click', function () {
       $('#score').classList.remove('on');
+      $('#confetti').innerHTML = '';
       restartSong();
     });
     $('#scoreNext').addEventListener('click', function () {
       $('#score').classList.remove('on');
+      $('#confetti').innerHTML = '';
       if (st.queue.length) playNext(false); else { closeStage(); showView('find'); }
     });
 
