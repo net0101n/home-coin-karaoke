@@ -364,14 +364,15 @@ body.searching .moods,body.searching .ages{display:none}
 .st-ad #adClose{width:30px;padding:0;color:rgba(255,255,255,.6);background:rgba(255,255,255,.08)}
 
 /* tools */
-.st-tools{position:relative;z-index:3;display:flex;justify-content:center;gap:6px;padding:2px 12px 4px;flex-wrap:wrap}
+.st-tools{position:relative;z-index:3;display:flex;justify-content:center;gap:4px;padding:2px 8px 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.st-tools::-webkit-scrollbar{display:none}
 .tool{
-  display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:999px;
+  display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 10px;border-radius:999px;
   border:1px solid var(--st-line);background:var(--st-glass);color:var(--st-ink);
-  font-size:10.5px;font-weight:600;opacity:.82;white-space:nowrap;
+  font-size:10px;font-weight:600;opacity:.82;white-space:nowrap;flex:none;
 }
 .tool:active{opacity:1;transform:translateY(.5px)}
-.tool .i{width:13px;height:13px}
+.tool .i{width:12px;height:12px}
 .tool.on{background:rgba(125,237,198,.16);border-color:rgba(125,237,198,.32);color:#8DF0CE}
 .stage[data-theme="light"] .tool.on{background:rgba(11,138,108,.12);border-color:rgba(11,138,108,.3);color:#0B8A6C}
 .tool b{font-weight:750}
