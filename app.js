@@ -524,7 +524,7 @@
   var HTTP_OK = /^https?:$/.test(location.protocol);
   var mode = HTTP_OK ? 'api' : 'file';
   var player = null, apiPromise = null, gen = 0;
-  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1;
+  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1, adManual = false, adManualTimer = 0;
   var tickTimer = 0;
 
   function loadAPI() {
@@ -779,36 +779,45 @@
     }
   }
   function hideAdIfEnded() {
-    if (!adVisible) return;
+    if (!adVisible || adManual) return;
     if (performance.now() - adShownAt > 1500) showAd(false);
   }
   function hasAltNow() {
     if (!st.current) return false;
     return altList(st.current).some(function (id) { return id !== st.current.id; });
   }
-  function showAd(on, hasAlt) {
+  function showAd(on, hasAlt, manual) {
     adVisible = !!on;
+    adManual = !!manual && !!on;
+    clearTimeout(adManualTimer);
     if (on) { adShownAt = performance.now(); adElapsed = 0; }
     $('#stAd').hidden = !on;
     $('#adAlt').hidden = !hasAlt;
     $('#adStepAlt').hidden = !hasAlt;
     if (on) {
+      $('#adTime').hidden = !!manual;
       $('#adTime').textContent = '0:00';
-      $('#adTitle').textContent = '광고가 재생되고 있어요';
-      $('#adWarn').textContent = '15초 광고는 유튜브 화면에서만 끝낼 수 있어요 · 새로고침하면 광고가 다시 붙을 수 있습니다.';
-      if (st.current) $('#adOut').href = 'https://www.youtube.com/watch?v=' + st.current.id;
+      $('#adTitle').textContent = manual ? '광고가 나오면 이렇게 넘기세요' : '광고가 재생되고 있어요';
+      $('#adWarn').textContent = manual
+        ? '지금은 광고가 재생 중이 아닙니다. 실제 광고가 붙으면 이 안내가 자동으로 뜨고, 8초·20초에 문구가 바뀝니다.'
+        : '15초 광고는 유튜브 화면에서만 끝낼 수 있어요. 건너뛰기가 없으면 다른 반주가 더 빠릅니다.';
+      if (st.current) {
+        var aq = ((st.current.title || st.current.t || '') + ' ' + (st.current.artist || st.current.a || '') + ' MR').trim();
+        $('#adOut').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(aq);
+      }
+      if (manual) adManualTimer = setTimeout(function () { if (adManual) showAd(false); }, 6500);
     }
     if (!on) toggleAdView(false);
   }
   function adTick() {
-    if (!adVisible) return;
+    if (!adVisible || adManual) return;
     var sec = Math.floor((performance.now() - adShownAt) / 1000);
     if (sec === adElapsed) return;
     adElapsed = sec;
     $('#adTime').textContent = fmt(sec);
     if (sec >= 20) {
       $('#adTitle').textContent = '긴 광고가 이어지고 있어요';
-      $('#adWarn').textContent = '스킵이 없는 광고입니다. ‘다른 반주로’ 또는 ‘유튜브 앱’으로 넘어가는 편이 빨라요.';
+      $('#adWarn').textContent = '스킵이 없는 광고입니다. ‘다른 반주로’ 또는 ‘유튜브에서 다른 반주’로 넘어가는 편이 빨라요.';
     } else if (sec >= 8) {
       $('#adWarn').textContent = '건너뛰기 버튼이 아직 안 보이면 조금만 기다려 주세요 · 15초 광고는 끝까지 봐야 해요.';
     }
@@ -1516,7 +1525,7 @@
     $('#tAd').addEventListener('click', function () {
       if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
       if (adVisible) { skipAd(); return; }
-      showAd(true, hasAltNow());
+      showAd(true, hasAltNow(), true);
       toast('광고가 감지되면 이 안내에서 바로 넘길 수 있어요', 2600);
     });
     $('#adSkip').addEventListener('click', function () { refreshPlayer(true); });
