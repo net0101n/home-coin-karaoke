@@ -169,10 +169,7 @@ main{
 
 /* ---------- 연령 탭 ---------- */
 .ages{
-  display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px;
-  -webkit-overflow-scrolling:touch;
-  mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 22px),transparent 100%);
-  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 16px,#000 calc(100% - 22px),transparent 100%);
+  display:flex;flex-wrap:wrap;gap:6px;padding:2px 0 4px;
 }
 .ages::-webkit-scrollbar{display:none}
 .age{
