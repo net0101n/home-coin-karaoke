@@ -7,5 +7,9 @@
   .lbl{padding:4px 2px}
 </style></head>
 <body>
-<div><div class="lbl">390 × 780 (Android Chrome)</div><div class="dev"><iframe src="./index.html?m=1"></iframe></div></div>
+<div><div class="lbl" id="lbl">390 × 780 (Android Chrome)</div><div class="dev"><iframe id="fr"></iframe></div></div>
+<script>
+  var v = new URLSearchParams(location.search).get('v') || '0';
+  document.getElementById('fr').src = './index.html?mobile=' + encodeURIComponent(v);
+</script>
 </body></html>
