@@ -410,7 +410,7 @@ body.searching .moods,body.searching .ages{display:none}
 .stage.adview .bg-video{opacity:1;filter:none;transform:none;z-index:8;pointer-events:auto;background:#000}
 .stage.adview .bg-video iframe{width:100%;height:100%}
 .stage.adview .bg-img,.stage.adview .bg-scrim{opacity:0;pointer-events:none}
-.stage.adview .st-top,.stage.adview .st-prog,.stage.adview .st-lyrics,.stage.adview .st-tools,.stage.adview .st-controls,.stage.adview .volpop,.stage.adview .follow-pill{opacity:0!important;pointer-events:none!important}
+.stage.adview .st-top,.stage.adview .st-prog,.stage.adview .st-lyrics,.stage.adview .st-tools,.stage.adview .st-controls,.stage.adview .volpop,.stage.adview .follow-pill{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 .stage.adview .st-ad{z-index:9;background:rgba(18,18,22,.94);position:fixed;top:calc(8px + var(--safe-t));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 16px));margin:0}
 .stage.adview .st-ad .adsteps{display:none}
 .stage.adview .st-ad .adwarn{margin-top:8px;font-size:10.5px;color:rgba(255,255,255,.62)}
