@@ -519,9 +519,10 @@ main{
   .brand .seal{display:none}
 }
 @media (max-width:430px){
-  .lyrics-head .stat{flex:1 0 100%;order:9}
-  .lyrics-head .tiny{flex:1 1 0;min-width:0;text-align:center}
-  .lyrics-head #lyrEdit{flex:1 0 100%}
+  .lyrics-head h3{order:1}
+  .lyrics-head .stat{order:2;flex:1 1 auto;min-width:0}
+  .lyrics-head .tiny{order:3;flex:1 1 0;min-width:0;padding:0 4px;text-align:center}
+  .lyrics-head #lyrEdit{flex:0 0 auto;padding:0 10px}
 }
 @media (max-width:400px){
   .brand p{display:none}
