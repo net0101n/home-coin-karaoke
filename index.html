@@ -16,6 +16,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=IBM+Plex+Sans+KR:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!--DEBUG-->
+<script>window.__errs=[];addEventListener("error",function(e){window.__errs.push((e.message||"")+" @"+(e.filename||"").split("/").pop()+":"+(e.lineno||""))});addEventListener("unhandledrejection",function(e){window.__errs.push("rej:"+String((e.reason&&e.reason.message)||e.reason))});</script>
 <style>
 /* ================================================================
    우리집 코인노래방 — 매트 하드웨어 · 에디토리얼 톤
@@ -163,6 +165,8 @@ main{
 .ages{
   display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;
   -webkit-overflow-scrolling:touch;
+  mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 22px),transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 22px),transparent 100%);
 }
 .ages::-webkit-scrollbar{display:none}
 .age{
@@ -506,6 +510,12 @@ main{
 @media (min-width:960px){
   body{display:flex;flex-direction:column}
   .top{order:0}main{order:2;width:100%}.tabs{order:1;width:100%}
+}
+@media (max-width:410px){
+  .brand .seal{display:none}
+}
+@media (max-width:430px){
+  .lyrics-head .stat{flex:1 0 100%;order:9}
 }
 @media (max-width:400px){
   .brand p{display:none}
