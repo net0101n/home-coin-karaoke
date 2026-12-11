@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA · 희철's 노래방</title>
+<style>
+  body{margin:0;font:13px/1.5 system-ui,sans-serif;background:#1d1d21;color:#eee}
+  #out{padding:10px 14px;font-family:ui-monospace,monospace;font-size:12px;white-space:pre-wrap}
+  #grid{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px}
+  #grid>div{background:#000}
+  .frames{display:flex;gap:24px;padding:16px;align-items:flex-start;background:#8b8b90}
+  .frames figure{margin:0}
+  .frames figcaption{color:#111;font:12px/1.4 system-ui;margin-bottom:6px}
+  iframe{border:0;background:#fff;display:block;box-shadow:0 6px 30px rgba(0,0,0,.35)}
+</style>
+</head>
+<body>
+<div id="out">init…</div>
+<div id="grid"></div>
+<div class="frames" id="frames" hidden></div>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var ids = (p.get('embed') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  var out = document.getElementById('out');
+  window.__R = {};
+  window.__DONE = false;
+  function render() { out.textContent = JSON.stringify(window.__R, null, 0); }
+  window.onYouTubeIframeAPIReady = function () {
+    if (!ids.length) { out.textContent = 'no ids'; window.__DONE = true; return; }
+    ids.forEach(function (id, i) {
+      var d = document.createElement('div'); d.id = 'yt' + i; d.style.width = '240px'; d.style.height = '135px';
+      document.getElementById('grid').appendChild(d);
+      try {
+        new YT.Player('yt' + i, {
+          videoId: id, width: 240, height: 135,
+          playerVars: { autoplay: 0, controls: 0, rel: 0, playsinline: 1, origin: location.origin, mute: 1 },
+          events: {
+            onReady: function (e) { window.__R[id] = 'ready'; render(); var t = 0; try { t = e.target.getDuration(); } catch (x) {} if (t) window.__R[id] = 'ready:' + Math.round(t); render(); },
+            onError: function (e) { window.__R[id] = 'ERR' + e.data; render(); },
+            onStateChange: function (e) { var cur = window.__R[id] || ''; if (cur.indexOf('state') < 0 && e.data === 1) { window.__R[id] = cur + '/playing'; render(); } }
+          }
+        });
+      } catch (err) { window.__R[id] = 'throw'; render(); }
+    });
+    setTimeout(function () { ids.forEach(function (id) { if (!window.__R[id]) window.__R[id] = 'no-event'; }); render(); window.__DONE = true; }, 9000);
+  };
+  var src = document.createElement('script'); src.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(src);
+
+  if (p.get('view') === 'app') {
+    var fr = document.getElementById('frames'); fr.hidden = false;
+    var q = p.get('q') || '';
+    [['390×844', 390, 844], ['360×740', 360, 740], ['1920 폭', 1180, 900]].forEach(function (s) {
+      var fig = document.createElement('figure');
+      fig.innerHTML = '<figcaption>' + s[0] + '</figcaption>';
+      var f = document.createElement('iframe');
+      f.width = s[1]; f.height = s[2]; f.src = './index.html' + (q ? '?' + q : '');
+      fig.appendChild(f); fr.appendChild(fig);
+    });
+  }
+})();
+</script>
+</body>
+</html>
