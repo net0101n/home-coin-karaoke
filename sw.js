@@ -1,5 +1,5 @@
 /* 희철's 노래방 — 오프라인 셸 캐시 (v6) */
-const CACHE = 'home-coin-karaoke-v6';
+const CACHE = 'home-coin-karaoke-v7';
 const FONT_CACHE = 'home-coin-karaoke-fonts-v1';
 const SHELL = [
   './',
@@ -64,6 +64,18 @@ self.addEventListener('fetch', (e) => {
         caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
         return res;
       }).catch(() => caches.match('./index.html').then((r) => r || caches.match('./')))
+    );
+    return;
+  }
+
+  /* 코드·스타일은 네트워크 우선(업데이트가 바로 반영), 실패하면 캐시로 폴백 */
+  if (/\.(?:js|css|html|webmanifest)$/.test(url.pathname)) {
+    e.respondWith(
+      fetch(req).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(req))
     );
     return;
   }
