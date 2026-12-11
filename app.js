@@ -1500,7 +1500,7 @@
     /* 진단용(읽기 전용) — 광고 판정 로직을 그대로 검사할 수 있게 둡니다. */
     window.__HK = {
       version: 'v2',
-      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), theme: st.theme, adAuto: st.adAuto }; },
+      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), theme: st.theme, adAuto: st.adAuto, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view }; },
       get adLog() { return adLog.slice(); },
       adEvaluate: adEvaluate,
       songs: CATALOG.length
