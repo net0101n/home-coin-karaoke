@@ -210,7 +210,7 @@
     mood: 'all',
     theme: read(K.theme, 'dark'),
     bg: read(K.bg, 'video'),
-    adAuto: read(K.adAuto, true),
+    adAuto: read(K.adAuto, false),
     adMem: read(K.adMem, {}),
     vol: read(K.vol, 80)
   };
@@ -1587,7 +1587,20 @@
     /* 진단용(읽기 전용) — 광고 판정 로직을 그대로 검사할 수 있게 둡니다. */
     window.__HK = {
       version: 'v2',
-      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), theme: st.theme, adAuto: st.adAuto, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view, alt: altList(st.current).length }; },
+      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), raw: (function(){ try { return player && player.getPlayerState ? player.getPlayerState() : null; } catch (e) { return 'err'; } })(), theme: st.theme, adAuto: st.adAuto, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view, alt: altList(st.current).length }; },
+      probe: function () {
+        if (!player) return null;
+        var o = {};
+        try { o.state = player.getPlayerState(); } catch (e) { o.state = 'err'; }
+        try { o.cur = Math.round(player.getCurrentTime() * 10) / 10; } catch (e) {}
+        try { o.dur = Math.round(player.getDuration() * 10) / 10; } catch (e) {}
+        try { var vd = player.getVideoData(); o.vid = vd && vd.video_id; o.title = vd && vd.title; } catch (e) {}
+        try { o.loaded = player.getVideoLoadedFraction(); } catch (e) {}
+        o.waited = Math.round((performance.now() - playerStartAt) / 100) / 10;
+        o.songId = st.current && st.current.id;
+        o.sig = adEvaluate({ state: o.state, cur: o.cur, dur: o.dur, exp: (st.current && st.current.sec) || 0, vid: o.vid, songId: o.songId, waited: o.waited });
+        return o;
+      },
       get adMem() { return st.adMem; },
       get adLog() { return adLog.slice(); },
       adEvaluate: adEvaluate,
