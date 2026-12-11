@@ -382,6 +382,15 @@
      5. 예약 · 기록
      ========================================================= */
   function queueItem(s) { return { id: s.id, baseId: s.baseId || s.id, alt: altList(s), title: s.t || s.title, artist: s.a || s.artist || '', dur: s.sec ? fmt(s.sec) : (s.dur || ''), sec: s.sec || 0, ch: s.ch || '', uid: uid() }; }
+  function itemSec(s) {
+    if (!s) return 0;
+    if (s.sec > 0) return s.sec;
+    var c = songById(s.id);
+    if (c && c.sec > 0) return c.sec;
+    var m = String(s.dur || '').split(':');
+    if (m.length === 2) return (parseInt(m[0], 10) || 0) * 60 + (parseInt(m[1], 10) || 0);
+    return 0;
+  }
 
   function renderQueue() {
     var q = st.queue;
@@ -389,7 +398,7 @@
     $('#qBadge').hidden = !q.length;
     $('#qBadge').textContent = q.length;
     $('#tQ').textContent = q.length;
-    var total = q.reduce(function (a, s) { return a + (s.sec || 0); }, 0);
+    var total = q.reduce(function (a, s) { return a + itemSec(s); }, 0);
     if ($('#qMeta')) {
       $('#qMeta').innerHTML = q.length
         ? '대기 <b>' + q.length + '곡</b>' + (total ? ' · 약 ' + Math.max(1, Math.round(total / 60)) + '분' : '') + ' · 곡이 끝나면 자동으로 이어집니다'
