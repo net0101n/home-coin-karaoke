@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>embed test</title>
+<style>body{font:13px/1.4 monospace;background:#111;color:#eee;padding:12px}td{padding:2px 6px;border-bottom:1px solid #333}.ok{color:#3f6}.bad{color:#f66}.wait{color:#fc3}</style>
+</head><body>
+<h3>YouTube embed test</h3>
+<table id="t"><thead><tr><th>id</th><th>status</th><th>title</th></tr></thead><tbody></tbody></table>
+<div id="hidden" style="position:absolute;left:-9999px;top:0"></div>
+<script>
+var IDS = (location.search.match(/ids=([^&]*)/)||[])[1];
+IDS = IDS ? decodeURIComponent(IDS).split(',').filter(Boolean) : ['DuFffa3kMBU'];
+var rows = {}, players = 0;
+var tb = document.querySelector('#t tbody');
+IDS.forEach(function(id, i){
+  var tr = document.createElement('tr');
+  tr.innerHTML = '<td>'+id+'</td><td class="wait">waiting</td><td></td>';
+  tb.appendChild(tr);
+  rows[id] = tr;
+  var d = document.createElement('div'); d.id = 'p' + i;
+  document.getElementById('hidden').appendChild(d);
+});
+function set(id, cls, txt){ var td = rows[id].children[1]; td.className = cls; td.textContent = txt; }
+function make(id, i){
+  new YT.Player('p' + i, {
+    videoId: id, width: 200, height: 112,
+    playerVars: { autoplay: 0, mute: 1, rel: 0, playsinline: 1 },
+    events: {
+      onReady: function(e){ set(id, 'wait', 'ready'); try{ rows[id].children[2].textContent = e.target.getVideoData().title || ''; }catch(err){} },
+      onError: function(e){ set(id, 'bad', 'ERROR ' + e.data); },
+      onStateChange: function(e){
+        if(e.data === 1){ set(id, 'ok', 'PLAYING'); }
+        else if(e.data === 2 || e.data === 5 || e.data === 3){ set(id, 'ok', 'CUED'); }
+      }
+    }
+  });
+  players++;
+}
+var s = document.createElement('script'); s.src = 'https://www.youtube.com/iframe_api';
+s.onerror = function(){ document.title = 'API_FAIL'; };
+document.head.appendChild(s);
+window.onYouTubeIframeAPIReady = function(){ IDS.forEach(function(id, i){ make(id, i); }); };
+</script>
+</body></html>
