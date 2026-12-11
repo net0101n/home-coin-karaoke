@@ -85,7 +85,8 @@ svg{display:block}
   background:radial-gradient(circle at 32% 28%,rgba(231,205,147,.20),rgba(200,160,91,.04) 68%);
 }
 .brand .seal .i{width:17px;height:17px}
-.brand h1{font-family:var(--serif);font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#fff}
+.brand > div{min-width:0}
+.brand h1{font-family:var(--serif);font-size:19px;font-weight:800;letter-spacing:-.02em;line-height:1.15;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p{margin:2px 0 0;font-family:var(--mono);font-size:9px;letter-spacing:.24em;color:var(--ink-4);text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wallet{
   display:flex;align-items:center;gap:7px;flex:none;padding:6px 6px 6px 11px;
@@ -109,10 +110,11 @@ svg{display:block}
 /* ---------- 레이아웃 ---------- */
 main{
   position:relative;z-index:2;max-width:1180px;margin:0 auto;
-  padding:18px 16px 8px;display:grid;gap:22px;
+  padding:18px 16px 8px;display:grid;gap:22px;grid-template-columns:minmax(0,1fr);
 }
 .view{display:none;gap:22px;min-width:0}
-.view.on{display:grid}
+.view.on{display:grid;grid-template-columns:minmax(0,1fr)}
+.view > div{min-width:0}
 
 /* ---------- 섹션 머리 ---------- */
 .sec{display:flex;align-items:baseline;gap:12px;margin-bottom:12px}
@@ -504,6 +506,10 @@ main{
 @media (min-width:960px){
   body{display:flex;flex-direction:column}
   .top{order:0}main{order:2;width:100%}.tabs{order:1;width:100%}
+}
+@media (max-width:400px){
+  .brand p{display:none}
+  .brand h1{font-size:17.5px}
 }
 @media (max-width:360px){
   .track{grid-template-columns:22px 44px minmax(0,1fr) auto}
