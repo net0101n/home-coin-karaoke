@@ -1,5 +1,5 @@
 /* 우리집 코인노래방 — 오프라인 셸 캐시 */
-const CACHE = 'home-coin-karaoke-v1';
+const CACHE = 'home-coin-karaoke-v2';
 const SHELL = [
   './',
   './index.html',
