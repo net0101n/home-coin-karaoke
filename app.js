@@ -150,7 +150,7 @@
 
   var K = {
     cur: 'ck.current', queue: 'ck.queue', hist: 'ck.history', credit: 'ck.credit',
-    off: 'ck.lyrOffset', size: 'ck.lyrSize', custom: 'ck.lyrCustom', group: 'ck.group',
+    off: 'ck.lyrOffset', offBy: 'ck.lyrOffsetBy', size: 'ck.lyrSize', custom: 'ck.lyrCustom', group: 'ck.group',
     theme: 'hk.theme', vol: 'hk.vol', adAuto: 'hk.adAuto', adMem: 'hk.adMem', bg: 'hk.bg', install: 'ck.installOff'
   };
 
@@ -219,6 +219,8 @@
     history: read(K.hist, []),
     credit: read(K.credit, 10),
     offset: read(K.off, 0),
+    baseOffset: read(K.off, 0),
+    offsets: read(K.offBy, {}),
     size: read(K.size, 22),
     custom: read(K.custom, {}),
     group: read(K.group, 'all'),
@@ -233,6 +235,12 @@
   if (!Array.isArray(st.history)) st.history = [];
   if (!st.custom || typeof st.custom !== 'object' || Array.isArray(st.custom)) st.custom = {};
   if (!st.adMem || typeof st.adMem !== 'object' || Array.isArray(st.adMem)) st.adMem = {};
+  if (!st.offsets || typeof st.offsets !== 'object' || Array.isArray(st.offsets)) st.offsets = {};
+  Object.keys(st.offsets).forEach(function (k) {
+    var v = st.offsets[k];
+    if (typeof v !== 'number' || !isFinite(v)) delete st.offsets[k];
+    else st.offsets[k] = clamp(Math.round(v * 10) / 10, -8, 8);
+  });
   if (!AGES.some(function (a) { return a.k === st.group; })) st.group = 'all';
   /* 저장값이 깨져 있어도 앱이 멈추지 않게 형태를 보정합니다. */
   if (!st.current || typeof st.current !== 'object' || !st.current.id || typeof st.current.id !== 'string') st.current = null;
@@ -240,6 +248,7 @@
   st.history = st.history.filter(function (h) { return h && typeof h === 'object' && typeof h.score === 'number' && isFinite(h.score); });
   st.credit = (typeof st.credit === 'number' && isFinite(st.credit)) ? clamp(Math.round(st.credit), 0, 999) : 10;
   st.offset = (typeof st.offset === 'number' && isFinite(st.offset)) ? clamp(st.offset, -8, 8) : 0;
+  st.baseOffset = (typeof st.baseOffset === 'number' && isFinite(st.baseOffset)) ? clamp(st.baseOffset, -8, 8) : 0;
   st.size = (typeof st.size === 'number' && isFinite(st.size)) ? clamp(st.size, 16, 38) : 22;
   st.vol = (typeof st.vol === 'number' && isFinite(st.vol)) ? clamp(st.vol, 0, 100) : 80;
   if (['dark', 'light'].indexOf(st.theme) < 0) st.theme = 'dark';
@@ -268,6 +277,36 @@
     return bestScore >= 60 ? best : null;
   }
   function nowId() { return (st.current && (st.current.baseId || st.current.id)) || ''; }
+
+  /* ---------- 곡별 가사 싱크 ----------
+     곡(대체 반주 포함) 단위로 ±0.5초 조정값을 따로 기억합니다. 저장값이 없는 곡은
+     기존 전역 설정(st.baseOffset)을 그대로 써서 예전 동작과 호환됩니다. */
+  function offsetKey(s) { return (s && (s.baseId || s.id)) || ''; }
+  function savedOffset(id) {
+    var v = st.offsets[id];
+    return (typeof v === 'number' && isFinite(v)) ? v : null;
+  }
+  function offsetLabel(v) { return (v > 0 ? '+' : '') + v.toFixed(1) + '초'; }
+  function renderOffset() {
+    var el = $('#lyrOff');
+    if (el) el.textContent = offsetLabel(st.offset);
+    var saved = $('#lyrSaved');
+    if (!saved) return;
+    var v = savedOffset(offsetKey(st.current));
+    if (v === null) {
+      saved.textContent = '이 곡에 맞춘 싱크는 이 브라우저에 곡별로 기억합니다.' +
+        (st.baseOffset ? ' 저장값이 없는 곡은 기본 ' + offsetLabel(st.baseOffset) + '로 시작합니다.' : '');
+    } else {
+      saved.textContent = '이 곡은 ' + offsetLabel(v) + '로 기억하고 있습니다. 다음에 이 곡을 부르면 자동으로 적용됩니다.';
+    }
+  }
+  function applySongOffset(s) {
+    var v = savedOffset(offsetKey(s));
+    st.offset = (v === null) ? st.baseOffset : v;
+    renderOffset();
+    lyr.lastIdx = -2;
+    if (lyr.mode === 'synced') paintLyrics(playerTime());
+  }
   function altList(s) {
     if (!s) return [];
     var base = songById(s.baseId || s.id);
@@ -304,6 +343,48 @@
     el.classList.add('on');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function () { el.classList.remove('on'); }, ms || 2200);
+  }
+
+  /* =========================================================
+     3-b. 모달·시트 — 포커스 이동, Esc, 배경 스크롤 잠금
+     ========================================================= */
+  var modals = [];
+  function focusables(root) {
+    return $$('a[href],button:not([disabled]),input:not([disabled]),textarea:not([disabled]),select:not([disabled]),[tabindex]:not([tabindex="-1"])', root).filter(function (el) {
+      if (el.hidden || el.closest('[hidden]')) return false;
+      return el.getClientRects().length > 0;
+    });
+  }
+  function openModal(el) {
+    if (!el || el.classList.contains('on')) return;
+    el.classList.add('on');
+    el.setAttribute('aria-hidden', 'false');
+    modals.push({ el: el, prev: (document.activeElement && document.activeElement.focus) ? document.activeElement : null });
+    document.body.classList.add('modal-open');
+    var target = el.querySelector('.inner, .scorecard');
+    if (target && target.focus) {
+      try { target.focus({ preventScroll: true }); } catch (e) { try { target.focus(); } catch (e2) {} }
+    }
+  }
+  function closeModal(el) {
+    if (!el) return;
+    var wasOpen = el.classList.contains('on');
+    el.classList.remove('on');
+    el.setAttribute('aria-hidden', 'true');
+    var i = -1;
+    for (var k = modals.length - 1; k >= 0; k--) { if (modals[k].el === el) { i = k; break; } }
+    if (i >= 0) {
+      var m = modals.splice(i, 1)[0];
+      if (wasOpen && m.prev && m.prev.focus && document.contains(m.prev)) {
+        try { m.prev.focus({ preventScroll: true }); } catch (e) { try { m.prev.focus(); } catch (e2) {} }
+      }
+    }
+    if (!modals.length) document.body.classList.remove('modal-open');
+  }
+  function closeTopModal() {
+    if (!modals.length) return false;
+    closeModal(modals[modals.length - 1].el);
+    return true;
   }
 
   /* =========================================================
@@ -533,7 +614,7 @@
   var HTTP_OK = /^https?:$/.test(location.protocol);
   var mode = HTTP_OK ? 'api' : 'file';
   var player = null, apiPromise = null, gen = 0;
-  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1, adManual = false, adManualTimer = 0;
+  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1, adManual = false, adManualTimer = 0, adPinned = false;
   var tickTimer = 0;
 
   function loadAPI() {
@@ -685,6 +766,8 @@
       }
     }
     if (isNew) {
+      var savedOff = savedOffset(offsetKey(st.current));
+      st.offset = (savedOff === null) ? st.baseOffset : savedOff;
       adReloads = 0; adSwitchTried = false;
       lyr.reset();
       renderLyrics();
@@ -693,12 +776,13 @@
       $('#lyEmptyMsg').textContent = '싱크 가사를 찾는 중입니다…';
     }
     save();
+    renderOffset();
     renderStage();
     renderList();
     renderRail();
     renderMini();
     openStage();
-    toggleAdView(false);
+    showAd(false);
     mountPlayer(st.current, true);
     loadLyrics(st.current);
     syncWake();
@@ -715,6 +799,7 @@
 
   function restartSong() {
     if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
+    showAd(false);
     if (mode === 'api' && player && player.seekTo) {
       try { player.seekTo(0, true); player.playVideo(); } catch (e) {}
       playerStartAt = performance.now(); adReloads = 0;
@@ -788,7 +873,7 @@
     }
   }
   function hideAdIfEnded() {
-    if (!adVisible || adManual) return;
+    if (!adVisible || adManual || adPinned) return;
     if (performance.now() - adShownAt > 1500) showAd(false);
   }
   function hasAltNow() {
@@ -806,6 +891,8 @@
     if (on) {
       $('#adTime').hidden = !!manual;
       $('#adTime').textContent = '0:00';
+      if ($('#stAd')) $('#stAd').classList.remove('long');
+      if ($('#adAlt')) $('#adAlt').classList.remove('hot');
       $('#adTitle').textContent = manual ? '광고가 나오면 이렇게 넘기세요' : '광고가 재생되고 있어요';
       $('#adWarn').textContent = manual
         ? '지금은 광고가 재생 중이 아닙니다. 실제 광고가 붙으면 이 안내가 자동으로 뜨고, 8초·20초에 문구가 바뀝니다.'
@@ -816,17 +903,20 @@
       }
       if (manual) adManualTimer = setTimeout(function () { if (adManual) showAd(false); }, 6500);
     }
-    if (!on) toggleAdView(false);
+    if (!on) { adPinned = false; toggleAdView(false); }
   }
   function adTick() {
-    if (!adVisible || adManual) return;
+    if (!adVisible || adManual || adPinned) return;
     var sec = Math.floor((performance.now() - adShownAt) / 1000);
     if (sec === adElapsed) return;
     adElapsed = sec;
     $('#adTime').textContent = fmt(sec);
+    var panel = $('#stAd');
+    if (panel) panel.classList.toggle('long', sec >= 20);
     if (sec >= 20) {
-      $('#adTitle').textContent = '긴 광고가 이어지고 있어요';
+      $('#adTitle').textContent = '긴 광고가 이어지고 있어요 (' + fmt(sec) + ')';
       $('#adWarn').textContent = '스킵이 없는 광고입니다. ‘다른 반주로’ 또는 ‘유튜브에서 다른 반주’로 넘어가는 편이 빨라요.';
+      if ($('#adAlt')) $('#adAlt').classList.add('hot');
     } else if (sec >= 8) {
       $('#adWarn').textContent = '건너뛰기 버튼이 아직 안 보이면 조금만 기다려 주세요 · 15초 광고는 끝까지 봐야 해요.';
     }
@@ -835,9 +925,28 @@
   function toggleAdView(on) {
     var stg = $('#stage');
     var next = (typeof on === 'boolean') ? on : !stg.classList.contains('adview');
+    if (next && (mode !== 'api' || !player)) {
+      toast('화면 재생이 막힌 영상입니다. 유튜브에서 열어 주세요', 3000);
+      return;
+    }
     stg.classList.toggle('adview', next);
-    $('#adView').textContent = next ? '무대 복귀' : '유튜브 화면 열기';
-    if (next) toast('유튜브 화면에서 재생 중이에요 · 오른쪽 아래 ‘건너뛰기’를 누르세요', 3600);
+    $('#adView').textContent = next ? '무대로 돌아가기' : '유튜브 화면 열기';
+    if (next) {
+      /* 광고 화면에서는 안내를 고정해 두고, 유튜브가 그리는 건너뛰기만 누르면 되게 합니다. */
+      if (!adVisible) showAd(true, hasAltNow());
+      adPinned = true;
+      adManual = false;
+      clearTimeout(adManualTimer);
+      adVisible = true;
+      if ($('#volPop')) $('#volPop').hidden = true;
+      $('#adTime').hidden = true;
+      $('#adTitle').textContent = '유튜브 화면에서 재생 중';
+      $('#adWarn').textContent = '유튜브가 그리는 ‘건너뛰기’를 누르면 가장 빨라요. 버튼이 없으면 아래 다른 반주가 낫습니다.';
+      toast('유튜브 화면에서 재생 중이에요 · 오른쪽 아래 ‘건너뛰기’를 누르세요', 3600);
+    } else if (adPinned) {
+      adPinned = false;
+      showAd(false);
+    }
   }
 
   function skipAd() {
@@ -1131,6 +1240,9 @@
     setTimeout(function () { if (lyr.els[lyr.lastIdx]) scrollToLine(lyr.els[lyr.lastIdx]); }, 120);
   }
   function closeStage() {
+    [$('#sheetInfo'), $('#sheetQueue'), $('#sheetLyrics')].forEach(function (el) {
+      if (el && el.classList.contains('on')) closeModal(el);
+    });
     $('#stage').classList.add('hidden');
     $('#stage').setAttribute('aria-hidden', 'true');
     $('#stage').setAttribute('inert', '');
@@ -1258,7 +1370,7 @@
     $('#scoreSong').textContent = s.title + (s.artist ? ' — ' + s.artist : '');
     $('#scoreMsg').textContent = tier.msg[Math.floor(Math.random() * tier.msg.length)];
     $('#scoreRank').textContent = st.history.length > 1 ? ('명예의 전당 ' + rank + '위 · 총 ' + st.history.length + '곡') : '첫 기록을 남겼습니다';
-    $('#score').classList.add('on');
+    openModal($('#score'));
     confetti(score);
     var n = 0, step = Math.max(1, Math.round(score / 26));
     var iv = setInterval(function () {
@@ -1550,25 +1662,25 @@
     $('#tSleep').addEventListener('click', openSleep);
 
     /* 무대 예약 시트 */
-    $('#tQueue').addEventListener('click', function () { renderQueueSheet(); $('#sheetQueue').classList.add('on'); });
-    $('#qSheetClose').addEventListener('click', function () { $('#sheetQueue').classList.remove('on'); });
-    $('#qSheetAdd').addEventListener('click', function () { $('#sheetQueue').classList.remove('on'); closeStage(); showView('find'); });
+    $('#tQueue').addEventListener('click', function () { renderQueueSheet(); openModal($('#sheetQueue')); });
+    $('#qSheetClose').addEventListener('click', function () { closeModal($('#sheetQueue')); });
+    $('#qSheetAdd').addEventListener('click', function () { closeModal($('#sheetQueue')); closeStage(); showView('find'); });
     $('#qSheetList').addEventListener('click', function (e) {
       var btn = e.target.closest('button[data-q]'); if (!btn) return;
       var uidv = btn.closest('.qrow').getAttribute('data-uid');
       var i = st.queue.findIndex(function (s) { return s.uid === uidv; });
       if (i < 0) return;
       var a = btn.getAttribute('data-q');
-      if (a === 'now') { var z = st.queue.splice(i, 1)[0]; save(); renderQueue(); playSong(z); $('#sheetQueue').classList.remove('on'); }
+      if (a === 'now') { var z = st.queue.splice(i, 1)[0]; save(); renderQueue(); playSong(z); closeModal($('#sheetQueue')); }
       else if (a === 'del') { st.queue.splice(i, 1); save(); renderQueue(); }
       else if (a === 'up' && i > 0) { var x = st.queue.splice(i, 1)[0]; st.queue.splice(i - 1, 0, x); save(); renderQueue(); }
       else if (a === 'down' && i < st.queue.length - 1) { var y = st.queue.splice(i, 1)[0]; st.queue.splice(i + 1, 0, y); save(); renderQueue(); }
     });
 
     /* 설정 시트 */
-    function openInfo() { syncInfo(); $('#sheetInfo').classList.add('on'); }
+    function openInfo() { syncInfo(); openModal($('#sheetInfo')); }
     $('#stInfo').addEventListener('click', openInfo);
-    $('#infoClose').addEventListener('click', function () { $('#sheetInfo').classList.remove('on'); });
+    $('#infoClose').addEventListener('click', function () { closeModal($('#sheetInfo')); });
     $('#setDark').addEventListener('click', function () { setTheme('dark'); });
     $('#setLight').addEventListener('click', function () { setTheme('light'); });
     $('#setBgVideo').addEventListener('click', function () { setBg('video'); });
@@ -1600,7 +1712,7 @@
       var s = st.current;
       if (!s) { toast('먼저 곡을 골라 주세요'); return; }
       $('#lyrEditor').value = customLyric(s.id) || (lyr.mode === 'synced' ? lyr.lines.map(function (l) { return '[' + fmt(l.t) + '] ' + l.text; }).join('\n') : (lyr.raw || ''));
-      $('#sheetLyrics').classList.add('on');
+      openModal($('#sheetLyrics'));
     }
     $('#lyFind').addEventListener('click', openLyricsSheet);
     $('#lyEdit').addEventListener('click', openLyricsSheet);
@@ -1620,7 +1732,7 @@
       lyr.lastIdx = -2;
       toast('가사 위치로 이동했습니다', 1400);
     });
-    $('#lyrSheetClose').addEventListener('click', function () { $('#sheetLyrics').classList.remove('on'); });
+    $('#lyrSheetClose').addEventListener('click', function () { closeModal($('#sheetLyrics')); });
     $('#lyrGo').addEventListener('click', function () {
       var q = $('#lyrQuery').value.trim();
       if (!q) { toast('검색어를 넣어 주세요'); return; }
@@ -1654,13 +1766,27 @@
     $('#lyrPlus').addEventListener('click', function () { bumpSize(1); });
     $('#lyrMinus').addEventListener('click', function () { bumpSize(-1); });
     function bumpOffset(d) {
-      st.offset = Math.round((st.offset + d) * 10) / 10;
+      st.offset = clamp(Math.round((st.offset + d) * 10) / 10, -8, 8);
+      st.baseOffset = st.offset;
       write(K.off, st.offset);
-      $('#lyrOff').textContent = (st.offset > 0 ? '+' : '') + st.offset.toFixed(1) + '초';
-      toast(st.offset === 0 ? '가사 조정 0초' : ('가사를 ' + Math.abs(st.offset).toFixed(1) + '초 ' + (st.offset > 0 ? '앞당김' : '늦춤')));
+      var id = offsetKey(st.current);
+      if (id) { st.offsets[id] = st.offset; write(K.offBy, st.offsets); }
+      renderOffset();
+      lyr.lastIdx = -2;
+      if (lyr.mode === 'synced') paintLyrics(playerTime());
+      toast(st.offset === 0 ? '가사 조정 0초' : ('가사를 ' + Math.abs(st.offset).toFixed(1) + '초 ' + (st.offset > 0 ? '앞당김' : '늦춤') + ' · 이 곡에 저장'));
     }
     $('#lyrSlow').addEventListener('click', function () { bumpOffset(-0.5); });
     $('#lyrFast').addEventListener('click', function () { bumpOffset(0.5); });
+    $('#lyrReset').addEventListener('click', function () {
+      var id = offsetKey(st.current);
+      st.offset = 0;
+      if (id) { st.offsets[id] = 0; write(K.offBy, st.offsets); }
+      renderOffset();
+      lyr.lastIdx = -2;
+      if (lyr.mode === 'synced') paintLyrics(playerTime());
+      toast('이 곡 싱크를 0초로 기억합니다');
+    });
 
     /* 가사 스크롤 — 손으로 밀면 4초 쉼 */
     var box = $('#lyScroll');
@@ -1679,15 +1805,15 @@
     });
 
     /* 채점 카드 */
-    $('#scoreClose').addEventListener('click', function () { $('#score').classList.remove('on'); $('#confetti').innerHTML = ''; });
+    $('#scoreClose').addEventListener('click', function () { closeModal($('#score')); $('#confetti').innerHTML = ''; });
     $('#scoreShare').addEventListener('click', shareScore);
     $('#scoreAgain').addEventListener('click', function () {
-      $('#score').classList.remove('on');
+      closeModal($('#score'));
       $('#confetti').innerHTML = '';
       restartSong();
     });
     $('#scoreNext').addEventListener('click', function () {
-      $('#score').classList.remove('on');
+      closeModal($('#score'));
       $('#confetti').innerHTML = '';
       if (st.queue.length) playNext(false); else { closeStage(); showView('find'); }
     });
@@ -1713,24 +1839,31 @@
     });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape') {
-        if ($('#score').classList.contains('on')) $('#score').classList.remove('on');
-        else if ($('#sheetInfo').classList.contains('on')) $('#sheetInfo').classList.remove('on');
-        else if ($('#sheetLyrics').classList.contains('on')) $('#sheetLyrics').classList.remove('on');
-        else if ($('#sheetQueue').classList.contains('on')) $('#sheetQueue').classList.remove('on');
-        else if ($('#sheetHelp').classList.contains('on')) $('#sheetHelp').classList.remove('on');
-        else if (sleepOn) closeSleep();
+        if (closeTopModal()) return;
+        if (sleepOn) closeSleep();
         else if (!$('#stage').classList.contains('hidden')) closeStage();
+        return;
       }
-      if (e.key === ' ' && !$('#stage').classList.contains('hidden') && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) {
+      if (e.key === 'Tab' && modals.length) {
+        var top = modals[modals.length - 1].el;
+        var f = focusables(top);
+        if (!f.length) { e.preventDefault(); return; }
+        var first = f[0], last = f[f.length - 1], act = document.activeElement;
+        if (!top.contains(act)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
+        if (e.shiftKey && act === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && act === last) { e.preventDefault(); first.focus(); }
+        return;
+      }
+      if (e.key === ' ' && !modals.length && !sleepOn && !$('#stage').classList.contains('hidden') && !/INPUT|TEXTAREA|SELECT/.test((document.activeElement && document.activeElement.tagName) || '')) {
         e.preventDefault(); togglePause();
       }
     });
 
     /* 도움말 · 크레딧 · 설치 */
-    $('#btnHelp').addEventListener('click', function () { $('#sheetHelp').classList.add('on'); });
-    $('#helpClose').addEventListener('click', function () { $('#sheetHelp').classList.remove('on'); });
+    $('#btnHelp').addEventListener('click', function () { openModal($('#sheetHelp')); });
+    $('#helpClose').addEventListener('click', function () { closeModal($('#sheetHelp')); });
     $$('.sheet').forEach(function (sh) {
-      sh.addEventListener('click', function (e) { if (e.target === sh) sh.classList.remove('on'); });
+      sh.addEventListener('click', function (e) { if (e.target === sh) closeModal(sh); });
     });
     $('#btnCharge').addEventListener('click', function () {
       st.credit += 10; save(); renderCredit();
@@ -1745,7 +1878,7 @@
   function syncInfo() {
     $('#swAd').classList.toggle('on', !!st.adAuto);
     $('#swAd').setAttribute('aria-pressed', String(!!st.adAuto));
-    $('#lyrOff').textContent = (st.offset > 0 ? '+' : '') + st.offset.toFixed(1) + '초';
+    renderOffset();
   }
 
   function holdFollow(ms) {
@@ -1769,9 +1902,9 @@
         '<img src="' + thumb(s.id) + '" alt="">' +
         '<div class="m"><b>' + esc(s.title) + '</b><span>' + esc(s.artist || '') + (s.dur ? ' · ' + esc(s.dur) : '') + '</span></div>' +
         '<div class="acts">' +
-          (i > 0 ? '<button class="sbtn" data-q="up"><svg class="i"><use href="#i-up"/></svg></button>' : '') +
-          '<button class="sbtn" data-q="now"><svg class="i"><use href="#i-play"/></svg></button>' +
-          '<button class="sbtn" data-q="del"><svg class="i"><use href="#i-trash"/></svg></button>' +
+          (i > 0 ? '<button class="sbtn" data-q="up" aria-label="위로"><svg class="i"><use href="#i-up"/></svg></button>' : '') +
+          '<button class="sbtn go" data-q="now" aria-label="지금 부르기"><svg class="i"><use href="#i-play"/></svg></button>' +
+          '<button class="sbtn" data-q="del" aria-label="예약에서 빼기"><svg class="i"><use href="#i-trash"/></svg></button>' +
         '</div></li>';
     }).join('') : '<li class="empty">예약이 비어 있어요.</li>';
   }
@@ -1801,7 +1934,7 @@
         deferred.userChoice.then(function (r) { if (r && r.outcome === 'accepted') $('#installBar').classList.remove('on'); deferred = null; }).catch(function () {});
         return;
       }
-      $('#sheetHelp').classList.add('on');
+      openModal($('#sheetHelp'));
       if (isIOS()) toast('사파리 공유 → 홈 화면에 추가를 누르세요', 4000);
     });
     $('#installClose').addEventListener('click', function () {
@@ -1825,6 +1958,7 @@
     setVolume(st.vol);
     renderMoods(); renderAges(); renderList();
     renderCredit(); renderQueue(); renderHistory(); renderStage(); renderMini();
+    applySongOffset(st.current);
     bind();
     setupPWA();
     showView('find');
