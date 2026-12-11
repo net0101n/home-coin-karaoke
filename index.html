@@ -1017,11 +1017,11 @@ function lyricScore(i, artistHint, trackHint){
   var ah = nfc(artistHint).toLowerCase(), th = nfc(trackHint).toLowerCase();
   if(ah && a && (a.indexOf(ah) >= 0 || ah.indexOf(a) === 0)) s += 2;
   if(th && t && (t.indexOf(th) >= 0 || th.indexOf(t) === 0)) s += 1;
-  return s;
+  // 같은 점수면 싱크 가사를 우선합니다.
+  return s * 2 + ((i.syncedLyrics||'').trim() ? 1 : 0);
 }
 function pickLyricItem(items, artistHint, trackHint){
-  var withSynced = items.filter(function(i){ return (i.syncedLyrics||'').trim(); });
-  var pool = withSynced.length ? withSynced : items.filter(function(i){ return (i.plainLyrics||'').trim(); });
+  var pool = items.filter(function(i){ return (i.syncedLyrics||'').trim() || (i.plainLyrics||'').trim(); });
   if(!pool.length) return null;
   var best = pool[0], bestScore = lyricScore(pool[0], artistHint, trackHint);
   for(var k = 1; k < pool.length; k++){
@@ -1080,9 +1080,11 @@ function loadLyrics(song, manualQuery){
       lyr.mode = 'plain';
     }
     renderLyrics();
+    var pickedArtist = nfc(item.artistName || '');
+    var otherArtist = !!(artistHint && pickedArtist && pickedArtist.toLowerCase().indexOf(nfc(artistHint).toLowerCase()) < 0);
     setLyrStatus((lyr.mode === 'synced' ? '싱크 가사' : '가사') +
-      ' · ' + (item.trackName || parsed.track) + (item.artistName ? ' — ' + item.artistName : '') +
-      ' · lrclib.net');
+      ' · ' + nfc(item.trackName || parsed.track) + (item.artistName ? ' — ' + pickedArtist : '') +
+      ' · lrclib.net' + (otherArtist ? ' · ⚠️ 노래와 다른 가수 버전이에요' : ''));
   }).catch(function(){
     if(seq !== lyricsSeq) return;
     lyr.mode = 'none'; renderLyrics(); setLyrStatus('가사를 불러오지 못했어요');
