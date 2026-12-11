@@ -1565,6 +1565,7 @@ function loadLyrics(song, manualQuery){
     var pickedTrack = nfc(item.trackName || '');
     var otherArtist = !!(artistHint && pickedArtist && pickedArtist.toLowerCase().indexOf(nfc(artistHint).toLowerCase()) < 0);
     var tag = ' · lrclib' + (otherArtist ? ' · 다른 가수 버전' : '');
+    if(hangulCount(synced || plain) < 3) tag += ' · 한국어 가사 없음(직접 입력 가능)';
     var sameSong = shownBuiltin ? (normKey(pickedTrack) === normKey(bi.title) || normKey(pickedTrack).indexOf(normKey(bi.title)) >= 0) : true;
     if(synced && sameSong){
       var ls = parseLRC(synced);
