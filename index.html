@@ -574,12 +574,14 @@ body.sleeping{overflow:hidden}
   .key .lb{font-size:9px}
 }
 
-/* 휴대폰 무대: 반주 영상 → 곡 정보 → 가사 → 조작 순으로 두어 가사가 첫 화면에 들어오게 합니다. */
+/* 휴대폰 무대: 반주 영상 → 곡 정보 → 주요 조작 → 가사 → 보조 조작 순으로 두어 가사가 첫 화면에 들어오게 합니다. */
 @media (max-width:959px){
   .stage > .machine{order:1}
   .stage > .now{order:2;padding-top:13px;gap:4px}
-  .stage > .plate{order:3}
-  .stage > .transport{order:4}
+  .stage > .transport:not(.more){order:3}
+  .stage > .plate{order:4}
+  .stage > .transport.more{order:5}
+  .stage > #btnDone{order:6}
   .now h2{font-size:clamp(19px,5vw,24px)}
   .stage{gap:15px}
 }
@@ -699,12 +701,15 @@ body.sleeping{overflow:hidden}
         <button class="key" id="btnPause"><svg class="i"><use href="#i-pause"/></svg><span class="lb">일시정지</span></button>
         <button class="key" id="btnNext"><svg class="i"><use href="#i-next"/></svg><span class="lb">다음 곡</span></button>
         <button class="key" id="btnRefresh"><svg class="i"><use href="#i-refresh"/></svg><span class="lb">새로고침</span></button>
+      </div>
+
+      <div class="transport more">
         <button class="key" id="btnOpenYT"><svg class="i"><use href="#i-ext"/></svg><span class="lb">유튜브</span></button>
         <button class="key" id="btnQueueJump"><svg class="i"><use href="#i-list"/></svg><span class="lb">예약</span></button>
         <button class="key" id="btnWake" aria-pressed="false" title="반주를 트는 동안 화면이 꺼지지 않게 합니다"><svg class="i"><use href="#i-sun"/></svg><span class="lb">화면 켜둠</span></button>
         <button class="key" id="btnSleep" title="화면을 검게 덮어 배터리와 터치 오작동을 막습니다"><svg class="i"><use href="#i-moon"/></svg><span class="lb">절전 화면</span></button>
-        <button class="key primary wide" id="btnDone"><svg class="i"><use href="#i-trophy"/></svg><span class="lb">다 불렀어요 · 채점</span></button>
       </div>
+      <button class="key primary wide" id="btnDone"><svg class="i"><use href="#i-trophy"/></svg><span class="lb">다 불렀어요 · 채점</span></button>
 
       <div class="plate tight">
         <div class="lyr-head">
