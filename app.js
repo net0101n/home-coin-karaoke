@@ -285,7 +285,8 @@
     var mood = MOODS.filter(function (m) { return m.k === st.mood; })[0] || MOODS[0];
     var age = AGES.filter(function (a) { return a.k === st.group; })[0];
     $('#qClear').hidden = !q;
-    $('#listTitle').textContent = q ? '검색 결과' : (mood.k === 'all' ? (st.group === 'all' ? '큐레이션' : age.label + ' 인기곡') : mood.label);
+    document.body.classList.toggle('searching', !!q);
+    $('#listTitle').textContent = q ? '‘' + q + '’ 검색 결과' : (mood.k === 'all' ? (st.group === 'all' ? '큐레이션' : age.label + ' 인기곡') : mood.label);
     $('#listCount').textContent = items.length + '곡';
     $('#songs').innerHTML = items.length ? items.map(function (s) {
       var now = st.current && st.current.id === s.id;
@@ -519,7 +520,8 @@
   function showEmbedFallback(song, reason) {
     setLive('화면 재생 불가');
     showAd(false);
-    var box = $('#lyScroll');
+    var yt = $('#lyYt');
+    if (song) { yt.href = 'https://www.youtube.com/watch?v=' + song.id; yt.hidden = false; }
     $('#lyEmpty').hidden = false;
     $('#lyEmptyMsg').textContent = reason === 'file'
       ? '파일로 연 페이지(file://)라 브라우저가 화면 재생을 막습니다. 홈 화면 앱으로 설치하면 재생됩니다.'
@@ -558,6 +560,8 @@
       ? '<br><br>TJ노래방 공식 채널 영상은 이렇게 막혀 있습니다(오류 150 실측). 유튜브에서 열거나, 재생되는 MR로 바꿔 주세요.' : '');
     $('#lyInner').innerHTML = '';
     adLog.push({ at: Date.now(), kind: 'error', code: code, id: s && s.id });
+    var yt = $('#lyYt');
+    if (s) { yt.href = 'https://www.youtube.com/watch?v=' + s.id; yt.hidden = false; }
     toast('유튜브에서 열어 반주를 틀어 주세요', 3000);
   }
 
@@ -571,7 +575,13 @@
     norm2.artist = norm2.artist || norm2.a || '';
     norm2.sec = norm2.sec || 0;
     st.current = Object.assign(norm2, { uid: song.uid || uid() });
-    if (isNew) { adReloads = 0; lyr.reset(); }
+    if (isNew) {
+      adReloads = 0;
+      lyr.reset();
+      renderLyrics();
+      $('#lyYt').hidden = true;
+      $('#lyEmptyMsg').textContent = '싱크 가사를 찾는 중입니다…';
+    }
     save();
     renderStage();
     renderList();
@@ -961,8 +971,7 @@
   /* =========================================================
      10. 채점
      ========================================================= */
-  var TIERS = [
-    { min: 97, msg: ['전국 노래자랑 감! 앵콜 각입니다', '노래방 기계가 반해서 점수를 더 줬습니다'] },
+  var TIERS = [    { min: 97, msg: ['전국 노래자랑 감! 앵콜 각입니다', '노래방 기계가 반해서 점수를 더 줬습니다'] },
     { min: 93, msg: ['가수 데뷔 해도 되겠는데요?', '고음까지 완벽, 오늘의 주인공입니다'] },
     { min: 88, msg: ['아주 잘 불렀어요. 100점이 코앞!', '박자와 음정이 모두 좋았습니다'] },
     { min: 82, msg: ['안정적이에요. 다음엔 감정을 조금 더', '노래방 분위기 살리는 목소리네요'] },
@@ -972,6 +981,7 @@
   ];
 
   var audioCtx = null;
+  var lastScore = 0;
   function ac() {
     if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }
     var C = window.AudioContext || window.webkitAudioContext;
@@ -1007,6 +1017,7 @@
   function finishSong() {
     var s = st.current;
     if (!s) { toast('먼저 곡을 골라 주세요'); return; }
+    if ($('#score').classList.contains('on')) return;
     if (st.credit <= 0) { toast('크레딧이 없습니다. 위쪽 충전을 눌러 주세요', 3000); return; }
     st.credit -= 1;
     var score = clamp(60 + Math.round((Math.random() + Math.random()) * 20) + (Math.random() < 0.05 ? 3 : 0), 60, 100);
@@ -1019,6 +1030,7 @@
     if (st.history.length > 100) st.history = st.history.slice(-100);
     save();
     renderCredit(); renderHistory();
+    lastScore = score;
     var sorted = st.history.slice().sort(function (a, b) { return b.score - a.score; });
     var rank = sorted.findIndex(function (r) { return r.score === score && r.title === s.title; }) + 1;
     $('#scoreNum').innerHTML = '0<small>점</small>';
@@ -1038,7 +1050,7 @@
 
   function shareScore() {
     var s = st.current;
-    var score = ($('#scoreNum').textContent || '').replace(/[^0-9]/g, '');
+    var score = lastScore || ($('#scoreNum').textContent || '').replace(/[^0-9]/g, '');
     var text = "희철's 노래방에서 '" + (s ? s.title : '') + "' " + score + '점 불렀습니다 🎤';
     if (navigator.share) {
       navigator.share({ title: "희철's 노래방", text: text, url: location.href }).catch(function () {});
@@ -1213,6 +1225,13 @@
       setVolume(muted ? 70 : 0);
       toast(muted ? '소리를 켰습니다' : '음소거');
     });
+    /* 볼륨 팝오버 — 바깥을 누르면 닫힘 */
+    document.addEventListener('pointerdown', function (e) {
+      var pop = $('#volPop');
+      if (pop.hidden) return;
+      if (e.target.closest && (e.target.closest('#volPop') || e.target.closest('#cVol'))) return;
+      pop.hidden = true;
+    }, { passive: true });
     $('#tAd').addEventListener('click', function () {
       if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
       skipAd();
