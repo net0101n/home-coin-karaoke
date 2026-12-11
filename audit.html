@@ -4,13 +4,13 @@
 <style>body{font:13px/1.5 monospace;background:#111;color:#ddd;margin:0;padding:12px}
 #log div{padding:2px 0;border-bottom:1px solid #222}
 .ok{color:#7dff9b}.bad{color:#ff8080}.unk{color:#ffd166}
-iframe,#holder{width:1px;height:1px;border:0;position:absolute;left:-9999px}</style>
+#holder{position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden}</style>
 </head><body>
 <h3>EMBED AUDIT <span id="state">idle</span></h3>
 <div id="log"></div>
 <div id="holder"></div>
 <script>
-var W = 5200; // ms per video
+var W = 4500; // ms max per video
 var ids = (decodeURIComponent((location.hash||'').replace(/^#/,'')) || '').split(',').map(function(s){return s.trim();}).filter(Boolean);
 window.__AUDIT = [];
 var log = document.getElementById('log');
@@ -26,19 +26,24 @@ function loadApi(){
 }
 function testOne(id){
   return new Promise(function(done){
-    var rec = {id:id, err:null, states:[], final:null, before:null};
+    var rec = {id:id, err:null, states:[], final:null, vt:null, va:null, vlen:0, started:false};
     var box = document.createElement('div'); box.id='p_'+id; document.getElementById('holder').appendChild(box);
-    var t0 = Date.now(), finished=false;
+    var t0 = Date.now(), finished=false, timer=null;
     var player;
     function finish(tag){
-      if(finished) return; finished=true;
-      try{ rec.final = player && player.getPlayerState ? player.getPlayerState() : null; }catch(e){}
+      if(finished) return; finished=true; clearTimeout(timer);
+      try{
+        var vd = player.getVideoData ? player.getVideoData() : null;
+        if(vd){ rec.vt = vd.title; rec.va = vd.author; }
+        rec.final = player.getPlayerState ? player.getPlayerState() : null;
+        rec.vlen = player.getDuration ? Math.round(player.getDuration()||0) : 0;
+      }catch(e){}
       try{ if(player && player.destroy) player.destroy(); }catch(e){}
       try{ box.remove(); }catch(e){}
       rec.ms = Date.now()-t0; rec.tag = tag || '';
       window.__AUDIT.push(rec);
       var cls = rec.err ? 'bad' : (rec.final===1 || rec.states.indexOf(1)>=0 || rec.states.indexOf(3)>=0 ? 'ok' : 'unk');
-      line(cls, id+'  err='+rec.err+'  states='+rec.states.join('/')+'  final='+rec.final+'  '+rec.ms+'ms');
+      line(cls, id+' err='+rec.err+' st='+rec.states.join('/')+' fin='+rec.final+' len='+rec.vlen+' '+rec.ms+'ms '+((rec.vt||'').slice(0,40)));
       done(rec);
     }
     try{
@@ -46,13 +51,16 @@ function testOne(id){
         videoId: id, width: 200, height: 112, host: 'https://www.youtube.com',
         playerVars: {autoplay:1, playsinline:1, rel:0, origin: location.origin},
         events: {
-          onReady: function(e){ rec.before = e.target.getPlayerState(); try{ e.target.playVideo(); }catch(err){} },
-          onStateChange: function(e){ rec.states.push(e.data); },
-          onError: function(e){ rec.err = e.data; setTimeout(function(){ finish('error'); }, 600); }
+          onReady: function(e){ try{ e.target.mute(); e.target.playVideo(); }catch(err){} },
+          onStateChange: function(e){
+            rec.states.push(e.data);
+            if(e.data===1 && !rec.started){ rec.started=true; setTimeout(function(){ finish('playing'); }, 400); }
+          },
+          onError: function(e){ rec.err = e.data; setTimeout(function(){ finish('error'); }, 500); }
         }
       });
     }catch(e){ rec.err = 'throw'; return finish('throw'); }
-    setTimeout(function(){ finish('timeout'); }, W);
+    timer = setTimeout(function(){ finish('timeout'); }, W);
   });
 }
 (async function(){

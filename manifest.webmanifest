@@ -1,0 +1,23 @@
+{
+  "name": "우리집 코인노래방",
+  "short_name": "코인노래방",
+  "description": "은성 반주기 MR로 바로 부르는 우리집 코인노래방 — 연령별 베스트 10곡, 가사 싱크, 예약, 채점.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#12100d",
+  "theme_color": "#12100d",
+  "categories": ["entertainment", "music"],
+  "icons": [
+    { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "form_factor": "narrow", "label": "우리집 코인노래방" }
+  ]
+}
