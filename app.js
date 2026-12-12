@@ -167,7 +167,7 @@
   var K = {
     cur: 'ck.current', queue: 'ck.queue', hist: 'ck.history', credit: 'ck.credit',
     off: 'ck.lyrOffset', offBy: 'ck.lyrOffsetBy', size: 'ck.lyrSize', custom: 'ck.lyrCustom', group: 'ck.group',
-    theme: 'hk.theme', vol: 'hk.vol', adAuto: 'hk.adAuto', adMem: 'hk.adMem', bg: 'hk.bg', install: 'ck.installOff',
+    theme: 'hk.theme', vol: 'hk.vol', adAuto: 'hk.adAuto', adMute: 'hk.adMute', adMem: 'hk.adMem', bg: 'hk.bg', install: 'ck.installOff',
     vocal: 'ck.vocalId', rate: 'ck.rate', lyrCache: 'ck.lyrCache'
   };
 
@@ -248,7 +248,8 @@
     mood: 'all',
     theme: read(K.theme, 'dark'),
     bg: read(K.bg, 'video'),
-    adAuto: read(K.adAuto, false),
+    adAuto: read(K.adAuto, true),
+    adMute: read(K.adMute, true),
     adMem: read(K.adMem, {}),
     vol: read(K.vol, 80),
     vocals: read(K.vocal, {}),
@@ -685,7 +686,7 @@
   var player = null, apiPromise = null, gen = 0;
   var resumeAt = 0;
   var vocalBroken = {};
-  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1, adManual = false, adManualTimer = 0, adPinned = false, adIdleAt = 0;
+  var playerStartAt = 0, adLog = [];
   var tickTimer = 0;
 
   function loadAPI() {
@@ -721,6 +722,7 @@
     $('#ytHost').innerHTML = '<div id="ytp' + (++gen) + '" style="width:100%;height:100%"></div>';
     var boxId = 'ytp' + gen;
     $('#ytHost').classList.remove('art');
+    AD.cued = false; AD.muted = false;
     var mountGen = gen;
     loadAPI().then(function () {
       if (player) { try { player.destroy(); } catch (e) {} player = null; }
@@ -735,6 +737,7 @@
           onReady: function (e) {
             if (mountGen !== gen) return;
             playerStartAt = performance.now();
+            AD.cued = false;
             try { e.target.setVolume(st.vol); } catch (err) {}
             try { e.target.setPlaybackRate(playMode === 'vocal' ? rate : 1); } catch (err) {}
             if (resumeAt > 2) {
@@ -787,9 +790,10 @@
 
   function onState(e) {
     var s = e.data;
-    if (s === 1) { setLive(playMode === 'vocal' ? '원곡 보컬 재생 중' : '반주 재생 중'); hideAdIfEnded(); }
-    else if (s === 2) { setLive('일시정지'); }
-    else if (s === 3) { setLive('준비 중'); }
+    if (s === 1) { setLive(playMode === 'vocal' ? '원곡 보컬 재생 중' : '반주 재생 중'); }
+    /* 프리롤 광고는 상태 2(paused)로 보고됩니다 — '일시정지'라고 적으면 앱이 멈춘 줄 압니다. */
+    else if (s === 2) { setLive(AD.on ? '광고 재생 중' : '일시정지'); }
+    else if (s === 3) { setLive(AD.on ? '광고 준비 중' : '준비 중'); }
     else if (s === 0) {
       setLive('곡 종료');
       showAd(false);
@@ -859,8 +863,8 @@
     st.current = Object.assign(norm2, { uid: song.uid || uid() });
     var usedAlt = false;
     /* 지난번 광고가 있던 영상이면, 대체 반주가 있을 때 그것으로 시작합니다. */
-    if (isNew && adCount(st.current.id) > 0 && st.current.alt.length) {
-      var altId = st.current.alt.filter(function (x) { return x !== st.current.id; })[0];
+    if (isNew && adCount(st.current.id) > 0 && hasAltNow()) {
+      var altId = altCandidates(st.current)[0];
       if (altId) {
         st.current.id = altId;
         st.current.ch = '대체 반주';
@@ -871,7 +875,7 @@
     if (isNew) {
       var savedOff = savedOffset(offsetKey(st.current));
       st.offset = (savedOff === null) ? st.baseOffset : savedOff;
-      adReloads = 0; adSwitchTried = false;
+      AD.tries = 0; AD.cued = false;
       lyr.reset();
       renderLyrics();
       $('#lyYt').hidden = true;
@@ -906,7 +910,7 @@
     showAd(false);
     if (mode === 'api' && player && player.seekTo) {
       try { player.seekTo(0, true); player.playVideo(); } catch (e) {}
-      playerStartAt = performance.now(); adReloads = 0;
+      playerStartAt = performance.now(); AD.tries = 0; AD.cued = false;
       lyr.lastIdx = -2;
       toast('처음부터 다시');
     } else {
@@ -1045,277 +1049,211 @@
     else { setPlayMode('vocal'); }
   }
 
-  /* ---------- 광고 감지 ---------- */
-  /* 광고 판정은 보수적으로: 확실한 신호(영상 ID 불일치, 길이 이상)만 광고로 봅니다.
-     느린 버퍼링을 광고로 오인하면 멀쩡한 반주에 안내가 뜨므로 따로 처리합니다. */
-  function adEvaluate(x) {
-    if (!x || x.state === -1) return null;
-    if (x.state !== 1 && x.state !== 3) return null;
+  /* ---------- 광고 감지 · 넘김 ----------
+     유튜브는 앱이 광고를 대신 넘기는 것을 API로 허용하지 않습니다(공식 광고 이벤트도 없음).
+     그래서 '대신 넘기기'가 아니라, 사람이 실제로 누를 수 있는 유일한 것 — 유튜브가 광고 위에
+     직접 그리는 '건너뛰기' — 를 가장 빨리 누를 수 있게 만듭니다.
+       1) 광고가 감지되면 플레이어를 16:9 실제 화면으로 저절로 키웁니다(여는 버튼 없음).
+          컨테이너 비율을 영상과 같게 두어 '건너뛰기'는 언제나 오른쪽 아래 같은 자리에 있습니다.
+       2) 그 자리에 표시를 붙입니다. 표시는 터치를 막지 않으므로 그대로 눌립니다.
+       3) 본곡이 시작되면 저절로 가사 무대로 돌아오고, 광고 소리는 자동으로 줄여 둡니다.
+       4) 넘기기가 없는 광고는 '다른 반주로 바로' 한 번으로 피합니다. */
+  var AD = {
+    on: false, open: false, sig: '', at: 0, sec: -1, cued: false,
+    tries: 0, autoTimer: 0, muted: false, preview: false, force: ''
+  };
+
+  /* 판정 신호 — 2026-12-12 실측과 커뮤니티 확인을 함께 반영했습니다.
+     · 프리롤: 본영상 메타데이터가 아직 없습니다(duration 0). 상태는 -1 → 5(cued) → 2(paused)로
+       흐르고, 그동안 playVideo()는 무시됩니다. '길이가 0인데 재생 중이 아님'이 광고의 지문입니다.
+     · 미드롤: duration이 본영상과 다르거나 getVideoData().video_id가 본영상과 다릅니다.
+     · 느린 버퍼링만으로는 광고라고 단정하지 않습니다(광고 아님 → 'ad-wait'로만 안내). */
+  function adSignal(x) {
+    if (!x) return '';
     if (x.vid && x.songId && x.vid !== x.songId) return 'ad-id';
     if (x.exp > 40 && x.dur > 4 && Math.abs(x.dur - x.exp) > 25 && x.cur < 30) return 'ad-length';
-    if (!x.dur && x.waited > 9 && !x.playing) return 'ad-empty';
-    if (x.state === 3 && x.waited > 14 && x.cur < 2) return 'slow';
-    return null;
+    if (!x.dur) {
+      /* 프리롤의 지문: 본영상 메타데이터가 없는데 상태가 'paused'. 빨리 잡아야 5초 광고를 놓치지 않습니다. */
+      if (x.state === 2 && x.since > 1.5) return 'ad-pre';
+      if (x.state === -1 && x.since > 2.5) return 'ad-pre';
+      if (x.state === 5 && x.since > 2) return 'ad-pre';
+      if (x.state !== 0 && x.since > 8) return 'ad-wait';
+    }
+    return '';
+  }
+  /* 진단용 별칭(읽기 전용) */
+  function adEvaluate(x) { return adSignal(x) || null; }
+
+  function rawDur() {
+    if (mode === 'api' && player && player.getDuration) { try { return player.getDuration() || 0; } catch (e) {} }
+    return 0;
   }
 
   function adCheck() {
     if (mode !== 'api' || !player || !st.current) return;
     var state;
     try { state = player.getPlayerState(); } catch (e) { return; }
+    if (state === 5) AD.cued = true;
     var vd = null;
     try { vd = player.getVideoData ? player.getVideoData() : null; } catch (e) {}
-    var sig = adEvaluate({
+    var x = {
       state: state,
-      cur: playerTime(),
-      dur: playerDuration(),
+      cur: (function () { try { return player.getCurrentTime() || 0; } catch (e) { return 0; } })(),
+      dur: rawDur(),
       exp: st.current.sec || 0,
       vid: vd && vd.video_id,
       songId: activeId(),
-      playing: state === 1,
-      waited: (performance.now() - playerStartAt) / 1000
-    });
-    /* 프리롤 광고: IFrame API는 광고 동안 상태 -1을 주고 재생 시간만 흘립니다.
-       이때 영상 ID도 본영상이라 위의 ID 판정이 걸리지 않아 따로 잡습니다. */
-    var curNow = playerTime();
-    if (state === -1 && curNow > 0.3) {
-      if (!adIdleAt) adIdleAt = performance.now();
-      else if (!sig && performance.now() - adIdleAt > 2600) sig = 'ad-idle';
-    } else {
-      adIdleAt = 0;
-    }
-    if (sig === 'slow') {
-      if (!adVisible) setLive('준비 중 · 잠시 걸리고 있어요');
+      cued: AD.cued,
+      since: (performance.now() - playerStartAt) / 1000
+    };
+    var sig = AD.force || adSignal(x);
+    if (sig) {
+      if (!AD.on) { adEnter(sig); return; }
+      AD.sig = sig;
       return;
     }
-    if (sig) {
-      if (!adVisible) {
-        adLog.push({ at: Date.now(), kind: sig, id: activeId() });
-        if (sig === 'ad-id' || sig === 'ad-length' || sig === 'ad-empty') markAd(st.current.id);
-        showAd(true, playMode === 'vocal' ? false : hasAltNow());
-        if (sig !== 'ad-empty' && st.adAuto && !adTimer) {
-          adTimer = setTimeout(function () {
-            adTimer = 0;
-            if (!adVisible) return;
-            if (playMode !== 'vocal' && hasAltNow() && !adSwitchTried) { switchAlt('ad'); }
-            else if (adReloads < 1) { toast('광고를 피해 다시 불러옵니다', 1800); refreshPlayer(true); }
-          }, 1400);
-        }
-      }
-      /* 광고 화면을 열어 둔 채 새 광고가 붙으면 그때 건너뛰기 자리 표시를 다시 띄웁니다. */
-      if ($('#stage').classList.contains('adview') && !adManual) setAdPointer(true);
-    } else if (state === 1) {
-      hideAdIfEnded();
-      if (adPinned) setAdPointer(false);
+    if (AD.on && adEnded(x)) adLeave('end');
+  }
+
+  /* 본곡이 실제로 시작됐는지 — 광고가 끝나면 자동으로 가사 무대로 돌아오기 위한 판정 */
+  function adEnded(x) {
+    if (AD.preview) return false;
+    if (x.state !== 1 || !x.dur) return false;
+    if (x.exp > 40 && Math.abs(x.dur - x.exp) > 25) return false;
+    if (x.vid && x.songId && x.vid !== x.songId) return false;
+    return performance.now() - AD.at > 900;
+  }
+
+  function adEnter(sig) {
+    if (!st.current) return;
+    var was = AD.on;
+    AD.on = true; AD.sig = sig; AD.at = performance.now(); AD.sec = -1; AD.open = true;
+    AD.preview = (sig === 'preview');
+    if (sig === 'ad-id' || sig === 'ad-length' || sig === 'ad-pre') markAd(st.current.id);
+    if (!was) { adLog.push({ at: Date.now(), kind: sig, id: activeId() }); vibrate(6); }
+    adMute();
+    adRender();
+    if (st.adAuto && !AD.preview && !AD.autoTimer) {
+      AD.autoTimer = setTimeout(function () {
+        AD.autoTimer = 0;
+        if (!AD.on || AD.preview) return;
+        if (playMode === 'vocal' || !hasAltNow()) return;
+        toast('광고가 길어 다른 반주로 바꿉니다', 2400);
+        switchAlt('ad');
+      }, 6000);
     }
   }
-  function hideAdIfEnded() {
-    if (!adVisible || adManual || adPinned) return;
-    if (performance.now() - adShownAt > 1500) showAd(false);
+
+  function adLeave(reason) {
+    if (!AD.on && !AD.open) return;
+    var wasLive = AD.on && !AD.preview;
+    AD.on = false; AD.open = false; AD.sig = ''; AD.preview = false; AD.force = '';
+    clearTimeout(AD.autoTimer); AD.autoTimer = 0;
+    adUnmute();
+    adRender();
+    if (reason === 'end' && wasLive) toast('광고가 끝났어요 · 본곡이 시작됩니다', 1800);
   }
+
+  /* 광고 중에는 소리를 줄여 둡니다(광고는 대개 반주보다 큽니다). 본곡이 시작되면 원래 볼륨으로. */
+  function adMute() {
+    if (!st.adMute || !player || !player.mute || AD.muted) return;
+    try { player.mute(); AD.muted = true; } catch (e) {}
+  }
+  function adUnmute() {
+    if (!AD.muted) return;
+    AD.muted = false;
+    try { player.unMute(); } catch (e) {}
+    try { player.setVolume(st.vol); } catch (e) {}
+  }
+
+  function adHintText() {
+    if (AD.preview) return '지금은 광고가 아니에요. 실제 광고가 나오면 위 영상 오른쪽 아래에 ‘건너뛰기’가 나타납니다.';
+    var s = AD.sec || 0;
+    if (AD.sig === 'ad-wait') return '광고이거나 영상 준비가 늦어지고 있어요. 조금만 기다리거나 ‘다른 반주로’ 바꿔 보세요.';
+    if (s < 5) return '곧 오른쪽 아래에 ‘건너뛰기’가 나타나요. 그 자리를 표시해 두었습니다.';
+    if (s < 20) return '표시된 자리의 ‘건너뛰기’를 누르면 바로 시작해요.';
+    return '건너뛰기가 없는 광고 같아요. ‘다른 반주로 바로’가 가장 빠릅니다.';
+  }
+
+  function adRender() {
+    var showPanel = !!(AD.on && AD.open);
+    var alt = !AD.preview && playMode !== 'vocal' && hasAltNow();
+    $('#stage').classList.toggle('adcam', showPanel);
+    $('#stAd').hidden = !showPanel;
+    $('#adPill').hidden = !(AD.on && !AD.open);
+    $('#adPointer').hidden = !showPanel;
+    /* 배경을 앨범 이미지로 두었더라도 광고 중에는 실제 플레이어를 보여 줘야 합니다. */
+    $('#ytHost').style.display = (AD.on || st.bg !== 'art') ? '' : 'none';
+    if (!showPanel) return;
+    $('#adAlt').hidden = !alt;
+    $('#stAd').classList.toggle('noalt', !alt);
+    $('#adTitle').textContent = AD.preview ? '광고가 나오면 이렇게 넘기세요' : '광고가 나오고 있어요';
+    $('#adHintText').textContent = adHintText();
+    $('#adTime').textContent = fmt(Math.max(0, AD.sec));
+    $('#adOut').href = 'https://www.youtube.com/watch?v=' + (activeId() || '');
+    $('#stAd').classList.toggle('long', (AD.sec || 0) >= 20);
+    /* 표시 문구는 미리보기와 실제 광고에서 달라야 합니다. */
+    var mode = AD.preview ? 'preview' : 'live';
+    var ptr = $('#adPointer');
+    if (ptr.getAttribute('data-mode') !== mode) {
+      ptr.setAttribute('data-mode', mode);
+      ptr.innerHTML = AD.preview
+        ? '<span class="ap-lbl">건너뛰기 자리<small>광고가 나오면 여기</small></span><span class="ap-ring"></span>'
+        : '<span class="ap-lbl">건너뛰기<small>이 자리를 누르세요</small></span><span class="ap-ring"></span>';
+    }
+  }
+
+  function adTick() {
+    if (!AD.on) return;
+    var s = Math.floor((performance.now() - AD.at) / 1000);
+    if (s === AD.sec) return;
+    AD.sec = s;
+    if (AD.open) {
+      $('#adTime').textContent = fmt(s);
+      $('#adHintText').textContent = adHintText();
+      $('#stAd').classList.toggle('long', s >= 20);
+    } else {
+      $('#adPillTime').textContent = fmt(s);
+    }
+  }
+
+  function adOpenPanel() {
+    if (!AD.on) return;
+    AD.open = true;
+    adRender();
+    vibrate(4);
+  }
+
   function hasAltNow() {
     if (!st.current) return false;
     return altList(st.current).some(function (id) { return id !== st.current.id; });
   }
-  /* ---------- 광고 넘김 가이드 ----------
-     유튜브는 광고 자동 스킵을 API로 허용하지 않습니다. 그래서 앱은 “대신 넘기는” 대신
-     (1) 지금 몇 초인지에 따라 무엇을 할지 한 줄로 알려 주고, (2) 유튜브 화면을 열면
-     건너뛰기 버튼이 나타나는 자리를 터치를 막지 않는 표시로 가리키고,
-     (3) 가이드 시트에서 같은 동작을 바로 실행하게 합니다. */
-  function adPhaseOf(sec) {
-    if (sec < 5) return 1;
-    if (sec < 15) return 2;
-    if (sec < 30) return 3;
-    return 4;
-  }
-  function adPhaseLabel(sec) {
-    var p = adPhaseOf(sec);
-    if (p === 1) return '5초 대기 · 건너뛰기 준비 중';
-    if (p === 2) return '지금 ‘건너뛰기’를 누를 때';
-    if (p === 3) return '15초 무스킵 · 새로고침 추천';
-    return '연속 광고 · 다른 반주 추천';
-  }
-  function setAdPhase(phase, sec, manual) {
-    var route = $('#adRoute');
-    if (route) {
-      $$('li', route).forEach(function (li) {
-        var p = parseInt(li.getAttribute('data-p'), 10);
-        var on = !manual && (phase >= 3 ? p === 3 : p === phase);
-        li.classList.toggle('on', on);
-        li.classList.toggle('done', !manual && p < phase);
-        if (on) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
-      });
-    }
-    var hint = $('#adHintText'), count = $('#adCount');
-    if (!hint) return;
-    /* 남은 초는 화면에만 보여 주고(스크린리더 낭독 없이) 단계 문장만 읽어 줍니다. */
-    if (count) count.textContent = '';
-    if (manual) {
-      hint.textContent = '실제 광고가 붙으면 이 카드가 자동으로 뜨고, 시간에 맞춰 안내가 바뀝니다.';
-      return;
-    }
-    if (phase === 1) {
-      hint.textContent = '유튜브는 보통 5초 뒤 오른쪽 아래에 ‘건너뛰기’를 보여줘요. 조금만 기다려 주세요.';
-      if (count) count.textContent = '약 ' + Math.max(1, 5 - sec) + '초';
-    }
-    else if (phase === 2) hint.textContent = '지금이에요 — 유튜브 화면 오른쪽 아래 ‘건너뛰기’를 누르세요.';
-    else if (phase === 3) hint.textContent = '건너뛰기가 없는 15초 광고예요. ‘새로고침’으로 한 번 다시 시도하거나 ‘다른 반주로’ 바꾸세요.';
-    else hint.textContent = '연속 광고일 수 있어요. ‘다른 반주로’가 가장 빨라요 — 새로고침은 광고를 다시 부를 수 있어요.';
-  }
-  function guideStatusText() {
-    if (!st.current) return '먼저 곡을 골라 주세요.';
-    if (adVisible && !adManual) {
-      var sec = Math.floor((performance.now() - adShownAt) / 1000);
-      return '지금 광고 ' + fmt(sec) + ' · ' + adPhaseLabel(sec);
-    }
-    return '지금은 재생 중인 광고가 없어요. 광고가 붙으면 무대에 안내가 자동으로 뜹니다.';
-  }
-  function updateGuideStatus() {
-    var box = $('#gStatus');
-    if (!box || !$('#sheetAdGuide').classList.contains('on')) return;
-    box.textContent = guideStatusText();
-    box.classList.toggle('live', !!(adVisible && !adManual));
-  }
-  function openAdGuide() {
-    var alt = hasAltNow();
-    $('#gAlt').hidden = !alt;
-    $('#gAltNote').hidden = alt;
-    $('#gStatus').textContent = guideStatusText();
-    $('#gStatus').classList.toggle('live', !!(adVisible && !adManual));
-    openModal($('#sheetAdGuide'));
-  }
-  function placeAdPointer() {
-    var el = $('#adPointer');
-    if (!el || el.hidden) return;
-    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
-    var vh = window.innerHeight || document.documentElement.clientHeight || 844;
-    /* 유튜브 플레이어는 16:9로 화면 가운데에 들어가고, 건너뛰기는 그 오른쪽 아래에 그려집니다. */
-    var videoW = Math.min(vw, vh * 16 / 9);
-    var videoH = videoW * 9 / 16;
-    var right = Math.max(8, Math.round((vw - videoW) / 2 + 10));
-    var bottom = Math.max(8, Math.round((vh - videoH) / 2 + 10));
-    el.style.right = right + 'px';
-    el.style.bottom = bottom + 'px';
-  }
-  function setAdPointer(on) {
-    var el = $('#adPointer');
-    if (!el) return;
-    var show = !!on && adVisible && !adManual;
-    el.hidden = !show;
-    if (show) placeAdPointer();
-  }
 
-  function showAd(on, hasAlt, manual) {
-    adVisible = !!on;
-    adManual = !!manual && !!on;
-    clearTimeout(adManualTimer);
-    if (on) { adShownAt = performance.now(); adElapsed = 0; }
-    $('#stAd').hidden = !on;
-    $('#adAlt').hidden = !hasAlt;
-    if (on) {
-      $('#adTime').hidden = !!manual;
-      $('#adTime').textContent = '0:00';
-      if ($('#stAd')) $('#stAd').classList.remove('long');
-      if ($('#adAlt')) $('#adAlt').classList.remove('hot');
-      $('#adTitle').textContent = manual ? '광고가 나오면 이렇게 넘기세요' : '광고가 재생되고 있어요';
-      $('#adWarn').textContent = manual
-        ? '지금은 광고가 재생 중이 아닙니다. 실제 광고가 붙으면 이 안내가 자동으로 뜹니다.'
-        : '유튜브는 앱이 광고를 대신 넘기는 것을 허용하지 않아요.';
-      setAdPhase(manual ? 0 : 1, 0, !!manual);
-      if (manual) setAdPointer(false);
-      if (st.current) {
-        var aq = ((st.current.title || st.current.t || '') + ' ' + (st.current.artist || st.current.a || '') + ' MR').trim();
-        $('#adOut').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(aq);
-      }
-      updateGuideStatus();
-      if (manual) adManualTimer = setTimeout(function () { if (adManual) showAd(false); }, 12000);
-    }
-    if (!on) { adPinned = false; setAdPointer(false); toggleAdView(false); }
-  }
-  function adTick() {
-    if (!adVisible) return;
-    var sec = Math.floor((performance.now() - adShownAt) / 1000);
-    if (sec === adElapsed) return;
-    adElapsed = sec;
-    /* 광고 화면(고정 안내)·미리보기에서는 시각 안내만 갱신합니다. */
-    if (adPinned || adManual) { updateGuideStatus(); return; }
-    $('#adTime').textContent = fmt(sec);
-    var panel = $('#stAd');
-    if (panel) panel.classList.toggle('long', sec >= 20);
-    if (sec >= 20) {
-      $('#adTitle').textContent = '긴 광고가 이어지고 있어요 (' + fmt(sec) + ')';
-      if ($('#adAlt')) $('#adAlt').classList.add('hot');
-    } else {
-      $('#adTitle').textContent = '광고가 재생되고 있어요';
-    }
-    setAdPhase(adPhaseOf(sec), sec, false);
-    updateGuideStatus();
-  }
-
-  function toggleAdView(on) {
-    var stg = $('#stage');
-    var next = (typeof on === 'boolean') ? on : !stg.classList.contains('adview');
-    if (next && (mode !== 'api' || !player)) {
-      toast('화면 재생이 막힌 영상입니다. 유튜브에서 열어 주세요', 3000);
-      return;
-    }
-    stg.classList.toggle('adview', next);
-    $('#adView').textContent = next ? '무대로 돌아가기' : '유튜브 화면 열기';
-    if (next) {
-      /* 광고 화면에서는 안내를 고정해 두고, 유튜브가 그리는 건너뛰기만 누르면 되게 합니다. */
-      var fromPreview = adManual;
-      if (!adVisible) showAd(true, hasAltNow());
-      adPinned = true;
-      adManual = false;
-      clearTimeout(adManualTimer);
-      adVisible = true;
-      if ($('#volPop')) $('#volPop').hidden = true;
-      $('#adTime').hidden = true;
-      $('#adTitle').textContent = fromPreview ? '유튜브 화면 미리보기' : '유튜브 화면에서 재생 중';
-      $('#adCount').textContent = '';
-      $('#adHintText').textContent = fromPreview
-        ? '지금은 광고가 없어요. 실제 광고가 붙으면 오른쪽 아래 이 자리에 ‘건너뛰기’가 나타납니다.'
-        : '오른쪽 아래 표시된 자리에 ‘건너뛰기’가 나타나면 바로 누르세요. 끝까지 없으면 ‘새로고침’.';
-      $('#adWarn').textContent = '표시는 ‘건너뛰기’가 나타나는 자리예요. 표시는 터치를 막지 않아 그대로 눌립니다.';
-      setAdPointer(!fromPreview);
-      updateGuideStatus();
-      toast(fromPreview
-        ? '광고가 붙으면 이 화면 오른쪽 아래에 ‘건너뛰기’가 나타나요'
-        : '유튜브 화면에서 재생 중이에요 · 오른쪽 아래 ‘건너뛰기’를 누르세요', 3600);
-    } else if (adPinned) {
-      adPinned = false;
-      setAdPointer(false);
-      showAd(false);
-    }
+  /* 다른 반주 후보 — 실제로 광고가 적었던 영상을 먼저 씁니다. */
+  function altCandidates(s) {
+    if (!s) return [];
+    var list = altList(s).filter(function (id) { return id && id !== s.id; });
+    list.sort(function (a, b) { return adCount(a) - adCount(b); });
+    return list;
   }
 
   function switchAlt(reason) {
     var s = st.current;
     if (!s) return false;
-    /* 따라부르기 중에 반주를 바꾸면 자연스럽게 반주 모드로 돌아갑니다. */
-    if (playMode === 'vocal') { playMode = 'mr'; syncModeUI(); }
-    var list = altList(s);
-    var next = null;
-    for (var i = 0; i < list.length; i++) { if (list[i] !== s.id) { next = list[i]; break; } }
-    if (!next) { toast('이 곡에는 대체 반주가 없습니다'); return false; }
+    var cands = altCandidates(s);
+    if (!cands.length) { toast('이 곡에는 다른 반주가 없습니다'); return false; }
+    var next = cands[0];
     var at = playerTime();
-    st.current = Object.assign({}, s, {
-      id: next,
-      baseId: s.baseId || s.id,
-      alt: list,
-      ch: '대체 반주',
-      sec: 0
-    });
-    adSwitchTried = true;
-    adReloads = 0;
+    if (playMode === 'vocal') { playMode = 'mr'; syncModeUI(); }
+    adLeave('switch');
+    st.current = Object.assign({}, s, { id: next, baseId: s.baseId || s.id, ch: '대체 반주', sec: 0 });
+    AD.tries = 0;
     save();
     renderStage(); renderList(); renderRail(); renderMini();
-    showAd(false);
     mountPlayer(st.current, true);
     loadLyrics(st.current);
-    if (at > 5) {
-      setTimeout(function () { try { if (player && player.seekTo) player.seekTo(at, true); } catch (e) {} }, 1800);
-    }
-    toast(reason === 'ad' ? '광고를 피해 다른 반주로 바꿨습니다' : '다른 반주로 바꿨습니다', 2600);
+    if (at > 20) setTimeout(function () { try { if (player && player.seekTo) player.seekTo(at, true); } catch (e) {} }, 1800);
+    toast(reason === 'ad' ? '광고를 피해 다른 반주로 바꿨습니다' : '다른 반주로 바꿨습니다', 2400);
     vibrate(8);
     return true;
   }
@@ -1323,8 +1261,8 @@
   function refreshPlayer(keepPos) {
     if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
     if (mode === 'file') { showEmbedFallback(st.current, 'file'); return; }
-    adReloads++;
-    showAd(false);
+    AD.tries++;
+    adLeave('retry');
     var at = playerTime();
     mountPlayer(st.current, true);
     if (at > 8) {
@@ -1332,8 +1270,14 @@
         try { if (player && player.seekTo) player.seekTo(at, true); } catch (e) {}
       }, 1600);
     }
-    toast(adReloads > 1 ? '광고가 다시 붙을 수 있어요. 안 되면 유튜브로 여세요' : '광고를 넘기고 다시 불러옵니다', 2600);
+    toast(AD.tries > 1 ? '한 번 더 걸었습니다 · 계속 나오면 다른 반주로 바꾸세요' : '같은 영상을 다시 걸어 봅니다', 2600);
     vibrate(6);
+  }
+
+  /* 다른 곳에서 쓰던 이름 유지 — 켜면 광고 안내, 끄면 정리 */
+  function showAd(on, hasAlt, manual) {
+    if (on) adEnter(manual ? 'preview' : 'manual');
+    else adLeave('off');
   }
 
   /* =========================================================
@@ -1723,7 +1667,7 @@
     setTimeout(function () { if (lyr.els[lyr.lastIdx]) scrollToLine(lyr.els[lyr.lastIdx]); }, 120);
   }
   function closeStage() {
-    [$('#sheetInfo'), $('#sheetQueue'), $('#sheetLyrics'), $('#sheetAdGuide'), $('#sheetVocal')].forEach(function (el) {
+    [$('#sheetInfo'), $('#sheetQueue'), $('#sheetLyrics'), $('#sheetVocal')].forEach(function (el) {
       if (el && el.classList.contains('on')) closeModal(el);
     });
     $('#stage').classList.add('hidden');
@@ -1731,7 +1675,7 @@
     $('#stage').setAttribute('inert', '');
     document.body.classList.remove('locked');
     $('#volPop').hidden = true;
-    toggleAdView(false);
+    adLeave('close');
     /* 무대를 나가면 브라우저 상단바 색을 탐색 화면 색으로 되돌립니다. */
     document.querySelector('meta[name=theme-color]').setAttribute('content', '#F4F2EC');
     renderMini();
@@ -2147,39 +2091,19 @@
       if (e.target.closest && (e.target.closest('#volPop') || e.target.closest('#cVol'))) return;
       pop.hidden = true;
     }, { passive: true });
-    $('#tAd').addEventListener('click', function () {
-      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
-      openAdGuide();
-      vibrate(4);
-    });
-    $('#adGuide').addEventListener('click', function () { openAdGuide(); vibrate(4); });
-    $('#gView').addEventListener('click', function () {
-      closeModal($('#sheetAdGuide'));
-      if ($('#stage').classList.contains('adview')) { toast('오른쪽 아래 ‘건너뛰기’를 누르세요', 2600); return; }
-      toggleAdView(true);
-      vibrate(4);
-    });
-    $('#gSkip').addEventListener('click', function () {
-      closeModal($('#sheetAdGuide'));
-      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
+    /* 광고 안내 — 넘길 자리(영상 오른쪽 아래)를 보여 주고, 원탭 탈출구를 준다 */
+    $('#adSkip').addEventListener('click', function () {
+      if (!st.current) return;
       refreshPlayer(true);
     });
-    $('#gAlt').addEventListener('click', function () {
-      closeModal($('#sheetAdGuide'));
-      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
-      switchAlt('guide');
+    $('#adAlt').addEventListener('click', function () { switchAlt('ad'); vibrate(6); });
+    $('#adClose').addEventListener('click', function () {
+      /* 안내만 접고 광고는 그대로 둡니다 — 작은 알약으로 언제든 다시 엽니다. */
+      AD.open = false;
+      adRender();
+      if (AD.on && !AD.preview) toast('광고 안내를 접었습니다 · 왼쪽 위 알약으로 다시 열립니다', 2400);
     });
-    $('#gPreview').addEventListener('click', function () {
-      closeModal($('#sheetAdGuide'));
-      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
-      showAd(true, hasAltNow(), true);
-      toast('광고가 감지되면 이 안내에서 바로 넘길 수 있어요', 2600);
-    });
-    $('#gClose').addEventListener('click', function () { closeModal($('#sheetAdGuide')); });
-    $('#adSkip').addEventListener('click', function () { refreshPlayer(true); });
-    $('#adAlt').addEventListener('click', function () { switchAlt('ad'); });
-    $('#adView').addEventListener('click', function () { toggleAdView(); vibrate(4); });
-    $('#adClose').addEventListener('click', function () { showAd(false); });
+    $('#adPill').addEventListener('click', adOpenPanel);
     $('#tTheme').addEventListener('click', function () { setTheme(st.theme === 'dark' ? 'light' : 'dark'); vibrate(4); });
     $('#tWake').addEventListener('click', function () {
       if (!wake.supported) { toast('이 브라우저는 화면 켜둠을 지원하지 않습니다. 홈 화면 앱으로 설치하면 대개 됩니다.', 3400); return; }
@@ -2214,7 +2138,18 @@
     $('#setBgArt').addEventListener('click', function () { setBg('art'); });
     $('#swAd').addEventListener('click', function () {
       st.adAuto = !st.adAuto; write(K.adAuto, st.adAuto); syncInfo();
-      toast(st.adAuto ? '광고가 감지되면 한 번 새로고침합니다' : '광고 자동 넘김을 껐습니다');
+      toast(st.adAuto ? '광고가 6초 넘게 이어지면 다른 반주로 자동 전환합니다' : '광고 자동 전환을 껐습니다');
+    });
+    $('#swAdMute').addEventListener('click', function () {
+      st.adMute = !st.adMute; write(K.adMute, st.adMute); syncInfo();
+      if (!st.adMute && AD.muted) adUnmute();
+      toast(st.adMute ? '광고 동안만 소리를 줄입니다' : '광고 소리도 그대로 냅니다');
+    });
+    $('#adPreview').addEventListener('click', function () {
+      closeModal($('#sheetInfo'));
+      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
+      if (AD.on && !AD.preview) { adOpenPanel(); return; }
+      adEnter('preview');
     });
     $('#actYT').addEventListener('click', function () {
       if (!st.current) return;
@@ -2401,14 +2336,17 @@
 
     window.addEventListener('resize', function () {
       if (lyr.els[lyr.lastIdx]) scrollToLine(lyr.els[lyr.lastIdx]);
-      placeAdPointer();
     });
-    window.addEventListener('orientationchange', function () { setTimeout(placeAdPointer, 260); });
   }
 
   function syncInfo() {
     $('#swAd').classList.toggle('on', !!st.adAuto);
     $('#swAd').setAttribute('aria-pressed', String(!!st.adAuto));
+    var sm = $('#swAdMute');
+    if (sm) {
+      sm.classList.toggle('on', !!st.adMute);
+      sm.setAttribute('aria-pressed', String(!!st.adMute));
+    }
     var mn = $('#vModeNow');
     if (mn) {
       var has = st.current && vocalId(st.current);
@@ -2515,8 +2453,10 @@
 
     /* 진단용(읽기 전용) — 광고 판정 로직을 그대로 검사할 수 있게 둡니다. */
     window.__HK = {
-      version: 'v2',
-      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), raw: (function(){ try { return player && player.getPlayerState ? player.getPlayerState() : null; } catch (e) { return 'err'; } })(), theme: st.theme, adAuto: st.adAuto, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view, alt: altList(st.current).length, mode: playMode, videoId: activeId(), vocalId: vocalId(st.current), rate: rate, ab: { a: ab.a, b: ab.b, on: ab.on } }; },
+      version: 'v3',
+      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), raw: (function(){ try { return player && player.getPlayerState ? player.getPlayerState() : null; } catch (e) { return 'err'; } })(), theme: st.theme, adAuto: st.adAuto, adMute: st.adMute, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view, alt: altList(st.current).length, mode: playMode, videoId: activeId(), vocalId: vocalId(st.current), rate: rate, ab: { a: ab.a, b: ab.b, on: ab.on } }; },
+      get ad() { return { on: AD.on, open: AD.open, sig: AD.sig, sec: AD.sec, preview: AD.preview, muted: AD.muted, tries: AD.tries, force: AD.force }; },
+      set force(v) { AD.force = v || ''; },
       probe: function () {
         if (!player) return null;
         var o = {};
@@ -2525,15 +2465,17 @@
         try { o.dur = Math.round(player.getDuration() * 10) / 10; } catch (e) {}
         try { var vd = player.getVideoData(); o.vid = vd && vd.video_id; o.title = vd && vd.title; } catch (e) {}
         try { o.loaded = player.getVideoLoadedFraction(); } catch (e) {}
-        o.waited = Math.round((performance.now() - playerStartAt) / 100) / 10;
+        o.since = Math.round((performance.now() - playerStartAt) / 100) / 10;
         o.songId = st.current && st.current.id;
-        o.sig = adEvaluate({ state: o.state, cur: o.cur, dur: o.dur, exp: (st.current && st.current.sec) || 0, vid: o.vid, songId: o.songId, waited: o.waited });
+        o.sig = adEvaluate({ state: o.state, cur: o.cur, dur: o.dur, exp: (st.current && st.current.sec) || 0, vid: o.vid, songId: o.songId, cued: AD.cued, since: o.since });
         return o;
       },
       get adMem() { return st.adMem; },
       get adLog() { return adLog.slice(); },
       adEvaluate: adEvaluate,
-      simulateAd: function () { if (st.current) { showAd(true, hasAltNow()); adLog.push({ at: Date.now(), kind: 'simulated', id: activeId() }); } },
+      adSignal: adSignal,
+      simulateAd: function (sig) { if (st.current) { adEnter(sig || 'preview'); } },
+      closeAd: function () { adLeave('qa'); },
       setMode: function (m) { setPlayMode(m); },
       songs: CATALOG.length
     };

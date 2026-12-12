@@ -398,7 +398,7 @@ body.searching .moods,body.searching .ages{display:none}
 .follow-pill.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
 .stage[data-theme="light"] .follow-pill{background:rgba(23,23,26,.86);color:#fff}
 
-/* ad banner */
+/* ad bar — 광고일 때만 뜨는 한 줄 안내 + 원탭 탈출 */
 .st-ad{
   position:relative;z-index:4;justify-self:center;width:min(560px,calc(100% - 28px));margin:0 0 8px;
   padding:11px 13px 10px;border-radius:15px;border:1px solid rgba(255,255,255,.16);
@@ -410,55 +410,65 @@ body.searching .moods,body.searching .ages{display:none}
 .adhead .adbadge{flex:none;font-size:8.5px;font-weight:800;letter-spacing:.1em;background:#E23B36;color:#fff;border-radius:5px;padding:3px 5px}
 .adhead b{flex:1;min-width:0;font-size:12.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adhead .adclock{font-size:11px;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
-.st-ad #adClose{flex:none;position:relative;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;color:rgba(255,255,255,.62);background:rgba(255,255,255,.08)}
-/* 광고 넘김 단계 띠 — 지금 어느 단계인지 한눈에 */
-.adroute{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:4px;align-items:center}
-.adroute li{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;height:24px;padding:0 5px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:9.5px;font-weight:650;color:rgba(255,255,255,.44);white-space:nowrap;overflow:hidden;transition:.2s}
-.adroute li span{overflow:hidden;text-overflow:ellipsis}
-.adroute li i{flex:none;width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);font-size:8.5px;font-style:normal;font-weight:800;display:grid;place-items:center}
-.adroute li.done{color:rgba(255,255,255,.58)}
-.adroute li.done i{background:rgba(125,237,198,.3);color:#DFFBF0}
-.adroute li.on{background:rgba(125,237,198,.16);border-color:rgba(125,237,198,.42);color:#C8FCEB;box-shadow:0 0 0 1px rgba(125,237,198,.12) inset}
-.adroute li.on i{background:#8DF0CE;color:#07241C}
+.st-ad #adClose{flex:none;position:relative;width:34px;height:34px;margin:-4px -6px -4px 0;border-radius:999px;display:grid;place-items:center;color:rgba(255,255,255,.62);background:rgba(255,255,255,.08)}
 .adhint{margin:7px 0 0;font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.88);font-weight:600;letter-spacing:-.01em;word-break:keep-all;min-height:36px}
-.adcount{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(125,237,198,.18);color:#C8FCEB;font-size:10px;font-weight:750;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
-.adcount:empty{display:none}
-.st-ad .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;align-items:center}
-.st-ad .acts button,.st-ad .acts a{flex:none;height:44px;padding:0 14px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.12);color:#fff;display:inline-flex;align-items:center;text-decoration:none}
-.st-ad .acts button{display:inline-flex;align-items:center;gap:5px}
-.st-ad .acts button .i{width:12px;height:12px;position:relative;top:.5px}
-.st-ad .acts.sub{margin-top:6px}
-.st-ad .acts.sub button,.st-ad .acts.sub a{height:44px;font-size:11px}
+.st-ad .acts{display:flex;gap:6px;margin-top:9px;align-items:stretch}
+.st-ad .acts button{flex:1 1 0;min-width:0;height:48px;padding:0 12px;border-radius:12px;font-size:12.5px;font-weight:750;background:rgba(255,255,255,.12);color:#fff;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
+.st-ad #adAlt{background:#8DF0CE;color:#0B2B22;box-shadow:0 8px 22px -14px rgba(141,240,206,.9)}
+.st-ad.noalt #adSkip{background:#fff;color:#141416;box-shadow:0 8px 22px -16px rgba(255,255,255,.7)}
 .st-ad.long{border-color:rgba(226,59,54,.55)}
 .st-ad.long .adbadge{background:#F2A03B}
-.st-ad #adAlt.hot{box-shadow:0 0 0 2px rgba(141,240,206,.45)}
-.st-ad #adView{background:#fff;color:#141416}
-.st-ad #adAlt{background:#8DF0CE;color:#0B2B22}
-.st-ad #adSkip{background:rgba(255,255,255,.09);color:rgba(255,255,255,.85)}
-.st-ad #adGuide{background:rgba(125,237,198,.14);color:#C8FCEB;border:1px solid rgba(125,237,198,.3)}
-.st-ad #adOut{background:none;color:rgba(255,255,255,.55);text-decoration:underline;text-underline-offset:2px;padding:0 6px}
-.adwarn{margin-top:8px;font-size:10px;line-height:1.5;color:rgba(255,255,255,.4);word-break:keep-all}
+.adlink{display:inline-flex;align-items:center;gap:4px;margin-top:8px;font-size:10.5px;color:rgba(255,255,255,.55);text-decoration:underline;text-underline-offset:2px}
+.adlink .i{width:11px;height:11px}
 
-/* 광고 화면 — 유튜브가 광고 위에 직접 그리는 '건너뛰기'를 그대로 누를 수 있게 */
-.stage.adview .bg-video{opacity:1;filter:none;transform:none;z-index:8;pointer-events:auto;background:#000}
-.stage.adview .bg-video iframe{width:100%;height:100%}
-.stage.adview .bg-img,.stage.adview .bg-scrim{opacity:0;pointer-events:none}
-.stage.adview .st-top,.stage.adview .st-mode,.stage.adview .st-prog,.stage.adview .st-lyrics,.stage.adview .st-tools,.stage.adview .st-controls,.stage.adview .volpop,.stage.adview .follow-pill{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-.stage.adview .st-ad{z-index:9;background:rgba(18,18,22,.94);position:fixed;top:calc(8px + var(--safe-t));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 16px));margin:0}
-.stage.adview .st-ad .adroute{display:none}
-.stage.adview .st-ad .adhint{margin-top:9px;min-height:0;font-size:11px}
+/* 광고 모드 — 실제 플레이어를 16:9로 키운다. 컨테이너 비율이 영상과 같아
+   '건너뛰기'는 언제나 영상 오른쪽 아래 같은 자리에 그려진다. */
+.screen{position:absolute;inset:0;z-index:0;pointer-events:none}
+.stage.adcam .screen{
+  inset:auto;left:50%;top:calc(50% - 34px);transform:translate(-50%,-50%);
+  width:min(calc(100% - 12px),calc((100svh - 250px) * 16 / 9));
+  aspect-ratio:16/9;height:auto;z-index:8;pointer-events:auto;
+  border-radius:14px;overflow:hidden;background:#000;
+  box-shadow:0 26px 70px -34px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.07);
+  animation:adIn .28s ease;
+}
+@keyframes adIn{from{opacity:0;transform:translate(-50%,-50%) scale(.97)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.stage.adcam .bg-video{opacity:1;filter:none;transform:none}
+.stage.adcam .bg-img,.stage.adcam .bg-scrim{opacity:0;pointer-events:none}
+.stage.adcam .st-top,.stage.adcam .st-mode,.stage.adcam .st-prog,.stage.adcam .st-lyrics,
+.stage.adcam .st-tools,.stage.adcam .st-controls,.stage.adcam .volpop,.stage.adcam .follow-pill{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+.stage.adcam{background:#050506}
+.stage.adcam .st-ad{
+  position:fixed;left:50%;transform:translateX(-50%);margin:0;z-index:9;
+  bottom:calc(10px + var(--safe-b));width:min(560px,calc(100% - 16px));
+}
+@media (orientation:landscape){
+  .stage.adcam .screen{width:auto;height:min(calc(100% - 190px),88vh);aspect-ratio:16/9}
+  .stage.adcam .st-ad{bottom:calc(6px + var(--safe-b));padding:9px 12px 9px}
+  .stage.adcam .st-ad .adhint{min-height:0}
+}
 
-/* 광고 화면 — 유튜브가 그리는 '건너뛰기' 자리를 가리키는 표시 (터치를 막지 않음) */
-.ad-pointer{position:fixed;z-index:10;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none!important;touch-action:auto}
+/* '건너뛰기' 자리 표시 — 영상 상자 안에 붙어 있어 위치를 계산할 필요가 없다.
+   터치를 막지 않으므로 표시가 있어도 유튜브 버튼이 그대로 눌린다. */
+.ad-pointer{position:absolute;right:2px;bottom:2px;z-index:2;display:flex;flex-direction:column;align-items:flex-end;gap:5px;pointer-events:none!important}
 .ad-pointer[hidden]{display:none}
-.ap-ring{position:relative;width:104px;height:44px;border-radius:999px;border:2px dashed rgba(125,237,198,.92);background:rgba(125,237,198,.05);box-shadow:0 0 0 6px rgba(125,237,198,.1),0 0 22px rgba(125,237,198,.32);animation:apPulse 1.7s ease-in-out infinite}
+.ap-ring{position:relative;width:112px;height:44px;border-radius:999px;border:2px dashed rgba(125,237,198,.92);background:rgba(125,237,198,.05);box-shadow:0 0 0 6px rgba(125,237,198,.1),0 0 22px rgba(125,237,198,.32);animation:apPulse 1.7s ease-in-out infinite}
 .ap-lbl{display:inline-flex;flex-direction:column;align-items:flex-end;gap:1px;padding:6px 10px;border-radius:10px;background:rgba(10,10,12,.8);border:1px solid rgba(125,237,198,.34);color:#E7FCF5;font-size:11px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 24px -16px rgba(0,0,0,.9)}
 .ap-lbl small{font-size:9.5px;font-weight:600;color:rgba(231,252,245,.6);letter-spacing:-.01em}
 @keyframes apPulse{0%,100%{box-shadow:0 0 0 6px rgba(125,237,198,.09),0 0 18px rgba(125,237,198,.22)}50%{box-shadow:0 0 0 9px rgba(125,237,198,.15),0 0 26px rgba(125,237,198,.42)}}
-.stage.adview .st-ad .adwarn{margin-top:8px;font-size:10.5px;color:rgba(255,255,255,.62)}
-@media (orientation:portrait){
-  .stage.adview .st-ad{top:auto;bottom:calc(10px + var(--safe-b))}
+/* 안내를 접었을 때 남는 알약 — 광고가 이어지는 동안 계속 보인다 */
+.adpill{
+  position:fixed;left:12px;top:calc(58px + var(--safe-t));z-index:9;
+  display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 13px;border-radius:999px;
+  background:rgba(20,20,24,.9);border:1px solid rgba(226,59,54,.45);color:#fff;
+  font-size:11.5px;font-weight:750;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 12px 28px -18px rgba(0,0,0,.9);
 }
+.adpill[hidden]{display:none}
+.adpill .adbadge{font-size:8px;font-weight:800;letter-spacing:.1em;background:#E23B36;color:#fff;border-radius:5px;padding:2px 4px}
+.adpill b{font-variant-numeric:tabular-nums;color:rgba(255,255,255,.66);font-weight:700}
 
 /* tools */
 .st-tools{position:relative;z-index:3;display:block;padding:2px 0 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch}
@@ -576,31 +586,6 @@ body.searching .moods,body.searching .ages{display:none}
 .sheet .tjbox p{margin:5px 0 8px;font-size:11.5px;color:var(--ink-3)}
 .sheet .tjbox a{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:650;text-decoration:none}
 
-/* 광고 넘김 가이드 시트 */
-.adg .gsub{margin-top:2px;font-size:11.5px;line-height:1.7;color:var(--ink-3);word-break:keep-all}
-.gstatus{margin-top:11px;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:11px;background:var(--paper-2);border:1px solid var(--line);font-size:11.5px;font-weight:600;line-height:1.55;color:var(--ink-2);word-break:keep-all}
-.gstatus::before{content:"";flex:none;width:7px;height:7px;margin-top:5px;border-radius:50%;background:var(--ink-4)}
-.gstatus.live{background:rgba(14,124,102,.075);border-color:rgba(14,124,102,.22);color:#0A5D4C}
-.gstatus.live::before{background:#0E7C66;box-shadow:0 0 0 4px rgba(14,124,102,.14)}
-.gmock{display:flex;align-items:center;gap:12px;margin-top:13px}
-.gm-stage{position:relative;flex:none;width:174px;aspect-ratio:16/9;border-radius:11px;background:#0B0B0E;border:1px solid rgba(22,22,25,.18);overflow:hidden}
-.gm-ad{position:absolute;left:7px;top:7px;font-size:7.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:#E23B36;border-radius:4px;padding:2px 4px}
-.gm-skip{position:absolute;right:7px;bottom:6px;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:5px;background:rgba(255,255,255,.94);color:#111;font-size:8.5px;font-weight:800;letter-spacing:-.02em}
-.gm-skip::before{content:"";position:absolute;inset:-5px;border-radius:9px;border:2px dashed #7DEDC6}
-.gm-cap{flex:1;min-width:0;font-size:11px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
-.gm-cap b{color:var(--ink-2);font-weight:700}
-.gsteps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:11px}
-.gsteps li{display:flex;gap:10px;align-items:flex-start}
-.gsteps .n{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:750;display:grid;place-items:center;font-variant-numeric:tabular-nums}
-.gsteps .gbody{min-width:0}
-.gsteps b{display:block;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
-.gsteps p{margin:4px 0 8px;font-size:11.5px;line-height:1.65;color:var(--ink-3);word-break:keep-all}
-.gsteps .btn{max-width:100%}
-.gnone{margin:0;font-size:11px;line-height:1.6;color:var(--accent-ink)}
-.gnote{margin-top:15px;padding:11px 13px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line)}
-.gnote b{display:block;font-size:11.5px;color:var(--ink)}
-.gnote p{margin:4px 0 0;font-size:11px;line-height:1.65;color:var(--ink-3);word-break:keep-all}
-.adg .row2{margin-top:14px}
 
 /* 따라부르기 시트 */
 .sheet .vsong{margin-top:14px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--paper-2)}
