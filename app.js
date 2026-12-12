@@ -722,7 +722,7 @@
     $('#ytHost').innerHTML = '<div id="ytp' + (++gen) + '" style="width:100%;height:100%"></div>';
     var boxId = 'ytp' + gen;
     $('#ytHost').classList.remove('art');
-    AD.cued = false; AD.muted = false;
+    AD.cued = false; AD.muted = false; AD.armed = !!autoplay;
     var mountGen = gen;
     loadAPI().then(function () {
       if (player) { try { player.destroy(); } catch (e) {} player = null; }
@@ -790,7 +790,7 @@
 
   function onState(e) {
     var s = e.data;
-    if (s === 1) { setLive(playMode === 'vocal' ? '원곡 보컬 재생 중' : '반주 재생 중'); }
+    if (s === 1) { setLive(playMode === 'vocal' ? '원곡 보컬 재생 중' : '반주 재생 중'); AD.armed = true; }
     /* 프리롤 광고는 상태 2(paused)로 보고됩니다 — '일시정지'라고 적으면 앱이 멈춘 줄 압니다. */
     else if (s === 2) { setLive(AD.on ? '광고 재생 중' : '일시정지'); }
     else if (s === 3) { setLive(AD.on ? '광고 준비 중' : '준비 중'); }
@@ -924,7 +924,7 @@
     if (mode !== 'api' || !player) { toast('재생 준비 중입니다'); return; }
     try {
       if (player.getPlayerState() === 1) { player.pauseVideo(); $('#miniToggle').innerHTML = '<svg class="i"><use href="#i-play"/></svg>'; setLive('일시정지'); }
-      else { player.playVideo(); $('#miniToggle').innerHTML = '<svg class="i"><use href="#i-pause"/></svg>'; setLive(playMode === 'vocal' ? '원곡 보컬 재생 중' : '반주 재생 중'); }
+      else { player.playVideo(); AD.armed = true; $('#miniToggle').innerHTML = '<svg class="i"><use href="#i-pause"/></svg>'; setLive(playMode === 'vocal' ? '원곡 보컬 재생 중' : '반주 재생 중'); }
     } catch (e) {}
     syncWake();
   }
@@ -1060,7 +1060,7 @@
        4) 넘기기가 없는 광고는 '다른 반주로 바로' 한 번으로 피합니다. */
   var AD = {
     on: false, open: false, sig: '', at: 0, sec: -1, cued: false,
-    tries: 0, autoTimer: 0, muted: false, preview: false, force: ''
+    tries: 0, autoTimer: 0, muted: false, preview: false, force: '', armed: false
   };
 
   /* 판정 신호 — 2026-12-12 실측과 커뮤니티 확인을 함께 반영했습니다.
@@ -1069,7 +1069,7 @@
      · 미드롤: duration이 본영상과 다르거나 getVideoData().video_id가 본영상과 다릅니다.
      · 느린 버퍼링만으로는 광고라고 단정하지 않습니다(광고 아님 → 'ad-wait'로만 안내). */
   function adSignal(x) {
-    if (!x) return '';
+    if (!x || !x.armed) return '';
     if (x.vid && x.songId && x.vid !== x.songId) return 'ad-id';
     if (x.exp > 40 && x.dur > 4 && Math.abs(x.dur - x.exp) > 25 && x.cur < 30) return 'ad-length';
     if (!x.dur) {
@@ -1104,6 +1104,7 @@
       vid: vd && vd.video_id,
       songId: activeId(),
       cued: AD.cued,
+      armed: AD.armed,
       since: (performance.now() - playerStartAt) / 1000
     };
     var sig = AD.force || adSignal(x);
@@ -1138,6 +1139,9 @@
         AD.autoTimer = 0;
         if (!AD.on || AD.preview) return;
         if (playMode === 'vocal' || !hasAltNow()) return;
+        /* 광고가 있었던 영상으로 바꾸면 광고를 또 볼 수 있으니, 깨끗한 후보만 자동 전환합니다. */
+        var clean = altCandidates(st.current).filter(function (id) { return adCount(id) === 0; });
+        if (!clean.length) return;
         toast('광고가 길어 다른 반주로 바꿉니다', 2400);
         switchAlt('ad');
       }, 6000);
