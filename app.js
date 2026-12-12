@@ -1282,7 +1282,7 @@
     if (x.exp > 40 && x.dur > 4 && Math.abs(x.dur - x.exp) > 25 && x.cur < 30) return 'ad-length';
     /* 2026-12-12 실측: 프리롤 광고는 상태 -1로 보고되면서 getDuration()은 이미 본영상 길이를
        돌려줍니다. 그래서 '길이가 없을 때'만 보면 실제 광고를 통째로 놓칩니다. */
-    if (x.state === -1 && x.since > 2) return x.dur ? 'ad-wait' : 'ad-pre';
+    if (x.state === -1 && x.since > 2.5) return 'ad-pre';
     if (!x.dur) {
       if (x.state === 2 && x.since > 1.5) return 'ad-pre';
       if (x.state === 5 && x.since > 2) return 'ad-pre';
@@ -1382,7 +1382,7 @@
   function adHintText() {
     if (AD.preview) return '지금은 광고가 아니에요. 실제 광고가 나오면 위 영상 오른쪽 아래에 ‘건너뛰기’가 나타납니다.';
     var s = AD.sec || 0;
-    if (AD.sig === 'ad-wait') return '광고이거나 영상 준비가 늦어지고 있어요. 조금만 기다리거나 ‘다른 반주로’ 바꿔 보세요.';
+    if (AD.sig === 'ad-wait' && s < 8) return '광고이거나 영상 준비가 늦어지고 있어요. 조금만 기다리거나 ‘다른 반주로’ 바꿔 보세요.';
     if (s < 5) return '곧 오른쪽 아래에 ‘건너뛰기’가 나타나요. 그 자리를 표시해 두었습니다.';
     if (s < 20) return '표시된 자리의 ‘건너뛰기’를 누르면 바로 시작해요.';
     return hasAltNow()
