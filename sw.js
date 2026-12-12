@@ -59,7 +59,9 @@ self.addEventListener('fetch', (e) => {
 
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req).then((res) => {
+      /* GitHub Pages 는 HTML 을 10분 캐시하라고 보냅니다. 새 버전이 바로 뜨도록
+         브라우저 HTTP 캐시를 건너뛰고 네트워크에서 받습니다. */
+      fetch(req, { cache: 'no-store' }).then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put('./index.html', copy)).catch(() => {});
         return res;
@@ -71,7 +73,7 @@ self.addEventListener('fetch', (e) => {
   /* 코드·스타일은 네트워크 우선(업데이트가 바로 반영), 실패하면 캐시로 폴백 */
   if (/\.(?:js|css|html|webmanifest)$/.test(url.pathname)) {
     e.respondWith(
-      fetch(req).then((res) => {
+      fetch(req, { cache: 'no-store' }).then((res) => {
         const copy = res.clone();
         caches.open(CACHE).then((c) => c.put(req, copy)).catch(() => {});
         return res;

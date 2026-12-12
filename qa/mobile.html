@@ -26,9 +26,10 @@
   <button id="b-rotate">가로로</button>
   <span id="log"></span>
 </div>
-<iframe class="phone" id="app" src="../?qa=1" title="희철's 노래방"></iframe>
+<iframe class="phone" id="app" src="../?qa=1" data-bust title="희철's 노래방"></iframe>
 <script>
   const f = document.getElementById('app');
+  f.src = '../?qa=1&cb=' + Date.now();
   const log = document.getElementById('log');
   function W() { return f.contentWindow; }
   function D() { return f.contentDocument; }
