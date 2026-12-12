@@ -1156,6 +1156,7 @@
   function openAdGuide() {
     var alt = hasAltNow();
     $('#gAlt').hidden = !alt;
+    $('#gAltNote').hidden = alt;
     $('#gStatus').textContent = guideStatusText();
     $('#gStatus').classList.toggle('live', !!(adVisible && !adManual));
     openModal($('#sheetAdGuide'));
