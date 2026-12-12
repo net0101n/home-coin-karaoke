@@ -148,14 +148,27 @@
     'YVZ4na-3ON8': { title: '한잔 더', text: '오늘도 역시 입이 심심해\n한잔 생각에 침이 고이네\n언제나 필름이 끊기지만\n어쨋든 집은 찾아가니까 Let\'s Go!\n\n첨에는 천천히 한잔씩\n건배해 술잔이 깨질듯이\n밑빠진 독에 물 채우듯이\n계속해 퍼부어 아침까지\n\n약해빠진 겁쟁이들 모두 다 덤벼\n상대방이 누구든지 난 상관없어\n남자라면 원샷 남기면 쪽 팔려\n견뎌 낼 수 있다면 한잔 더\n\n한잔 더 뭘 망설이는데\n어차피 망가지는 건 다 똑같애\n\n난 자신 있는 게임에만 레이스를 걸어\n내 앞에 있는 걸들에게 목숨을 걸어\n비틀비틀대는 꼴이 이미 게임 Set\n어떻하니 이제 시작인데\n\n한잔 더 뭘 망설이는데\n어차피 망가지는 건 다 똑같애\n\n첨에는 천천히 한잔씩\n건배해 술잔이 깨질듯이\n밑빠진 독에 물 채우듯이\n계속해 퍼부어 아침까지\n\n요즘엔 맨 정신에 놀지도 못해\n그래서 난 술에 또 취해\n취해서 차비까지 다 써 나중에 골치 아프게\n에라이 똘아이 같은 J U V I E 야!\n아직도 술이 덜깻어 이런 아이고 내 머리야\n\n쉬지도 못하고 바쁘게 살아가 월화수목금토\n하루쯤 잊자고 마시긴 했지만 끝내 난 또 구토\n\n한잔 더 뭘 망설이는데\n어차피 어차피 망가지는 건 다 똑같애\n\n첨에는 천천히 한잔씩\n건배해 술잔이 깨질듯이\n밑빠진 독에 물채우듯이\n계속해 퍼부어 아침까지\n\n첨에는 천천히 한잔씩\n건배해 술잔이 깨질듯이\n밑빠진 독에 물채우듯이\n계속해 퍼부어 아침까지' },
     '7DtGGZP96RE': { title: '서른 즈음에', text: '또 하루 멀어져간다\n내뿜은 담배 연기처럼\n작기만한 내 기억속에\n무얼 채워 살고 있는지\n점점 더 멀어져간다\n머물러 있는 청춘인 줄 알았는데\n비어가는 내 가슴 속엔\n\n더 아무것도 찾을 수 없네\n계절은 다시 돌아 오지만\n떠나간 내 사랑은 어디에\n내가 떠나 보낸 것도 아닌데\n내가 떠나 온 것도 아닌데\n조금씩 잊혀져 간다\n\n머물러 있는 사랑인 줄 알았는데\n또 하루 멀어져 간다\n매일 이별하며 살고 있구나\n매일 이별하며 살고 있구나\n점점 더 멀어져 간다\n머물러 있는 청춘인 줄 알았는데\n비어가는 내 가슴 속엔\n더 아무 것도 찾을 수 없네\n\n계절은 다시 돌아 오지만\n떠나간 내 사랑은 어디에\n내가 떠나 보낸 것도 아닌데\n내가 떠나 온 것도 아닌데\n조금씩 잊혀져 간다\n\n머물러 있는 사랑인 줄 알았는데\n또 하루 멀어져 간다\n매일 이별하며 살고 있구나\n매일 이별하며 살고 있구나' },
     CazxTstnZ9k: { title: '사랑했나봐', text: '이별은 만남보다 참 쉬운 건가봐\n차갑기만 한 사람\n내 맘 다 가져간 걸 왜 알지\n못하나 보고 싶은 그 사람\n\n사랑했나봐 잊을 수 없나봐\n자꾸 생각나 견딜 수가 없어\n후회 하나봐 널 기다리나봐\n또 나도 몰래 가슴 설레어와\n\n저기 널 닮은 뒷모습에 기억은\n계절 따라 흩어져 가겠지\n차갑기만 한 사람\n빈 가슴 애태우며 난 기다리겠지\n어설픈 내 사랑은\n\n못되게 눈 돌리며\n외면한 네 모습 모른 척 할래\n한번쯤은 날 뒤돌아보며\n아파했다 믿을래\n\n바보인가 봐 한마디 못하는\n잘 지내냐는 그 쉬운 인사도\n행복한가봐 여전한 미소는\n자꾸만 날 작아지게 만들어\n멀어지는 네 모습처럼\n\n언젠가 다른 사람 만나게 되겠지\n널 닮은 미소 짓는\n하지만 그 사람은 네가 아니라서\n왠지 슬플 것 같아\n\n잊을 수 없는 사람 사랑할 수 없는 사람\n보고 싶은 그 사람 사랑할 수 없는 사람' },
-    m9hAqpMAIdM: { title: '여행을 떠나요', text: '푸른 언덕에 배낭을 메고\n황금빛 태양 축제를 여는\n광야를 향해서 계곡을 향해서\n먼동이 트는 이른 아침에\n도시의 소음 수많은 사람\n빌딩 숲속을 벗어나봐요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n\n굽이 또굽이 깊은 산중에\n시원한 바람 나를 반기네\n하늘을 보며 노래부르세\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n\n먼동이 트는 이른 아침에\n도시의 소음 수많은 사람\n빌딩 숲속을 벗어나봐요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n여행을 떠나요 즐거운 마음으로\n모두 함께 떠나요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요' }
+    m9hAqpMAIdM: { title: '여행을 떠나요', text: '푸른 언덕에 배낭을 메고\n황금빛 태양 축제를 여는\n광야를 향해서 계곡을 향해서\n먼동이 트는 이른 아침에\n도시의 소음 수많은 사람\n빌딩 숲속을 벗어나봐요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n\n굽이 또굽이 깊은 산중에\n시원한 바람 나를 반기네\n하늘을 보며 노래부르세\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n\n먼동이 트는 이른 아침에\n도시의 소음 수많은 사람\n빌딩 숲속을 벗어나봐요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n여행을 떠나요 즐거운 마음으로\n모두 함께 떠나요\n\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요\n메아리 소리가 들려오는\n계곡속의 흐르는 물찾아\n그곳으로 여행을 떠나요' },
+    /* lrclib에 가사가 없거나 로마자 표기만 있어 내장한 곡 (2026-12-12) */
+    m1z0Ogpgzis: { title: '동백 아가씨', lock: 1, text: '헤일 수 없이 수많은 밤을\n내 가슴 도려내는 아픔에 겨워\n얼마나 울었던가 동백 아가씨\n그리움에 지쳐서 울다 지쳐서\n꽃잎은 빨갛게 멍이 들었소\n\n동백꽃 잎에 새겨진 사연\n말 못할 그 사연을 가슴에 안고\n오늘도 기다리는 동백 아가씨\n가신 임은 그 언제 그 어느 날에\n외로운 동백꽃 찾아 오려나' },
+    pm7KUBTAuGo: { title: '날씨의 요정', lock: 1, text: '지나칠 수 없는 날이 있어요\n너무 졸린 만큼 보고 싶은 밤을 세줘요\n내 마음이 낯을 가려 맨살이 뜨거워졌던\n그날 기억 모두 가져갈래요\n\n내 표정은 너에게 잃었어\n나는 나를 멈출 수 없고 너는 나를 멈출 수 있어\n만남 없는 사랑도 어쩜 우린 다 했을지 몰라\n\n우리 지금처럼 날씨 이야기를 해요\n햇살 같은 그대가 가끔 와주면 좋겠어요\n우리 지금처럼 날씨 이야기를 해요\n비가 내려도 낯설지 않을 거예요\n\n내가 기다린 만큼 손을 잡아요\n비가 내린 만큼 보고 싶은 밤을 세줘요\n내 마음이 녹아내려 맨살이 뜨거워졌던\n그대 기억 모두 얘길 해줘요\n\n내 표정은 너에게 물었어\n나는 나를 멈출 수 없고 너는 나를 멈출 수 있어\n만남 없는 이별도 어쩜 우린 다 했을지 몰라\n\n우리 지금처럼 날씨 이야기를 해요\n햇살 같은 그대가 계속 와주면 좋겠어요\n우리 지금처럼 날씨 이야기를 해요\n비가 오네요 다정한 여기 무지개로\n\n있잖아 이토록 새로운 날들이\n복잡한 날씨가 있대도 너랑 있으면\n행복해 지금도 이렇게 좋은데\n어딜 가게 놔두겠어 내 맘이 더 불어지면\n내게 자주 찾아와줘요 이 빛으로' },
+    jNao8I3mkgs: { title: '이제 나만 믿어요', lock: 1, text: '무얼 믿은 걸까 부족했던 내게서\n나조차 못 믿던 내게 여태 머문 사람\n무얼 봤던 걸까 가진 것도 없던 내게\n무작정 내 손을 잡아 날 이끈 사람\n\n최고였어\n그대 눈 속에 비친 내 모습\n이제는 내게서 그댈 비춰줄게\n\n궂은 비가 오면\n세상 가장 큰 그대 우산이 될게\n그댄 편히 걸어가요\n걷다가 지치면\n내가 그대를 안고 어디든 갈게\n이제 나만 믿어요\n\n나만 두고 가던, 나만 스쳐 간 행운이 모여\n그대가 되어서 내게 와준 거야\n\n궂은 비가 오면\n세상 가장 큰 그대 우산이 될게\n그댄 편히 걸어가요\n걷다가 지치면\n내가 그대를 안고 어디든 갈게\n이제 나만 믿어요\n\n나의 마지막 주인공이 되어\n다신 누구 앞에서도 그대는 고개 숙이지 마요\n내가 보지 못했던 홀로 고단했던 시간\n고맙고 미안해요 사랑해요\n\n이 세상은 우리를 두고 오랜 장난을 했고\n우린 속지 않은 거야\n\n이제 울지 마요\n좋을 땐 밤새도록 맘껏 웃어요\n전부 그대 거니까\n그대는 걱정 말아요\n이제 나만 믿어요' },
+    VzzBZ980Ue8: { title: '열두 줄', lock: 1, text: '가슴을 뜯는 가야금 소리\n달빛 실은 가야금 소리\n한 줄을 퉁기면 옛 님이 생각나고\n또 한 줄을 퉁기면 술맛이 절로 난다\n\n둥기당기 둥기당기당\n둥기당기 둥기당기당\n사랑 사랑 내 사랑아\n어화둥둥 내 사랑아\n열두 줄 가야금에 실은 그 사연\n어느 누가 달래 주리요\n\n가슴을 뜯는 가야금 소리\n구곡간장 애타는 소리\n한 줄을 퉁기면 옛 님이 생각나고\n또 한 줄을 퉁기면 술맛이 절로 난다\n\n둥기당기 둥기당기당\n둥기당기 둥기당기당\n사랑 사랑 내 사랑아\n어화둥둥 내 사랑아\n열두 줄 가야금에 실은 그 사연\n어느 누가 달래 주리요' },
+    VHWbb6as7oo: { title: '미소 속에 비친 그대', lock: 1, text: '너는 장미보다 아름답진 않지만\n그보다 더 진한 향기가\n너는 별빛보다 환하지 않지만\n그보다 더 따사로와\n\n탁자 위에 놓인 너의 사진을 보며\n슬픈 목소리로 불러 보지만\n아무 말도 없는 그댄\n나만을 바라보며 변함없는 미소를 주네\n\n내가 아는 사랑은\n그댈 위한 나의 마음 그리고 그대의 미소\n내가 아는 이별은 슬픔이라 생각했지\n하지만 너무나 슬퍼\n나는 울고 싶지 않아 다시 웃고 싶어졌지\n그런 미소 속에 비친 그대 모습 보면서\n다시 울고 싶어지면\n나는 그대를 생각하며 지난 추억에 빠져 있네 그대여\n\n내가 아는 사랑은\n그댈 위한 나의 마음 그리고 그대의 미소\n내가 아는 이별은 슬픔이라 생각했지\n하지만 너무나 슬퍼\n나는 울고 싶지 않아 다시 웃고 싶어졌지\n그런 미소 속에 비친 그대 모습 보면서\n다시 울고 싶어지면\n나는 그대를 생각하며 지난 추억에 빠져 있네 그대여\n\n울고 싶지 않아 다시 웃고 싶어졌지\n그런 미소 속에 비친 그대 모습 보면서\n다시 울고 싶어지면\n나는 그대를 생각하며 지난 추억에 빠져 있네 그대여' },
+    '8mbcgRgaFP4': { title: '남자의 인생', lock: 1, text: '어둑어둑 해질 무렵 집으로 가는 길에\n빌딩 사이 지는 노을 가슴을 짠하게 하네\n광화문 사거리서 봉천동까지\n전철 두 번 갈아타고 지친 하루\n눈은 감고 귀는 반 뜨고 졸면서 집에 간다\n아버지란 그 이름은 그 이름은 남자의 인생\n\n그냥저냥 사는 것이 똑같은 하루하루\n출근하고 퇴근하고 그리고 캔 맥주 한잔\n홍대에서 버스 타고 쌍문동까지 서른아홉 정거장\n운 좋으면 앉아가고 아니면 서고 지쳐서 집에 간다\n남편이란 그 이름은 그 이름은 남자의 인생\n그 이름은 남자의 인생' }
+  };
+
+  /* lrclib에 한국어 제목으로 등록되지 않은 곡의 보조 검색 키 (2026-12-12 실측) */
+  var LYRIC_KEYS = {
+    'Eg-HVY6pQBk': [{ track_name: 'Cherry Blossom Ending', artist_name: 'Busker Busker' }],
+    '4WkAVZ_ZsYM': [{ track_name: 'Good Day', artist_name: 'IU' }]
   };
 
   var K = {
     cur: 'ck.current', queue: 'ck.queue', hist: 'ck.history', credit: 'ck.credit',
     off: 'ck.lyrOffset', offBy: 'ck.lyrOffsetBy', size: 'ck.lyrSize', custom: 'ck.lyrCustom', group: 'ck.group',
     theme: 'hk.theme', vol: 'hk.vol', adAuto: 'hk.adAuto', adMem: 'hk.adMem', bg: 'hk.bg', install: 'ck.installOff',
-    vocal: 'ck.vocalId', rate: 'ck.rate'
+    vocal: 'ck.vocalId', rate: 'ck.rate', lyrCache: 'ck.lyrCache'
   };
 
   /* =========================================================
@@ -199,6 +212,10 @@
     return m ? m[1] : '';
   }
 
+  /* 반주 채널 이름이 제목·가수에 섞여 들어오면 검색을 엉뚱한 곡으로 보냅니다. */
+  var CHANNEL_ONLY = /^(어깨너머\s*통기타|은성\s*반주기|진짜\s*반주\s*올려요|라라노래방|싱잇|Singit|MR\.?\s*Acoustic|YouTube)$/i;
+  function isChannelName(x) { return CHANNEL_ONLY.test(nfc(x).trim()); }
+
   function parseSongTitle(raw) {
     var s = nfc(raw).replace(/\[[^\]]*\]/g, ' ').split(/\s*\/\s*/)[0].replace(/\s*\|\s*/g, ' - ');
     var parts = s.split(/\s+-\s+/);
@@ -207,7 +224,7 @@
         .replace(/\((?:[^)]*(?:karaoke|노래방|MR|TJ|KY|금영|태진|inst|원곡|가사|lyrics|cover|커버|official|live|라이브|직캠|fancam|자막|고퀄리티|멜로디)[^)]*)\)/ig, ' ')
         .replace(/\([^)]*[A-Za-z]{2,}[^)]*\)/g, ' ')
         .replace(/\(\s*\d[\d\s.,:]*\)/g, ' ')
-        .replace(/(TJ\s*노래방|KY\s*노래방|금영\s*노래방|태진\s*노래방|노래방|반주|MR|가사포함|가사첨부|가사|lyrics|karaoke|instrumental|inst\.?|official|cover|커버|뮤직비디오|M\/V|MV|live|라이브|직캠|팬캠|fan\s*cam|1시간|반복재생|연속재생)/ig, ' ')
+        .replace(/(어깨너머\s*통기타|은성\s*반주기|진짜\s*반주\s*올려요|라라노래방|싱잇|Singit|MR\.?\s*Acoustic|TJ\s*노래방|KY\s*노래방|금영\s*노래방|태진\s*노래방|노래방|반주|MR|가사포함|가사첨부|가사|lyrics|karaoke|instrumental|inst\.?|official|cover|커버|뮤직비디오|M\/V|MV|live|라이브|직캠|팬캠|fan\s*cam|1시간|반복재생|연속재생)/ig, ' ')
         .replace(/^[\s\-–—·|,]+|[\s\-–—·|,]+$/g, ' ').replace(/\s+/g, ' ').trim();
     }
     var track = tidy(parts[0] || ''), artist = tidy(parts[1] || '');
@@ -1424,29 +1441,146 @@
 
   function hangul(t) { var m = String(t || '').match(/[가-힣]/g); return m ? m.length : 0; }
 
-  function scoreLyric(item, artistHint, trackHint) {
-    var a = nfc(item.artistName || '').toLowerCase(), tr = nfc(item.trackName || '').toLowerCase();
-    var ah = nfc(artistHint).toLowerCase(), th = nfc(trackHint).toLowerCase();
-    var s = 0;
-    if (ah && a && (a.indexOf(ah) >= 0 || ah.indexOf(a) === 0)) s += 2;
-    if (th && tr && (tr.indexOf(th) >= 0 || th.indexOf(tr) === 0)) s += 1;
-    if (th && tr && norm(tr) === norm(th)) s += 1;
-    var body = (item.syncedLyrics || '') + ' ' + (item.plainLyrics || '');
-    var h = hangul(body);
-    if (h >= 12) s += 6; else if (h < 3) s -= 6;
-    return s * 3 + ((item.syncedLyrics || '').trim() ? 1 : 0);
+  /* ---------- 가사 언어·제목 검증 ----------
+     lrclib의 제목 검색은 느슨해서 ‘벚꽃 엔딩’을 일본곡의 부제(…엔딩 테마)와
+     이어 주기도 합니다. 그래서 (1) 한국어 곡에는 한글이 있는 가사만,
+     (2) 일본어 가나·중국어 한자가 섞인 가사는 버리고, (3) 제목이 실제로 같은
+     후보만 받습니다. 통과하는 후보가 없으면 엉뚱한 가사 대신 ‘찾지 못함’입니다. */
+  var RE_HANGUL = /[가-힣]/g, RE_KANA = /[\u3040-\u30ff]/g;
+  var RE_HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g, RE_LATIN = /[A-Za-z]/g;
+
+  function scriptCount(t) {
+    var s = String(t || '');
+    return {
+      h: (s.match(RE_HANGUL) || []).length,
+      k: (s.match(RE_KANA) || []).length,
+      c: (s.match(RE_HAN) || []).length,
+      l: (s.match(RE_LATIN) || []).length
+    };
+  }
+  function expectsKorean(song) { return !!song && /[가-힣]/.test(String(song.title || '')); }
+  function lyricLangOk(text, song) {
+    var body = String(text || '');
+    if (body.replace(/\s/g, '').length < 8) return false;
+    var c = scriptCount(body), total = c.h + c.k + c.c + c.l;
+    if (total < 6) return false;
+    if (c.k >= 4 && c.k / total > 0.02) return false;              /* 일본어 가사 */
+    if (c.c >= 10 && c.c / total > 0.3 && c.h < 4) return false;    /* 중국어 가사 */
+    if (expectsKorean(song)) {
+      if (c.h < 8 || c.h / total < 0.1) return false;               /* 로마자·영어·번역 가사 */
+    } else if (c.h < 4 && c.l < 8) {
+      return false;
+    }
+    return true;
   }
 
-  function pickLyric(items, artistHint, trackHint) {
-    var pool = items.filter(function (i) { return (i.syncedLyrics || '').trim() || (i.plainLyrics || '').trim(); });
+  /* 제목 비교 — ‘Episode (에피소드)’, ‘BREATHE 한숨’처럼 번역·원제가 붙은 표기는
+     인정하되, ‘고백하기 좋은 날’처럼 다른 곡 제목에 포함된 경우는 인정하지 않습니다. */
+  function stripParens(t) { return nfc(t).replace(/[\(（][^\)）]*[\)）]/g, ' '); }
+  function titleSegments(t) {
+    var segs = [];
+    var rest = nfc(t).replace(/[\(（]([^\)）]*)[\)）]/g, function (_, inner) { segs.push(inner); return ' '; });
+    segs.unshift(rest);
+    return segs.map(function (x) { return norm(x); }).filter(Boolean);
+  }
+  function titleMatch(expected, cand) {
+    var e = norm(stripParens(expected));
+    if (!e || !cand) return false;
+    if (titleSegments(cand).indexOf(e) >= 0) return true;
+    var c = norm(stripParens(cand));
+    if (!c || c.indexOf(e) < 0) return false;
+    var rest;
+    if (c.indexOf(e) === 0) rest = c.slice(e.length);
+    else if (c.slice(-e.length) === e) rest = c.slice(0, c.length - e.length);
+    else return false;
+    return /^[a-z0-9!?.,&'\s-]*$/i.test(rest) && rest.length <= 40;
+  }
+  function artistMatch(hint, cand) {
+    var a = norm(hint), b = norm(cand);
+    if (!a || !b) return false;
+    return a === b || a.indexOf(b) >= 0 || b.indexOf(a) >= 0;
+  }
+  function durScore(item, song) {
+    var d = Number(item && item.duration), sec = Number(song && song.sec);
+    if (!isFinite(d) || !isFinite(sec) || !d || !sec) return 0;
+    var gap = Math.abs(d - sec);
+    if (gap <= 8) return 3;
+    if (gap <= 20) return 1;
+    if (gap > 90) return -3;
+    return 0;
+  }
+  function lyricScore(item, song, trackHints, artistHint) {
+    var s = 0;
+    if (artistHint && artistMatch(artistHint, item.artistName)) s += 6;
+    if ((trackHints || []).some(function (h) { return titleMatch(h, item.trackName); })) s += 4;
+    s += durScore(item, song);
+    if ((item.syncedLyrics || '').trim()) s += 1;
+    if (expectsKorean(song)) s += Math.min(3, scriptCount((item.syncedLyrics || '') + (item.plainLyrics || '')).h / 30);
+    return s;
+  }
+  function pickLyric(items, song, trackHints, artistHint) {
+    var hints = (trackHints || []).filter(Boolean);
+    var pool = (items || []).filter(function (i) {
+      var body = (i.syncedLyrics || '').trim() || (i.plainLyrics || '').trim();
+      if (!body) return false;
+      if (!lyricLangOk(body, song)) return false;
+      if (hints.length && !hints.some(function (h) { return titleMatch(h, i.trackName); })) return false;
+      if (!hints.length && artistHint && !artistMatch(artistHint, i.artistName) && !titleMatch(song.title, i.trackName)) return false;
+      return true;
+    });
     if (!pool.length) return null;
-    var best = pool[0], bs = scoreLyric(best, artistHint, trackHint);
+    var best = pool[0], bs = lyricScore(best, song, hints, artistHint);
     for (var i = 1; i < pool.length; i++) {
-      var sc = scoreLyric(pool[i], artistHint, trackHint);
+      var sc = lyricScore(pool[i], song, hints, artistHint);
       if (sc > bs) { best = pool[i]; bs = sc; }
     }
     return best;
   }
+
+  /* ---------- 받은 가사 캐시 ----------
+     예전에 잘못 받은 가사가 남아 있어도 읽을 때 언어를 다시 검사해 버립니다.
+     스키마 버전이 다르면 통째로 새로 받습니다. */
+  var LYR_CACHE_V = 2;
+  function lyricCacheAll() {
+    var c = read(K.lyrCache, null);
+    if (!c || typeof c !== 'object' || c.v !== LYR_CACHE_V || !c.items || typeof c.items !== 'object' || Array.isArray(c.items)) {
+      return { v: LYR_CACHE_V, items: {} };
+    }
+    return c;
+  }
+  function lyricCacheGet(song) {
+    var sid = song.baseId || song.id, c = lyricCacheAll(), e = c.items[sid];
+    if (!e) return null;
+    if (typeof e.text !== 'string' || !lyricLangOk(e.text, song)) {
+      delete c.items[sid]; write(K.lyrCache, c); return null;
+    }
+    return e;
+  }
+  function lyricCachePut(song, text, meta) {
+    if (!lyricLangOk(text, song)) return;
+    var c = lyricCacheAll(), sid = song.baseId || song.id;
+    c.items[sid] = { text: text, synced: !!(meta && meta.synced), track: (meta && meta.track) || '', artist: (meta && meta.artist) || '', at: Date.now() };
+    var keys = Object.keys(c.items);
+    if (keys.length > 120) {
+      keys.sort(function (a, b) { return (c.items[a].at || 0) - (c.items[b].at || 0); });
+      keys.slice(0, keys.length - 120).forEach(function (k) { delete c.items[k]; });
+    }
+    write(K.lyrCache, c);
+  }
+  function lyricCacheDrop(song) {
+    var c = lyricCacheAll(), sid = song.baseId || song.id;
+    if (c.items[sid]) { delete c.items[sid]; write(K.lyrCache, c); }
+  }
+  /* 예전 버전의 가사 캐시는 이름부터 달라 읽히지 않습니다. 남은 키는 지웁니다. */
+  (function purgeOldLyricCache() {
+    try {
+      ['ck.lyrics', 'ck.lyricsCache', 'ck.lyrCacheV1'].forEach(function (k) { localStorage.removeItem(k); });
+    } catch (e) {}
+    try {
+      var c = read(K.lyrCache, null);
+      if (c && (typeof c !== 'object' || c.v !== LYR_CACHE_V)) localStorage.removeItem(K.lyrCache);
+    } catch (e2) {}
+  })();
 
   function customLyric(id) {
     var c = st.custom && st.custom[id];
@@ -1469,16 +1603,33 @@
     if (!song) return;
     var seq = ++lyr.seq;
     lyr.reset();
+    var sid = song.baseId || song.id;
     var custom = customLyric(song.id);
     if (custom.trim()) { applyLyricText(custom); setLyricStatus('직접 넣은 가사'); return; }
 
-    var built = BUILTIN[song.id];
+    /* 새로 내장한 가사는 이 곡의 기준입니다. lrclib 검색으로 덮어쓰지 않습니다.
+       예전 내장 가사는 먼저 띄우고, 검증을 통과한 싱크 가사가 있으면 바꿔 씁니다. */
+    var built = BUILTIN[sid] || BUILTIN[song.id];
     var shownBuiltin = false;
     if (built && built.text) {
       applyLyricText(built.text);
-      shownBuiltin = true;
       setLyricStatus('내장 가사 · ' + built.title);
+      if (built.lock) return;
+      shownBuiltin = true;
+    }
+
+    if (manualQuery) {
+      lyricCacheDrop(song);
     } else {
+      var cached = lyricCacheGet(song);
+      if (cached) {
+        applyLyricText(cached.text);
+        setLyricStatus('저장된 가사 · ' + (cached.track || song.title) + (cached.artist ? ' — ' + cached.artist : ''));
+        return;
+      }
+    }
+
+    if (!shownBuiltin) {
       $('#lyEmpty').hidden = false;
       $('#lyBig').textContent = '가사를 준비하고 있어요';
       $('#lyEmptyMsg').textContent = '싱크 가사를 찾는 중입니다…';
@@ -1487,10 +1638,17 @@
 
     var parsed = parseSongTitle(song.title || '');
     var artist = nfc(String(song.artist || '').split('·')[0].trim());
-    var track = nfc(parsed.track || '');
+    if (isChannelName(artist)) artist = '';
+    var track = nfc(parsed.track || song.title || '');
+    var hints = track ? [track] : [];
     var tries = [];
-    if (manualQuery) tries.push({ q: manualQuery });
-    else {
+    if (manualQuery) {
+      tries.push({ q: manualQuery });
+    } else {
+      (LYRIC_KEYS[sid] || LYRIC_KEYS[song.id] || []).forEach(function (k) {
+        tries.push(k);
+        if (k.track_name) hints.push(nfc(k.track_name));
+      });
       if (track && artist) tries.push({ track_name: track, artist_name: artist });
       if (track && parsed.artist && norm(parsed.artist) !== norm(artist)) tries.push({ track_name: track, artist_name: nfc(parsed.artist) });
       if (track) tries.push({ q: track });
@@ -1500,12 +1658,12 @@
     tries = tries.filter(function (x) { var k = JSON.stringify(x); if (seen[k]) return false; seen[k] = 1; return true; });
 
     var artistHint = manualQuery ? '' : (artist || nfc(parsed.artist));
-    var trackHint = manualQuery ? '' : track;
+    var trackHints = manualQuery ? [] : hints;
 
     function step(i) {
       if (i >= tries.length || seq !== lyr.seq) return Promise.resolve(null);
       return searchLRC(tries[i]).then(function (items) {
-        var p = pickLyric(items, artistHint, trackHint);
+        var p = pickLyric(items, song, trackHints, artistHint);
         return p || step(i + 1);
       });
     }
@@ -1528,15 +1686,17 @@
         if (ls.length) {
           lyr.mode = 'synced'; lyr.lines = ls; lyr.raw = synced; renderLyrics();
           setLyricStatus('싱크 가사 · ' + (pt || track) + (pa ? ' — ' + pa : ''));
+          lyricCachePut(song, synced, { synced: true, track: pt, artist: pa });
           return;
         }
       }
-      if (shownBuiltin) { setLyricStatus('내장 가사 · ' + built.title); return; }
       if (plain) {
         applyLyricText(plain);
         setLyricStatus('가사 · ' + (pt || track) + (pa ? ' — ' + pa : ''));
+        lyricCachePut(song, plain, { track: pt, artist: pa });
         return;
       }
+      if (shownBuiltin) { setLyricStatus('내장 가사 · ' + built.title); return; }
       lyr.mode = 'none'; renderLyrics();
       setLyricStatus('가사를 찾지 못했어요');
     }).catch(function () {
