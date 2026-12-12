@@ -668,7 +668,7 @@
   var player = null, apiPromise = null, gen = 0;
   var resumeAt = 0;
   var vocalBroken = {};
-  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1, adManual = false, adManualTimer = 0, adPinned = false;
+  var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1, adManual = false, adManualTimer = 0, adPinned = false, adIdleAt = 0;
   var tickTimer = 0;
 
   function loadAPI() {
@@ -1057,20 +1057,29 @@
       playing: state === 1,
       waited: (performance.now() - playerStartAt) / 1000
     });
+    /* 프리롤 광고: IFrame API는 광고 동안 상태 -1을 주고 재생 시간만 흘립니다.
+       이때 영상 ID도 본영상이라 위의 ID 판정이 걸리지 않아 따로 잡습니다. */
+    var curNow = playerTime();
+    if (state === -1 && curNow > 0.3) {
+      if (!adIdleAt) adIdleAt = performance.now();
+      else if (!sig && performance.now() - adIdleAt > 2600) sig = 'ad-idle';
+    } else {
+      adIdleAt = 0;
+    }
     if (sig === 'slow') {
       if (!adVisible) setLive('준비 중 · 잠시 걸리고 있어요');
       return;
     }
     if (sig) {
       if (!adVisible) {
-        adLog.push({ at: Date.now(), kind: sig, id: st.current.id });
+        adLog.push({ at: Date.now(), kind: sig, id: activeId() });
         if (sig === 'ad-id' || sig === 'ad-length' || sig === 'ad-empty') markAd(st.current.id);
-        showAd(true, hasAltNow());
+        showAd(true, playMode === 'vocal' ? false : hasAltNow());
         if (sig !== 'ad-empty' && st.adAuto && !adTimer) {
           adTimer = setTimeout(function () {
             adTimer = 0;
             if (!adVisible) return;
-            if (hasAltNow() && !adSwitchTried) { switchAlt('ad'); }
+            if (playMode !== 'vocal' && hasAltNow() && !adSwitchTried) { switchAlt('ad'); }
             else if (adReloads < 1) { toast('광고를 피해 다시 불러옵니다', 1800); refreshPlayer(true); }
           }, 1400);
         }
