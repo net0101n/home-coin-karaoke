@@ -421,6 +421,8 @@ body.searching .moods,body.searching .ages{display:none}
 .adroute li.on{background:rgba(125,237,198,.16);border-color:rgba(125,237,198,.42);color:#C8FCEB;box-shadow:0 0 0 1px rgba(125,237,198,.12) inset}
 .adroute li.on i{background:#8DF0CE;color:#07241C}
 .adhint{margin:7px 0 0;font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.88);font-weight:600;letter-spacing:-.01em;word-break:keep-all;min-height:36px}
+.adcount{display:inline-block;margin-left:5px;padding:1px 7px;border-radius:999px;background:rgba(125,237,198,.18);color:#C8FCEB;font-size:10px;font-weight:750;letter-spacing:0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.adcount:empty{display:none}
 .st-ad .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;align-items:center}
 .st-ad .acts button,.st-ad .acts a{flex:none;height:44px;padding:0 14px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.12);color:#fff;display:inline-flex;align-items:center;text-decoration:none}
 .st-ad .acts button{display:inline-flex;align-items:center;gap:5px}

@@ -1128,13 +1128,18 @@
         if (on) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
       });
     }
-    var hint = $('#adHint');
+    var hint = $('#adHintText'), count = $('#adCount');
     if (!hint) return;
+    /* 남은 초는 화면에만 보여 주고(스크린리더 낭독 없이) 단계 문장만 읽어 줍니다. */
+    if (count) count.textContent = '';
     if (manual) {
       hint.textContent = '실제 광고가 붙으면 이 카드가 자동으로 뜨고, 시간에 맞춰 안내가 바뀝니다.';
       return;
     }
-    if (phase === 1) hint.textContent = '유튜브는 보통 5초 뒤 오른쪽 아래에 ‘건너뛰기’를 보여줘요. 약 ' + Math.max(1, 5 - sec) + '초만 기다려 주세요.';
+    if (phase === 1) {
+      hint.textContent = '유튜브는 보통 5초 뒤 오른쪽 아래에 ‘건너뛰기’를 보여줘요. 조금만 기다려 주세요.';
+      if (count) count.textContent = '약 ' + Math.max(1, 5 - sec) + '초';
+    }
     else if (phase === 2) hint.textContent = '지금이에요 — 유튜브 화면 오른쪽 아래 ‘건너뛰기’를 누르세요.';
     else if (phase === 3) hint.textContent = '건너뛰기가 없는 15초 광고예요. ‘새로고침’으로 한 번 다시 시도하거나 ‘다른 반주로’ 바꾸세요.';
     else hint.textContent = '연속 광고일 수 있어요. ‘다른 반주로’가 가장 빨라요 — 새로고침은 광고를 다시 부를 수 있어요.';
@@ -1199,6 +1204,7 @@
         ? '지금은 광고가 재생 중이 아닙니다. 실제 광고가 붙으면 이 안내가 자동으로 뜹니다.'
         : '유튜브는 앱이 광고를 대신 넘기는 것을 허용하지 않아요.';
       setAdPhase(manual ? 0 : 1, 0, !!manual);
+      if (manual) setAdPointer(false);
       if (st.current) {
         var aq = ((st.current.title || st.current.t || '') + ' ' + (st.current.artist || st.current.a || '') + ' MR').trim();
         $('#adOut').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(aq);
@@ -1248,7 +1254,8 @@
       if ($('#volPop')) $('#volPop').hidden = true;
       $('#adTime').hidden = true;
       $('#adTitle').textContent = fromPreview ? '유튜브 화면 미리보기' : '유튜브 화면에서 재생 중';
-      $('#adHint').textContent = fromPreview
+      $('#adCount').textContent = '';
+      $('#adHintText').textContent = fromPreview
         ? '지금은 광고가 없어요. 실제 광고가 붙으면 오른쪽 아래 이 자리에 ‘건너뛰기’가 나타납니다.'
         : '오른쪽 아래 표시된 자리에 ‘건너뛰기’가 나타나면 바로 누르세요. 끝까지 없으면 ‘새로고침’.';
       $('#adWarn').textContent = '표시는 ‘건너뛰기’가 나타나는 자리예요. 표시는 터치를 막지 않아 그대로 눌립니다.';
