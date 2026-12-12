@@ -39,7 +39,8 @@
     say('로드 ' + w);
     setTimeout(function () {
       try { D_().getElementById('miniOpen').click(); say(w + ' · 무대 열림'); } catch (e) { say('err ' + e.message); }
-      if (P.get('ad')) setTimeout(function () { try { W_().__HK.simulateAd('ad-pre'); say('광고 패널'); } catch (e) {} }, 1200);
+      if (P.get('pause')) setTimeout(function () { try { D_().getElementById('miniToggle').click(); say('일시정지'); } catch (e) {} }, 600);
+      if (P.get('ad')) setTimeout(function () { try { W_().__HK.simulateAd('ad-pre'); say('광고 패널'); } catch (e) {} }, 1600);
     }, 900);
   });
   document.getElementById('b-open').addEventListener('click', function () { D_().getElementById('miniOpen').click(); say('무대 열기'); });
