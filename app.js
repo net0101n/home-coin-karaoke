@@ -31,103 +31,106 @@
   ];
 
   /* 모든 곡은 2026-12-11 YouTube IFrame API로 화면 재생을 실측 확인했습니다.
-     sec = 실측 영상 길이(초). TJ노래방 공식 채널 영상은 전부 오류 150으로 제외했습니다. */
+     sec = 실측 영상 길이(초). TJ노래방 공식 채널 영상은 전부 오류 150으로 제외했습니다.
+     v = 따라부르기용 원곡(가이드 보컬) 영상 ID. 2026-12-12 한국에서 IFrame API로
+         82곡 전부 화면 재생을 실측했고(오류 150 없음), MR과 길이가 가장 가까운
+         음원·가사·공식 채널 영상을 골랐습니다. */
   var CATALOG = [
     /* 10대 */
-    { id: 'qZGbzi1Lcys', t: 'Ditto', a: 'NewJeans', g: '10s', sec: 186, ch: 'oncezen mixes', m: ['party', 'female'] },
-    { id: 'keCpWykkVbg', t: 'Hype Boy', a: 'NewJeans', g: '10s', sec: 175, ch: 'cherrys cool karaoke', m: ['party', 'female'] },
-    { id: 'T_8coSTD1jA', t: 'LOVE DIVE', a: 'IVE', g: '10s', sec: 180, ch: 'Made Instrumental', m: ['party', 'female'] },
-    { id: 'DLaE5SEqKjU', t: 'Drama', a: 'aespa', g: '10s', sec: 220, ch: 'KPOP INSTRUMENTALS', m: ['party'] },
-    { id: 'cOCSg7hkU20', t: 'Seven', a: '정국', g: '10s', sec: 185, ch: 'Sing Along!', m: ['party'] },
-    { id: '0rUO0pxJKdw', t: 'Dynamite', a: '방탄소년단', g: '10s', sec: 199, ch: 'BANGTANTV', m: ['party'] },
-    { id: 'go4Wrb3mZBQ', t: 'How You Like That', a: 'BLACKPINK', g: '10s', sec: 192, ch: 'Mi Balmz Karaoke Track', m: ['party', 'female'] },
-    { id: 'yjNXb6ri-Pw', t: '첫 만남은 계획대로 되지 않아', a: 'TWS', g: '10s', sec: 153, ch: 'ONECOER', m: ['party'] },
-    { id: 'LW5fQzGiUKw', t: '에피소드', a: '이무진', g: '10s', sec: 205, ch: 'Dani Remedy', m: ['ballad'] },
-    { id: 'cGIqKQj6KIs', t: '사랑인가 봐', a: '멜로망스', g: '10s', sec: 189, ch: '은성 반주기', m: ['ballad', 'love'] },
-    { id: 'VcllvzT5TJg', t: 'Attention', a: 'NewJeans', g: '10s', sec: 181, ch: 'oncezen mixes', m: ['party', 'female'], alt: ['OEDyl6EL4S8'] },
+    { id: 'qZGbzi1Lcys', t: 'Ditto', a: 'NewJeans', g: '10s', sec: 186, v: 'sBvD1OhIIsw', ch: 'oncezen mixes', m: ['party', 'female'] },
+    { id: 'keCpWykkVbg', t: 'Hype Boy', a: 'NewJeans', g: '10s', sec: 175, v: 'jM-K-h9gUdM', ch: 'cherrys cool karaoke', m: ['party', 'female'] },
+    { id: 'T_8coSTD1jA', t: 'LOVE DIVE', a: 'IVE', g: '10s', sec: 180, v: 'Y8JFxS1HlDo', ch: 'Made Instrumental', m: ['party', 'female'] },
+    { id: 'DLaE5SEqKjU', t: 'Drama', a: 'aespa', g: '10s', sec: 220, v: 'D8VEhcPeSlc', ch: 'KPOP INSTRUMENTALS', m: ['party'] },
+    { id: 'cOCSg7hkU20', t: 'Seven', a: '정국', g: '10s', sec: 185, v: 'Vs64cZbeY88', ch: 'Sing Along!', m: ['party'] },
+    { id: '0rUO0pxJKdw', t: 'Dynamite', a: '방탄소년단', g: '10s', sec: 199, v: 'BflFNMl_UWY', ch: 'BANGTANTV', m: ['party'] },
+    { id: 'go4Wrb3mZBQ', t: 'How You Like That', a: 'BLACKPINK', g: '10s', sec: 192, v: 'ioNng23DkIM', ch: 'Mi Balmz Karaoke Track', m: ['party', 'female'] },
+    { id: 'yjNXb6ri-Pw', t: '첫 만남은 계획대로 되지 않아', a: 'TWS', g: '10s', sec: 153, v: 'QxHIwPmjfjE', ch: 'ONECOER', m: ['party'] },
+    { id: 'LW5fQzGiUKw', t: '에피소드', a: '이무진', g: '10s', sec: 205, v: 'MjXeOAouF3w', ch: 'Dani Remedy', m: ['ballad'] },
+    { id: 'cGIqKQj6KIs', t: '사랑인가 봐', a: '멜로망스', g: '10s', sec: 189, v: 'McidaTgrQB0', ch: '은성 반주기', m: ['ballad', 'love'] },
+    { id: 'VcllvzT5TJg', t: 'Attention', a: 'NewJeans', g: '10s', sec: 181, v: 'x8RIixqumUc', ch: 'oncezen mixes', m: ['party', 'female'], alt: ['OEDyl6EL4S8'] },
 
     /* 20대 */
-    { id: 'GpLpwOcdb3o', t: '밤편지', a: '아이유', g: '20s', sec: 253, ch: 'MR. Acoustic', m: ['ballad', 'female'], alt: ['p8zZdl5mKug'] },
-    { id: '4WkAVZ_ZsYM', t: '좋은 날', a: '아이유', g: '20s', sec: 236, ch: '어깨너머 통기타', m: ['female', 'party'], alt: ['ccqycCN5JTI'] },
-    { id: 'fffhc7JAYvE', t: '너의 모든 순간', a: '성시경', g: '20s', sec: 241, ch: '진짜 반주 올려요', m: ['ballad', 'love'], alt: ['Ja4cIsLZ8YI'] },
-    { id: 'S2EIX7hGxNc', t: '모든 날, 모든 순간', a: '폴킴', g: '20s', sec: 215, ch: '어깨너머 통기타', m: ['love', 'ballad'], alt: ['ZQXq4Kv5ppQ'] },
-    { id: '3i9Va1OPChM', t: '주저하는 연인들을 위해', a: '잔나비', g: '20s', sec: 265, ch: '진짜 반주 올려요', m: ['ballad', 'female'], alt: ['eo9lV1mb7CU'] },
-    { id: 'jtspgzwwlI0', t: '사건의 지평선', a: '윤하', g: '20s', sec: 301, ch: '진짜 반주 올려요', m: ['ballad', 'female'], alt: ['buXuKj0qmtM'] },
-    { id: 'Q1PMjjeYnlg', t: '선물', a: '멜로망스', g: '20s', sec: 261, ch: '진짜 반주 올려요', m: ['love', 'ballad'], alt: ['2Y7EbvijtcE'] },
-    { id: 'FebQCsS0I44', t: '양화대교', a: '자이언티', g: '20s', sec: 243, ch: '라라노래방', m: ['ballad'] },
-    { id: 'v_9jE9dbbBk', t: '취중고백', a: '김민석', g: '20s', sec: 229, ch: '진짜 반주 올려요', m: ['love', 'ballad'], alt: ['5C4r7SDw0Jg'] },
-    { id: 'f1HYdZfImOU', t: 'Love Lee', a: 'AKMU', g: '20s', sec: 180, ch: 'Lirisoo', m: ['party', 'female'] },
-    { id: 'OtSaoSOhdxI', t: '한숨', a: '이하이', g: '20s', sec: 295, ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['eiPqgzfvF4I'] },
-    { id: 'nbfcMUasAw0', t: '비도 오고 그래서', a: '헤이즈', g: '20s', sec: 221, ch: '싱잇 Singit', m: ['ballad', 'love', 'female'], alt: ['6BVWj-LfAks'] },
-    { id: 'qLF_80fx7Kw', t: 'Square (2017)', a: '백예린', g: '20s', sec: 263, ch: '어송포유', m: ['female', 'ballad'], alt: ['LjwxsxPyeGw'] },
-    { id: 'ugJwr-prZHw', t: '사계', a: '태연', g: '20s', sec: 201, ch: '어라한', m: ['female', 'ballad'], alt: ['pn4pTNDT_Ns'] },
-    { id: 'x8xuS0k85TE', t: 'ANTIFRAGILE', a: 'LE SSERAFIM', g: '20s', sec: 205, ch: 'Made Instrumental', m: ['party', 'female'], alt: ['_GUw7_z7MdY'] },
-    { id: 'VNVya9sWMGo', t: 'TOMBOY', a: '(여자)아이들', g: '20s', sec: 197, ch: 'KPOP INSTRUMENTALS', m: ['party', 'female'], alt: ['k6JEWJA24Tk'] },
-    { id: '6ogr3gHpfAk', t: '오늘 헤어졌어요', a: '윤하', g: '20s', sec: 258, ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['enDM1kuFfmE'] },
-    { id: 'W09RHlHP6q0', t: 'Super Shy', a: 'NewJeans', g: '20s', sec: 175, ch: 'Made Instrumental', m: ['party', 'female'], alt: ['fG7cceDfPQA'] },
-    { id: 'lHIcn8isZrA', t: '오랜 날 오랜 밤', a: 'AKMU', g: '20s', sec: 285, ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['aJl-_voCAwM'] },
-    { id: 'izdJuupft_0', t: '팔레트', a: '아이유', g: '20s', sec: 220, ch: 'Yonji Vinsumōku', m: ['female'] },
+    { id: 'GpLpwOcdb3o', t: '밤편지', a: '아이유', g: '20s', sec: 253, v: '6744glqD6lk', ch: 'MR. Acoustic', m: ['ballad', 'female'], alt: ['p8zZdl5mKug'] },
+    { id: '4WkAVZ_ZsYM', t: '좋은 날', a: '아이유', g: '20s', sec: 236, v: 'V6WWJNpIJN4', ch: '어깨너머 통기타', m: ['female', 'party'], alt: ['ccqycCN5JTI'] },
+    { id: 'fffhc7JAYvE', t: '너의 모든 순간', a: '성시경', g: '20s', sec: 241, v: 'evOsUf9en-Y', ch: '진짜 반주 올려요', m: ['ballad', 'love'], alt: ['Ja4cIsLZ8YI'] },
+    { id: 'S2EIX7hGxNc', t: '모든 날, 모든 순간', a: '폴킴', g: '20s', sec: 215, v: '64uidOIH2vY', ch: '어깨너머 통기타', m: ['love', 'ballad'], alt: ['ZQXq4Kv5ppQ'] },
+    { id: '3i9Va1OPChM', t: '주저하는 연인들을 위해', a: '잔나비', g: '20s', sec: 265, v: '_C1aQZNUoaY', ch: '진짜 반주 올려요', m: ['ballad', 'female'], alt: ['eo9lV1mb7CU'] },
+    { id: 'jtspgzwwlI0', t: '사건의 지평선', a: '윤하', g: '20s', sec: 301, v: 'Q4c1dwxW0rs', ch: '진짜 반주 올려요', m: ['ballad', 'female'], alt: ['buXuKj0qmtM'] },
+    { id: 'Q1PMjjeYnlg', t: '선물', a: '멜로망스', g: '20s', sec: 261, v: 'qYYJqWsBb1U', ch: '진짜 반주 올려요', m: ['love', 'ballad'], alt: ['2Y7EbvijtcE'] },
+    { id: 'FebQCsS0I44', t: '양화대교', a: '자이언티', g: '20s', sec: 243, v: 'uLUvHUzd4UA', ch: '라라노래방', m: ['ballad'] },
+    { id: 'v_9jE9dbbBk', t: '취중고백', a: '김민석', g: '20s', sec: 229, v: 'zFl56wl3uuw', ch: '진짜 반주 올려요', m: ['love', 'ballad'], alt: ['5C4r7SDw0Jg'] },
+    { id: 'f1HYdZfImOU', t: 'Love Lee', a: 'AKMU', g: '20s', sec: 180, v: '4aMwrx0JizM', ch: 'Lirisoo', m: ['party', 'female'] },
+    { id: 'OtSaoSOhdxI', t: '한숨', a: '이하이', g: '20s', sec: 295, v: '5iSlfF8TQ9k', ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['eiPqgzfvF4I'] },
+    { id: 'nbfcMUasAw0', t: '비도 오고 그래서', a: '헤이즈', g: '20s', sec: 221, v: 'afxLaQiLu-o', ch: '싱잇 Singit', m: ['ballad', 'love', 'female'], alt: ['6BVWj-LfAks'] },
+    { id: 'qLF_80fx7Kw', t: 'Square (2017)', a: '백예린', g: '20s', sec: 263, v: '4iFP_wd6QU8', ch: '어송포유', m: ['female', 'ballad'], alt: ['LjwxsxPyeGw'] },
+    { id: 'ugJwr-prZHw', t: '사계', a: '태연', g: '20s', sec: 201, v: '4HG_CJzyX6A', ch: '어라한', m: ['female', 'ballad'], alt: ['pn4pTNDT_Ns'] },
+    { id: 'x8xuS0k85TE', t: 'ANTIFRAGILE', a: 'LE SSERAFIM', g: '20s', sec: 205, v: 'oA8QPRqdVYA', ch: 'Made Instrumental', m: ['party', 'female'], alt: ['_GUw7_z7MdY'] },
+    { id: 'VNVya9sWMGo', t: 'TOMBOY', a: '(여자)아이들', g: '20s', sec: 197, v: 'Jh4QFaPmdss', ch: 'KPOP INSTRUMENTALS', m: ['party', 'female'], alt: ['k6JEWJA24Tk'] },
+    { id: '6ogr3gHpfAk', t: '오늘 헤어졌어요', a: '윤하', g: '20s', sec: 258, v: 'f8ymKHxUV_8', ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['enDM1kuFfmE'] },
+    { id: 'W09RHlHP6q0', t: 'Super Shy', a: 'NewJeans', g: '20s', sec: 175, v: 'n7ePZLn9_lQ', ch: 'Made Instrumental', m: ['party', 'female'], alt: ['fG7cceDfPQA'] },
+    { id: 'lHIcn8isZrA', t: '오랜 날 오랜 밤', a: 'AKMU', g: '20s', sec: 285, v: 'wEQpfil0IYA', ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['aJl-_voCAwM'] },
+    { id: 'izdJuupft_0', t: '팔레트', a: '아이유', g: '20s', sec: 220, v: 'd9IxdwEFk1c', ch: 'Yonji Vinsumōku', m: ['female'] },
 
     /* 20대 — 2026-12-12 레드팀 2라운드 추가 (전부 IFrame 재생 실측) */
-    { id: 'Q-Wz1K3CIbI', t: '그건 아마 우리의 잘못은 아닐 거야', a: '백예린', g: '20s', sec: 234, ch: 'PROJECT8 TOWN', m: ['female', 'ballad'] },
-    { id: 'TwLEUWNyQKs', t: '폰서트', a: '10cm', g: '20s', sec: 198, ch: '10CM - Topic', m: ['love', 'female'] },
-    { id: '3xnrYX5jSew', t: '에잇', a: '아이유', g: '20s', sec: 169, ch: 'KPOP Special Archive', m: ['female', 'love'] },
-    { id: 'chTsYw7ypHk', t: '헤어지자 말해요', a: '박재정', g: '20s', sec: 244, ch: 'romanticfactory', m: ['ballad', 'love'] },
-    { id: 'AVf3Mpx2J9I', t: '한 페이지가 될 수 있게', a: 'DAY6', g: '20s', sec: 206, ch: '진짜 반주 올려요', m: ['party', 'love'], alt: ['sz2fTTeaWys'] },
-    { id: 'JinY9oMPLxA', t: 'INVU', a: '태연', g: '20s', sec: 209, ch: 'lonitx', m: ['female', 'party'], alt: ['xAUMIAi5KMg'] },
-    { id: 'Jag8hdMcKks', t: '오래된 노래', a: '스탠딩에그', g: '20s', sec: 273, ch: '진짜 반주 올려요', m: ['love', 'ballad'] },
-    { id: '_5q6kGmKJJ0', t: 'Beautiful', a: 'Crush', g: '20s', sec: 228, ch: 'Crush - Topic', m: ['love', 'female'], alt: ['HNEcD3xbizY'] },
-    { id: '77z9fwnpRMo', t: '신호등', a: '이무진', g: '20s', sec: 238, ch: 'BlankMusik', m: ['ballad'] },
+    { id: 'Q-Wz1K3CIbI', t: '그건 아마 우리의 잘못은 아닐 거야', a: '백예린', g: '20s', sec: 234, v: 'IRNBtocmQ58', ch: 'PROJECT8 TOWN', m: ['female', 'ballad'] },
+    { id: 'TwLEUWNyQKs', t: '폰서트', a: '10cm', g: '20s', sec: 198, v: 'qJQA2ZIFKig', ch: '10CM - Topic', m: ['love', 'female'] },
+    { id: '3xnrYX5jSew', t: '에잇', a: '아이유', g: '20s', sec: 169, v: 'U_fNmN1769k', ch: 'KPOP Special Archive', m: ['female', 'love'] },
+    { id: 'chTsYw7ypHk', t: '헤어지자 말해요', a: '박재정', g: '20s', sec: 244, v: 'SrQzxD8UFdM', ch: 'romanticfactory', m: ['ballad', 'love'] },
+    { id: 'AVf3Mpx2J9I', t: '한 페이지가 될 수 있게', a: 'DAY6', g: '20s', sec: 206, v: 'vnS_jn2uibs', ch: '진짜 반주 올려요', m: ['party', 'love'], alt: ['sz2fTTeaWys'] },
+    { id: 'JinY9oMPLxA', t: 'INVU', a: '태연', g: '20s', sec: 209, v: 'AbZH7XWDW_k', ch: 'lonitx', m: ['female', 'party'], alt: ['xAUMIAi5KMg'] },
+    { id: 'Jag8hdMcKks', t: '오래된 노래', a: '스탠딩에그', g: '20s', sec: 273, v: 'LMyH5WT7JEM', ch: '진짜 반주 올려요', m: ['love', 'ballad'] },
+    { id: '_5q6kGmKJJ0', t: 'Beautiful', a: 'Crush', g: '20s', sec: 228, v: 'W0cs6ciCt_k', ch: 'Crush - Topic', m: ['love', 'female'], alt: ['HNEcD3xbizY'] },
+    { id: '77z9fwnpRMo', t: '신호등', a: '이무진', g: '20s', sec: 238, v: 'SK6Sm2Ki9tI', ch: 'BlankMusik', m: ['ballad'] },
 
     /* 30대 */
-    { id: 'Eg-HVY6pQBk', t: '벚꽃 엔딩', a: '버스커버스커', g: '30s', sec: 257, ch: '어깨너머 통기타', m: ['memory', 'party'], alt: ['uoEMFBTZXFA'] },
-    { id: 'Fbr4W5GE_qM', t: '너에게 난, 나에게 넌', a: '자전거 탄 풍경', g: '30s', sec: 231, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'gt-HD0avICQ', t: '기억의 습작', a: '전람회', g: '30s', sec: 333, ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
-    { id: 'qhaY-LMjRHY', t: '좋은 사람', a: '토이', g: '30s', sec: 272, ch: '은성 반주기', m: ['love', 'ballad'] },
-    { id: 'OYRXEu03osA', t: '나는 나비', a: 'YB', g: '30s', sec: 215, ch: 'RockCrabSinabro', m: ['party'] },
-    { id: '49D_hVpQh8w', t: '거리에서', a: '성시경', g: '30s', sec: 279, ch: '시현이', m: ['ballad', 'love'] },
-    { id: 'm9hAqpMAIdM', t: '여행을 떠나요', a: '조용필', g: '30s', sec: 209, ch: '은성 반주기', m: ['memory', 'party'] },
-    { id: 'CazxTstnZ9k', t: '사랑했나봐', a: '윤도현', g: '30s', sec: 242, ch: '어깨너머 통기타', m: ['ballad', 'love'], alt: ['ILWImsB6SeE'] },
-    { id: '9PUB6WqZugY', t: '비와 당신', a: '박중훈', g: '30s', sec: 228, ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
-    { id: 'pm7KUBTAuGo', t: '날씨의 요정', a: '신인류', g: '30s', sec: 227, ch: '이 바보야', m: ['ballad'] },
-    { id: 'ImpdSYQpshM', t: '두사람', a: '성시경', g: '30s', sec: 258, ch: 'MR', m: ['love', 'ballad'] },
-    { id: 'XncGHCau54U', t: '희재', a: '성시경', g: '30s', sec: 281, ch: 'Release - Topic', m: ['ballad', 'love'], alt: ['N2vufhC9uak'] },
-    { id: 'uwcG5Y7R3WA', t: '소녀', a: '오혁', g: '30s', sec: 227, ch: '진짜 반주 올려요', m: ['memory', 'ballad'] },
-    { id: '_BegycZzBaA', t: '좋니', a: '윤종신', g: '30s', sec: 329, ch: '진짜 반주 올려요', m: ['ballad', 'love'], alt: ['HlfpRGI_x3k'] },
-    { id: 'nV2tkWs2G9A', t: '왜 그래', a: '김현철', g: '30s', sec: 272, ch: 'Kim Hyun Chul - Topic', m: ['memory', 'party'], alt: ['zyn3zs2ljjU'] },
+    { id: 'Eg-HVY6pQBk', t: '벚꽃 엔딩', a: '버스커버스커', g: '30s', sec: 257, v: '4lce8M3i48U', ch: '어깨너머 통기타', m: ['memory', 'party'], alt: ['uoEMFBTZXFA'] },
+    { id: 'Fbr4W5GE_qM', t: '너에게 난, 나에게 넌', a: '자전거 탄 풍경', g: '30s', sec: 231, v: 'SZkkZLSCv44', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'gt-HD0avICQ', t: '기억의 습작', a: '전람회', g: '30s', sec: 333, v: 'wwhG7pDvADI', ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
+    { id: 'qhaY-LMjRHY', t: '좋은 사람', a: '토이', g: '30s', sec: 272, v: 'b93M_P66zw4', ch: '은성 반주기', m: ['love', 'ballad'] },
+    { id: 'OYRXEu03osA', t: '나는 나비', a: 'YB', g: '30s', sec: 215, v: '03tKh-FhkfY', ch: 'RockCrabSinabro', m: ['party'] },
+    { id: '49D_hVpQh8w', t: '거리에서', a: '성시경', g: '30s', sec: 279, v: '8WYz-UEcLks', ch: '시현이', m: ['ballad', 'love'] },
+    { id: 'm9hAqpMAIdM', t: '여행을 떠나요', a: '조용필', g: '30s', sec: 209, v: 'jlYy6pB8ixc', ch: '은성 반주기', m: ['memory', 'party'] },
+    { id: 'CazxTstnZ9k', t: '사랑했나봐', a: '윤도현', g: '30s', sec: 242, v: 'unu7P7BTy18', ch: '어깨너머 통기타', m: ['ballad', 'love'], alt: ['ILWImsB6SeE'] },
+    { id: '9PUB6WqZugY', t: '비와 당신', a: '박중훈', g: '30s', sec: 228, v: 'XWaLGYjOSP4', ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
+    { id: 'pm7KUBTAuGo', t: '날씨의 요정', a: '신인류', g: '30s', sec: 227, v: 'pdb0iAoSmfg', ch: '이 바보야', m: ['ballad'] },
+    { id: 'ImpdSYQpshM', t: '두사람', a: '성시경', g: '30s', sec: 258, v: 'GtYO-9I4dUQ', ch: 'MR', m: ['love', 'ballad'] },
+    { id: 'XncGHCau54U', t: '희재', a: '성시경', g: '30s', sec: 281, v: 'aWXy974QLCk', ch: 'Release - Topic', m: ['ballad', 'love'], alt: ['N2vufhC9uak'] },
+    { id: 'uwcG5Y7R3WA', t: '소녀', a: '오혁', g: '30s', sec: 227, v: 'rZRLwkf1c4Q', ch: '진짜 반주 올려요', m: ['memory', 'ballad'] },
+    { id: '_BegycZzBaA', t: '좋니', a: '윤종신', g: '30s', sec: 329, v: 'b1kQvZhQ6_M', ch: '진짜 반주 올려요', m: ['ballad', 'love'], alt: ['HlfpRGI_x3k'] },
+    { id: 'nV2tkWs2G9A', t: '왜 그래', a: '김현철', g: '30s', sec: 272, v: 'n-r3KorZEhs', ch: 'Kim Hyun Chul - Topic', m: ['memory', 'party'], alt: ['zyn3zs2ljjU'] },
 
     /* 40대 */
-    { id: '7DtGGZP96RE', t: '서른 즈음에', a: '김광석', g: '40s', sec: 284, ch: 'RockCrabSinabro', m: ['memory', 'ballad'], alt: ['LqZLO-X23Qg'] },
-    { id: 'jlosNKIupHs', t: '사랑했지만', a: '김광석', g: '40s', sec: 279, ch: '어깨너머 통기타', m: ['ballad', 'memory'] },
-    { id: 'o23VIAZK5a8', t: '광화문 연가', a: '이문세', g: '40s', sec: 226, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'hX6mbx91hMQ', t: '붉은 노을', a: '이문세', g: '40s', sec: 221, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'wwvM_Z6iiPw', t: '그대와 영원히', a: '이문세', g: '40s', sec: 264, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'tV-oouSsO8k', t: '내 사랑 내 곁에', a: '김현식', g: '40s', sec: 273, ch: 'B.B Factory', m: ['memory'] },
-    { id: '4F76G_01sfg', t: '천일동안', a: '이승환', g: '40s', sec: 308, ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
-    { id: 'VHWbb6as7oo', t: '미소 속에 비친 그대', a: '신승훈', g: '40s', sec: 294, ch: '신승훈 Official', m: ['memory'] },
-    { id: 'NFfA2iRfd90', t: 'Never Ending Story', a: '부활', g: '40s', sec: 237, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'waWA2S5g9Ew', t: '제발', a: '들국화', g: '40s', sec: 268, ch: '은성 반주기', m: ['memory'] },
-    { id: '_QU9lZuPqqY', t: '아침 이슬', a: '양희은', g: '40s', sec: 217, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'FFSz49J7dss', t: '너를 위해', a: '임재범', g: '40s', sec: 245, ch: '임재범 Official', m: ['memory', 'ballad'] },
-    { id: 'YVZ4na-3ON8', t: '한잔 더', a: '바비킴', g: '40s', sec: 228, ch: '은성 반주기', m: ['party', 'memory'], alt: ['mJ6xHJCuCK8'] },
+    { id: '7DtGGZP96RE', t: '서른 즈음에', a: '김광석', g: '40s', sec: 284, v: 'L7lED8RtdAI', ch: 'RockCrabSinabro', m: ['memory', 'ballad'], alt: ['LqZLO-X23Qg'] },
+    { id: 'jlosNKIupHs', t: '사랑했지만', a: '김광석', g: '40s', sec: 279, v: 'ZZEv8ZB6G_s', ch: '어깨너머 통기타', m: ['ballad', 'memory'] },
+    { id: 'o23VIAZK5a8', t: '광화문 연가', a: '이문세', g: '40s', sec: 226, v: 'eL5kww1v2R0', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'hX6mbx91hMQ', t: '붉은 노을', a: '이문세', g: '40s', sec: 221, v: 'YPxFfc84GDE', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'wwvM_Z6iiPw', t: '그대와 영원히', a: '이문세', g: '40s', sec: 264, v: 'bYk-p89kV58', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'tV-oouSsO8k', t: '내 사랑 내 곁에', a: '김현식', g: '40s', sec: 273, v: '7uj3nZ730_s', ch: 'B.B Factory', m: ['memory'] },
+    { id: '4F76G_01sfg', t: '천일동안', a: '이승환', g: '40s', sec: 308, v: 'mMVdPKvokVc', ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
+    { id: 'VHWbb6as7oo', t: '미소 속에 비친 그대', a: '신승훈', g: '40s', sec: 294, v: 'k4X0z_LvDDs', ch: '신승훈 Official', m: ['memory'] },
+    { id: 'NFfA2iRfd90', t: 'Never Ending Story', a: '부활', g: '40s', sec: 237, v: 'VWqcR2cSBnk', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'waWA2S5g9Ew', t: '제발', a: '들국화', g: '40s', sec: 268, v: 'cOC8CJfKcvw', ch: '은성 반주기', m: ['memory'] },
+    { id: '_QU9lZuPqqY', t: '아침 이슬', a: '양희은', g: '40s', sec: 217, v: 'N4ivxYJJDpg', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'FFSz49J7dss', t: '너를 위해', a: '임재범', g: '40s', sec: 245, v: '_H0XSpYINmI', ch: '임재범 Official', m: ['memory', 'ballad'] },
+    { id: 'YVZ4na-3ON8', t: '한잔 더', a: '바비킴', g: '40s', sec: 228, v: 'PklnqeCxJhU', ch: '은성 반주기', m: ['party', 'memory'], alt: ['mJ6xHJCuCK8'] },
 
     /* 50대 이상 */
-    { id: 'LZI_qrFb3Vo', t: '동반자', a: '태진아', g: '50s', sec: 187, ch: 'Tae Jin A - Topic', m: ['memory'] },
-    { id: 'EZlKyYFj_vs', t: '해뜰날', a: '송대관', g: '50s', sec: 141, ch: 'MR 노래방', m: ['party'] },
-    { id: '3tv1xgC4jFs', t: '무시로', a: '나훈아', g: '50s', sec: 157, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'b0JtUOHSYMs', t: '둥지', a: '남진', g: '50s', sec: 209, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'm1z0Ogpgzis', t: '동백 아가씨', a: '이미자', g: '50s', sec: 197, ch: '은성 반주기', m: ['memory'] },
-    { id: 'h0bwxqNYnxs', t: '안동역에서', a: '진성', g: '50s', sec: 223, ch: '어깨너머 통기타', m: ['party'] },
-    { id: '_IPWuF7KIwI', t: '어머나', a: '장윤정', g: '50s', sec: 197, ch: '어깨너머 통기타', m: ['party'] },
-    { id: 'jNao8I3mkgs', t: '이제 나만 믿어요', a: '임영웅', g: '50s', sec: 250, ch: 'MR. Acoustic', m: ['ballad', 'love'] },
-    { id: 'li8kYprWNxo', t: '사랑은 늘 도망가', a: '임영웅', g: '50s', sec: 246, ch: '어깨너머 통기타', m: ['ballad', 'love'] },
-    { id: '8mbcgRgaFP4', t: '남자의 인생', a: '나훈아', g: '50s', sec: 233, ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'VzzBZ980Ue8', t: '열두 줄', a: '김용임', g: '50s', sec: 228, ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'LZI_qrFb3Vo', t: '동반자', a: '태진아', g: '50s', sec: 187, v: '9RTvvdWklCA', ch: 'Tae Jin A - Topic', m: ['memory'] },
+    { id: 'EZlKyYFj_vs', t: '해뜰날', a: '송대관', g: '50s', sec: 141, v: 'VfR-ja6g5Bk', ch: 'MR 노래방', m: ['party'] },
+    { id: '3tv1xgC4jFs', t: '무시로', a: '나훈아', g: '50s', sec: 157, v: '3RVupEjkVc4', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'b0JtUOHSYMs', t: '둥지', a: '남진', g: '50s', sec: 209, v: 'OpSGrLPfFbQ', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'm1z0Ogpgzis', t: '동백 아가씨', a: '이미자', g: '50s', sec: 197, v: '2cKR_LY-nuI', ch: '은성 반주기', m: ['memory'] },
+    { id: 'h0bwxqNYnxs', t: '안동역에서', a: '진성', g: '50s', sec: 223, v: '_SbL5IdeE1s', ch: '어깨너머 통기타', m: ['party'] },
+    { id: '_IPWuF7KIwI', t: '어머나', a: '장윤정', g: '50s', sec: 197, v: 'P3Gde3RwTzA', ch: '어깨너머 통기타', m: ['party'] },
+    { id: 'jNao8I3mkgs', t: '이제 나만 믿어요', a: '임영웅', g: '50s', sec: 250, v: 'sLqZxb4xjJw', ch: 'MR. Acoustic', m: ['ballad', 'love'] },
+    { id: 'li8kYprWNxo', t: '사랑은 늘 도망가', a: '임영웅', g: '50s', sec: 246, v: 'LKQ-18LoFQk', ch: '어깨너머 통기타', m: ['ballad', 'love'] },
+    { id: '8mbcgRgaFP4', t: '남자의 인생', a: '나훈아', g: '50s', sec: 233, v: '0hzE0L9B5KA', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'VzzBZ980Ue8', t: '열두 줄', a: '김용임', g: '50s', sec: 228, v: 'ov66WRHmvFY', ch: '어깨너머 통기타', m: ['memory'] },
 
     /* 가족 · 행사 */
-    { id: 'F2WbRcu4WcM', t: '애국가', a: '의식곡', g: 'family', sec: 235, ch: 'MR', m: ['family'] },
-    { id: 'FZ-QsOQflmY', t: '생일 축하합니다', a: '축하곡', g: 'family', sec: 36, ch: 'MR', m: ['family'] },
-    { id: '_HRC3HGoXu0', t: '고향의 봄', a: '동요', g: 'family', sec: 130, ch: 'MR', m: ['family'] }
+    { id: 'F2WbRcu4WcM', t: '애국가', a: '의식곡', g: 'family', sec: 235, v: 'N3cPl0uZTh4', ch: 'MR', m: ['family'] },
+    { id: 'FZ-QsOQflmY', t: '생일 축하합니다', a: '축하곡', g: 'family', sec: 36, v: 'Xf5w8beE8Ow', ch: 'MR', m: ['family'] },
+    { id: '_HRC3HGoXu0', t: '고향의 봄', a: '동요', g: 'family', sec: 130, v: 'Q3hQBIpvgD0', ch: 'MR', m: ['family'] }
   ];
 
   var CHANNELS = {
@@ -151,7 +154,8 @@
   var K = {
     cur: 'ck.current', queue: 'ck.queue', hist: 'ck.history', credit: 'ck.credit',
     off: 'ck.lyrOffset', offBy: 'ck.lyrOffsetBy', size: 'ck.lyrSize', custom: 'ck.lyrCustom', group: 'ck.group',
-    theme: 'hk.theme', vol: 'hk.vol', adAuto: 'hk.adAuto', adMem: 'hk.adMem', bg: 'hk.bg', install: 'ck.installOff'
+    theme: 'hk.theme', vol: 'hk.vol', adAuto: 'hk.adAuto', adMem: 'hk.adMem', bg: 'hk.bg', install: 'ck.installOff',
+    vocal: 'ck.vocalId', rate: 'ck.rate'
   };
 
   /* =========================================================
@@ -229,13 +233,20 @@
     bg: read(K.bg, 'video'),
     adAuto: read(K.adAuto, false),
     adMem: read(K.adMem, {}),
-    vol: read(K.vol, 80)
+    vol: read(K.vol, 80),
+    vocals: read(K.vocal, {}),
+    rate: read(K.rate, 1)
   };
   if (!Array.isArray(st.queue)) st.queue = [];
   if (!Array.isArray(st.history)) st.history = [];
   if (!st.custom || typeof st.custom !== 'object' || Array.isArray(st.custom)) st.custom = {};
   if (!st.adMem || typeof st.adMem !== 'object' || Array.isArray(st.adMem)) st.adMem = {};
   if (!st.offsets || typeof st.offsets !== 'object' || Array.isArray(st.offsets)) st.offsets = {};
+  if (!st.vocals || typeof st.vocals !== 'object' || Array.isArray(st.vocals)) st.vocals = {};
+  Object.keys(st.vocals).forEach(function (k) {
+    var e = st.vocals[k];
+    if (!e || typeof e !== 'object' || typeof e.id !== 'string' || e.id.length !== 11) delete st.vocals[k];
+  });
   Object.keys(st.offsets).forEach(function (k) {
     var v = st.offsets[k];
     if (typeof v !== 'number' || !isFinite(v)) delete st.offsets[k];
@@ -251,6 +262,7 @@
   st.baseOffset = (typeof st.baseOffset === 'number' && isFinite(st.baseOffset)) ? clamp(st.baseOffset, -8, 8) : 0;
   st.size = (typeof st.size === 'number' && isFinite(st.size)) ? clamp(st.size, 16, 38) : 22;
   st.vol = (typeof st.vol === 'number' && isFinite(st.vol)) ? clamp(st.vol, 0, 100) : 80;
+  st.rate = (typeof st.rate === 'number' && isFinite(st.rate)) ? nearestRate(st.rate) : 1;
   if (['dark', 'light'].indexOf(st.theme) < 0) st.theme = 'dark';
   if (['video', 'art'].indexOf(st.bg) < 0) st.bg = 'video';
 
@@ -278,10 +290,48 @@
   }
   function nowId() { return (st.current && (st.current.baseId || st.current.id)) || ''; }
 
+  /* ---------- 재생 모드 · 따라부르기 ----------
+     기본은 반주(MR)입니다. 따라부르기는 유튜브에서 보컬만 실시간으로 빼거나 넣을 수 없어,
+     곡마다 미리 골라 둔 ‘원곡(가이드 보컬)’ 영상으로 바꿔 트는 방식입니다. */
+  var playMode = 'mr';
+  var RATES = [0.85, 0.9, 0.95, 1, 1.05, 1.1, 1.15];
+  function nearestRate(v) {
+    var best = 1, gap = 9;
+    RATES.forEach(function (r) { var d = Math.abs(r - v); if (d < gap) { gap = d; best = r; } });
+    return best;
+  }
+  function savedVocal(s) {
+    if (!s) return null;
+    var e = st.vocals[s.baseId || s.id] || st.vocals[s.id];
+    return (e && e.id) ? e : null;
+  }
+  function vocalEntry(s) {
+    var saved = savedVocal(s);
+    if (saved) return vocalBroken[saved.id] ? null : { id: saved.id, mine: true };
+    var c = songById(s.baseId || s.id) || songById(s.id);
+    if (c && c.v && !vocalBroken[c.v]) return { id: c.v, mine: false };
+    return null;
+  }
+  function vocalId(s) { var e = vocalEntry(s); return e ? e.id : ''; }
+  /* 화면에 실제로 걸린 유튜브 영상 ID (모드에 따라 달라집니다) */
+  function activeId() {
+    if (!st.current) return '';
+    return playMode === 'vocal' ? (vocalId(st.current) || st.current.id) : st.current.id;
+  }
+  function saveVocal(s, id) {
+    if (!s || !id) return;
+    st.vocals[s.baseId || s.id] = { id: id, at: new Date().toISOString() };
+    write(K.vocal, st.vocals);
+  }
+
   /* ---------- 곡별 가사 싱크 ----------
      곡(대체 반주 포함) 단위로 ±0.5초 조정값을 따로 기억합니다. 저장값이 없는 곡은
      기존 전역 설정(st.baseOffset)을 그대로 써서 예전 동작과 호환됩니다. */
-  function offsetKey(s) { return (s && (s.baseId || s.id)) || ''; }
+  function offsetKey(s, m) {
+    var b = (s && (s.baseId || s.id)) || '';
+    var mode = m || playMode;
+    return b ? (mode === 'vocal' ? b + '#v' : b) : '';
+  }
   function savedOffset(id) {
     var v = st.offsets[id];
     return (typeof v === 'number' && isFinite(v)) ? v : null;
@@ -295,14 +345,16 @@
     var v = savedOffset(offsetKey(st.current));
     if (v === null) {
       saved.textContent = '이 곡에 맞춘 싱크는 이 브라우저에 곡별로 기억합니다.' +
-        (st.baseOffset ? ' 저장값이 없는 곡은 기본 ' + offsetLabel(st.baseOffset) + '로 시작합니다.' : '');
+        (playMode === 'vocal'
+          ? ' 원곡 가사는 기본 0초에서 시작합니다.'
+          : (st.baseOffset ? ' 저장값이 없는 곡은 기본 ' + offsetLabel(st.baseOffset) + '로 시작합니다.' : ''));
     } else {
-      saved.textContent = '이 곡은 ' + offsetLabel(v) + '로 기억하고 있습니다. 다음에 이 곡을 부르면 자동으로 적용됩니다.';
+      saved.textContent = '이 곡' + (playMode === 'vocal' ? ' 원곡' : '') + '은 ' + offsetLabel(v) + '로 기억하고 있습니다. 다음에 이 곡을 부르면 자동으로 적용됩니다.';
     }
   }
   function applySongOffset(s) {
     var v = savedOffset(offsetKey(s));
-    st.offset = (v === null) ? st.baseOffset : v;
+    st.offset = (v === null) ? (playMode === 'vocal' ? 0 : st.baseOffset) : v;
     renderOffset();
     lyr.lastIdx = -2;
     if (lyr.mode === 'synced') paintLyrics(playerTime());
@@ -614,6 +666,8 @@
   var HTTP_OK = /^https?:$/.test(location.protocol);
   var mode = HTTP_OK ? 'api' : 'file';
   var player = null, apiPromise = null, gen = 0;
+  var resumeAt = 0;
+  var vocalBroken = {};
   var playerStartAt = 0, adReloads = 0, adTimer = 0, adVisible = false, adShownAt = 0, adSwitchTried = false, adLog = [], adElapsed = -1, adManual = false, adManualTimer = 0, adPinned = false;
   var tickTimer = 0;
 
@@ -645,13 +699,16 @@
     var s = st.current;
     if (!s) return;
     if (mode === 'file') { showEmbedFallback(s, 'file'); return; }
+    var vid = activeId();
+    if (!vid) { showEmbedFallback(s, 'api'); return; }
     $('#ytHost').innerHTML = '<div id="ytp' + (++gen) + '" style="width:100%;height:100%"></div>';
     var boxId = 'ytp' + gen;
     $('#ytHost').classList.remove('art');
+    var mountGen = gen;
     loadAPI().then(function () {
       if (player) { try { player.destroy(); } catch (e) {} player = null; }
       player = new window.YT.Player(boxId, {
-        videoId: s.id,
+        videoId: vid,
         width: '100%', height: '100%',
         playerVars: {
           autoplay: autoplay ? 1 : 0, rel: 0, playsinline: 1, modestbranding: 1,
@@ -659,10 +716,21 @@
         },
         events: {
           onReady: function (e) {
+            if (mountGen !== gen) return;
             playerStartAt = performance.now();
             try { e.target.setVolume(st.vol); } catch (err) {}
-            if (autoplay) { try { e.target.playVideo(); } catch (err) {} }
-            setLive('반주 준비 중');
+            try { e.target.setPlaybackRate(playMode === 'vocal' ? rate : 1); } catch (err) {}
+            if (resumeAt > 2) {
+              var at = resumeAt; resumeAt = 0;
+              var d = 0; try { d = e.target.getDuration() || 0; } catch (err) {}
+              var to = (d > 12) ? Math.min(at, d - 8) : at;
+              try { e.target.seekTo(Math.max(0, to), true); } catch (err) {}
+              if (autoplay) { try { e.target.playVideo(); } catch (err) {} }
+              setLive(playMode === 'vocal' ? '원곡 보컬 · 이어서' : '반주 준비 중');
+            } else {
+              if (autoplay) { try { e.target.playVideo(); } catch (err) {} }
+              setLive(playMode === 'vocal' ? '원곡 보컬 준비 중' : '반주 준비 중');
+            }
           },
           onStateChange: onState,
           onError: onError
@@ -702,7 +770,7 @@
 
   function onState(e) {
     var s = e.data;
-    if (s === 1) { setLive('반주 재생 중'); hideAdIfEnded(); }
+    if (s === 1) { setLive(playMode === 'vocal' ? '원곡 보컬 재생 중' : '반주 재생 중'); hideAdIfEnded(); }
     else if (s === 2) { setLive('일시정지'); }
     else if (s === 3) { setLive('준비 중'); }
     else if (s === 0) {
@@ -726,13 +794,27 @@
     var s = st.current;
     var isTJ = s && /TJ\s*노래방|TJ Karaoke/i.test((s.ch || '') + ' ' + (s.title || ''));
     setLive('재생 불가');
+    adLog.push({ at: Date.now(), kind: 'error', code: code, id: s && activeId() });
+    /* 따라부르기 영상이 막혔으면 곡을 끊지 않고 반주로 돌아갑니다. */
+    if (playMode === 'vocal' && s) {
+      var bad = activeId();
+      if (bad && savedVocal(s) && savedVocal(s).id === bad) {
+        try { delete st.vocals[s.baseId || s.id]; write(K.vocal, st.vocals); } catch (err) {}
+      }
+      vocalBroken[bad] = 1;
+      playMode = 'mr';
+      applySongOffset(s);
+      syncModeUI();
+      mountPlayer(s, true);
+      toast('원곡 영상이 화면 재생을 막아 두어 반주로 돌아갑니다', 3200);
+      return;
+    }
     $('#lyEmpty').hidden = false;
     $('#lyBig').textContent = '이 영상은 화면에 못 띄워요';
     setLyNote('');
     $('#lyEmptyMsg').innerHTML = esc(msg) + (code === 150 || code === 101
       ? '<br><br>TJ노래방 공식 채널 영상은 이렇게 막혀 있습니다(오류 150 실측). 유튜브에서 열거나, 재생되는 MR로 바꿔 주세요.' : '');
     $('#lyInner').innerHTML = '';
-    adLog.push({ at: Date.now(), kind: 'error', code: code, id: s && s.id });
     var yt = $('#lyYt');
     if (s) { yt.href = 'https://www.youtube.com/watch?v=' + s.id; yt.hidden = false; }
     syncSwap();
@@ -747,6 +829,10 @@
   function playSong(song) {
     if (!song) return;
     var isNew = !st.current || st.current.id !== song.id;
+    /* 기본은 언제나 반주(MR)입니다. 따라부르기는 무대에서 직접 고를 때만 켜집니다. */
+    playMode = 'mr';
+    resumeAt = 0;
+    ab.a = null; ab.b = null; ab.on = false;
     var norm2 = Object.assign({}, song);
     norm2.title = norm2.title || norm2.t || '유튜브 영상';
     norm2.artist = norm2.artist || norm2.a || '';
@@ -785,6 +871,7 @@
     showAd(false);
     mountPlayer(st.current, true);
     loadLyrics(st.current);
+    syncModeUI();
     syncWake();
     if (isNew) vibrate(8);
     if (usedAlt) toast('지난번 광고가 있던 영상이라 다른 반주로 시작합니다', 2800);
@@ -816,9 +903,129 @@
     if (mode !== 'api' || !player) { toast('재생 준비 중입니다'); return; }
     try {
       if (player.getPlayerState() === 1) { player.pauseVideo(); $('#miniToggle').innerHTML = '<svg class="i"><use href="#i-play"/></svg>'; setLive('일시정지'); }
-      else { player.playVideo(); $('#miniToggle').innerHTML = '<svg class="i"><use href="#i-pause"/></svg>'; setLive('반주 재생 중'); }
+      else { player.playVideo(); $('#miniToggle').innerHTML = '<svg class="i"><use href="#i-pause"/></svg>'; setLive(playMode === 'vocal' ? '원곡 보컬 재생 중' : '반주 재생 중'); }
     } catch (e) {}
     syncWake();
+  }
+
+  /* ---------- 따라부르기 · 연습 도구 ---------- */
+  var ab = { a: null, b: null, on: false };
+  var rate = 1;
+
+  function setPlayMode(m, opts) {
+    opts = opts || {};
+    var s = st.current;
+    if (!s) { toast('먼저 곡을 골라 주세요'); return; }
+    if (m === playMode) return;
+    if (m === 'vocal' && !vocalId(s)) { openVocalSheet(); return; }
+    var at = playerTime();
+    playMode = m;
+    /* 인트로 길이가 다른 두 영상이므로, 같은 지점에서 이어 듣고 싶을 때만 이동합니다. */
+    resumeAt = (!opts.fromStart && at > 2) ? at : 0;
+    ab.a = null; ab.b = null; ab.on = false;
+    applySongOffset(s);
+    syncModeUI();
+    showAd(false);
+    mountPlayer(s, true);
+    lyr.lastIdx = -2;
+    if (lyr.mode === 'none' && s) loadLyrics(s);
+    toast(m === 'vocal'
+      ? (resumeAt > 0 ? '따라부르기 · 원곡 보컬로 이어 듣습니다' : '따라부르기 · 원곡(가이드 보컬)으로 바꿨습니다')
+      : (resumeAt > 0 ? '반주 MR로 이어 듣습니다' : '반주 MR로 돌아왔습니다'), 2400);
+    vibrate(6);
+  }
+
+  function syncModeUI() {
+    var mr = $('#segMr'), vo = $('#segVocal');
+    if (!mr || !vo) return;
+    mr.classList.toggle('on', playMode === 'mr');
+    vo.classList.toggle('on', playMode === 'vocal');
+    mr.setAttribute('aria-pressed', String(playMode === 'mr'));
+    vo.setAttribute('aria-pressed', String(playMode === 'vocal'));
+    vo.classList.toggle('lacks', !!st.current && !vocalId(st.current));
+    $$('.pract').forEach(function (el) { el.hidden = playMode !== 'vocal'; });
+    var rv = $('#rateVal'); if (rv) rv.textContent = rate + 'x';
+    var av = $('#abVal'); if (av) av.textContent = ab.on ? 'ON' : (ab.a !== null ? 'B?' : 'A-B');
+    var tb = $('#tAb'); if (tb) tb.classList.toggle('on', !!ab.on);
+    abMark();
+  }
+
+  function abMark() {
+    var ea = $('#abMa'), eb = $('#abMb');
+    if (!ea || !eb) return;
+    var dur = playerDuration() || 0;
+    ea.hidden = !(ab.a !== null && dur > 0);
+    eb.hidden = !(ab.b !== null && dur > 0);
+    if (!ea.hidden) ea.style.left = clamp(ab.a / dur * 100, 0, 100) + '%';
+    if (!eb.hidden) eb.style.left = clamp(ab.b / dur * 100, 0, 100) + '%';
+  }
+
+  function tapAb() {
+    if (playMode !== 'vocal') return;
+    var cur = playerTime();
+    if (ab.a === null) {
+      ab.a = cur; ab.b = null; ab.on = false;
+      toast('A 지점 ' + fmt(cur) + ' · 이제 멈출 곳에서 한 번 더', 2400);
+    } else if (ab.b === null) {
+      if (cur - ab.a < 2) { toast('B 지점은 A보다 2초 이상 뒤로 잡아 주세요'); return; }
+      ab.b = cur; ab.on = true;
+      toast('A ' + fmt(ab.a) + ' ~ B ' + fmt(ab.b) + ' 반복합니다', 2600);
+      try { player.seekTo(ab.a, true); } catch (e) {}
+    } else {
+      ab.a = null; ab.b = null; ab.on = false;
+      toast('구간 반복을 껐습니다');
+    }
+    vibrate(6);
+    syncModeUI();
+  }
+
+  function setRate(r) {
+    rate = nearestRate(r);
+    st.rate = rate; write(K.rate, rate);
+    try { if (player && player.setPlaybackRate) player.setPlaybackRate(rate); } catch (e) {}
+    var rv = $('#rateVal'); if (rv) rv.textContent = rate + 'x';
+    toast('연습 속도 ' + rate + 'x' + (rate === 1 ? ' · 원래 빠르기' : ''), 1800);
+    vibrate(4);
+  }
+
+  function backFive() {
+    if (!st.current || mode !== 'api' || !player) { toast('재생 준비 중입니다'); return; }
+    var cur = playerTime();
+    try { player.seekTo(Math.max(0, cur - 5), true); } catch (e) {}
+    toast('5초 되감기', 1200);
+    vibrate(4);
+  }
+
+  function openVocalSheet() {
+    var s = st.current;
+    if (!s) { toast('먼저 곡을 골라 주세요'); return; }
+    var e = vocalEntry(s);
+    $('#vSong').textContent = (s.title || s.t || '') + (s.artist ? ' — ' + s.artist : '');
+    $('#vState').textContent = e
+      ? (e.mine ? '직접 연결한 원곡 영상으로 부릅니다.' : '이 곡의 원곡(가이드 보컬) 영상이 연결되어 있습니다.')
+      : '이 곡은 아직 원곡 영상이 연결되어 있지 않습니다. 주소를 붙여넣거나 유튜브에서 찾아 주세요.';
+    var box = $('#vNow');
+    if (e) {
+      box.innerHTML = '<a href="https://youtu.be/' + e.id + '" target="_blank" rel="noopener">지금 연결된 원곡 영상 열기<svg class="i sm"><use href="#i-ext"/></svg></a>';
+      box.hidden = false;
+    } else { box.innerHTML = ''; box.hidden = true; }
+    var q = ((s.title || s.t || '') + ' ' + (s.artist || '') + ' 원곡').trim();
+    $('#vSearch').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(q);
+    $('#vUrl').value = '';
+    openModal($('#sheetVocal'));
+  }
+
+  function connectVocal() {
+    var s = st.current;
+    if (!s) return;
+    var id = parseYtId($('#vUrl').value);
+    if (!id) { toast('유튜브 주소나 11자리 영상 ID를 넣어 주세요'); return; }
+    saveVocal(s, id);
+    delete vocalBroken[id];
+    $('#vUrl').value = '';
+    closeModal($('#sheetVocal'));
+    if (playMode === 'vocal') { syncModeUI(); mountPlayer(s, true); toast('원곡 영상을 바꿨습니다', 2000); }
+    else { setPlayMode('vocal'); }
   }
 
   /* ---------- 광고 감지 ---------- */
@@ -846,7 +1053,7 @@
       dur: playerDuration(),
       exp: st.current.sec || 0,
       vid: vd && vd.video_id,
-      songId: st.current.id,
+      songId: activeId(),
       playing: state === 1,
       waited: (performance.now() - playerStartAt) / 1000
     });
@@ -958,6 +1165,8 @@
   function switchAlt(reason) {
     var s = st.current;
     if (!s) return false;
+    /* 따라부르기 중에 반주를 바꾸면 자연스럽게 반주 모드로 돌아갑니다. */
+    if (playMode === 'vocal') { playMode = 'mr'; syncModeUI(); }
     var list = altList(s);
     var next = null;
     for (var i = 0; i < list.length; i++) { if (list[i] !== s.id) { next = list[i]; break; } }
@@ -1274,6 +1483,10 @@
   function tick() {
     var cur = playerTime();
     var dur = playerDuration() || (st.current && st.current.sec) || 0;
+    /* A-B 구간 반복 — 따라부르기에서 잡은 구간을 계속 돌립니다. */
+    if (playMode === 'vocal' && ab.on && ab.a !== null && ab.b !== null && cur >= ab.b - 0.05) {
+      try { player.seekTo(ab.a, true); } catch (e) {}
+    }
     if (dur > 0) {
       var pct = clamp(cur / dur * 100, 0, 100);
       $('#stBar').style.width = pct + '%';
@@ -1283,6 +1496,7 @@
       $('#stBar').style.width = '0%';
       $('#stTime').textContent = '00:00 / 00:00';
     }
+    abMark();
     paintLyrics(cur);
     adCheck();
     adTick();
@@ -1623,6 +1837,22 @@
     $('#miniToggle').addEventListener('click', togglePause);
 
     /* 무대 조작 */
+    $('#segMr').addEventListener('click', function () { setPlayMode('mr'); });
+    $('#segVocal').addEventListener('click', function () {
+      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
+      if (playMode === 'vocal') { openVocalSheet(); return; }
+      setPlayMode('vocal');
+    });
+    $('#tRate').addEventListener('click', function () {
+      var i = RATES.indexOf(rate);
+      setRate(RATES[(i + 1) % RATES.length]);
+    });
+    $('#tAb').addEventListener('click', tapAb);
+    $('#tBack').addEventListener('click', backFive);
+    $('#vSave').addEventListener('click', connectVocal);
+    $('#vUrl').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); connectVocal(); } });
+    $('#vClose').addEventListener('click', function () { closeModal($('#sheetVocal')); });
+    $('#setVocal').addEventListener('click', function () { closeModal($('#sheetInfo')); openVocalSheet(); });
     $('#cDone').addEventListener('click', finishSong);
     $('#cRestart').addEventListener('click', restartSong);
     $('#cVol').addEventListener('click', function () {
@@ -1691,12 +1921,12 @@
     });
     $('#actYT').addEventListener('click', function () {
       if (!st.current) return;
-      window.open('https://www.youtube.com/watch?v=' + st.current.id, '_blank', 'noopener');
-      toast('유튜브에서 반주를 엽니다', 2400);
+      window.open('https://www.youtube.com/watch?v=' + activeId(), '_blank', 'noopener');
+      toast(playMode === 'vocal' ? '유튜브에서 원곡을 엽니다' : '유튜브에서 반주를 엽니다', 2400);
     });
     $('#actCopy').addEventListener('click', function () {
       if (!st.current) return;
-      var url = 'https://youtu.be/' + st.current.id;
+      var url = 'https://youtu.be/' + activeId();
       if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { toast('주소를 복사했습니다'); }).catch(function () { toast(url); });
       else toast(url, 3000);
     });
@@ -1878,6 +2108,13 @@
   function syncInfo() {
     $('#swAd').classList.toggle('on', !!st.adAuto);
     $('#swAd').setAttribute('aria-pressed', String(!!st.adAuto));
+    var mn = $('#vModeNow');
+    if (mn) {
+      var has = st.current && vocalId(st.current);
+      mn.textContent = playMode === 'vocal'
+        ? '원곡(가이드 보컬)로 부르고 있어요'
+        : (has ? '반주(MR)로 부르고 있어요 · 원곡이 준비되어 있습니다' : '반주(MR)로 부르고 있어요 · 이 곡은 원곡을 연결할 수 있어요');
+    }
     renderOffset();
   }
 
@@ -1953,12 +2190,14 @@
      ========================================================= */
   function init() {
     document.documentElement.style.setProperty('--ly-size', st.size + 'px');
+    rate = st.rate;
     setTheme(st.theme);
     setBg(st.bg);
     setVolume(st.vol);
     renderMoods(); renderAges(); renderList();
     renderCredit(); renderQueue(); renderHistory(); renderStage(); renderMini();
     applySongOffset(st.current);
+    syncModeUI();
     bind();
     setupPWA();
     showView('find');
@@ -1976,7 +2215,7 @@
     /* 진단용(읽기 전용) — 광고 판정 로직을 그대로 검사할 수 있게 둡니다. */
     window.__HK = {
       version: 'v2',
-      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), raw: (function(){ try { return player && player.getPlayerState ? player.getPlayerState() : null; } catch (e) { return 'err'; } })(), theme: st.theme, adAuto: st.adAuto, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view, alt: altList(st.current).length }; },
+      get state() { return { current: st.current, queue: st.queue.length, lyrics: lyr.mode, playing: isPlaying(), raw: (function(){ try { return player && player.getPlayerState ? player.getPlayerState() : null; } catch (e) { return 'err'; } })(), theme: st.theme, adAuto: st.adAuto, vol: st.vol, time: playerTime(), duration: playerDuration(), view: view, alt: altList(st.current).length, mode: playMode, videoId: activeId(), vocalId: vocalId(st.current), rate: rate, ab: { a: ab.a, b: ab.b, on: ab.on } }; },
       probe: function () {
         if (!player) return null;
         var o = {};
@@ -1993,7 +2232,8 @@
       get adMem() { return st.adMem; },
       get adLog() { return adLog.slice(); },
       adEvaluate: adEvaluate,
-      simulateAd: function () { if (st.current) { showAd(true, hasAltNow()); adLog.push({ at: Date.now(), kind: 'simulated', id: st.current.id }); } },
+      simulateAd: function () { if (st.current) { showAd(true, hasAltNow()); adLog.push({ at: Date.now(), kind: 'simulated', id: activeId() }); } },
+      setMode: function (m) { setPlayMode(m); },
       songs: CATALOG.length
     };
   }

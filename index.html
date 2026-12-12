@@ -19,7 +19,7 @@
 <link rel="dns-prefetch" href="https://lrclib.net">
 <!-- Pretendard Variable — SIL Open Font License 1.1, 상업적 사용 무료 -->
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="./styles.css?v=20">
+<link rel="stylesheet" href="./styles.css?v=21">
 </head>
 <body>
 
@@ -193,8 +193,15 @@
     <button class="st-ic" id="stInfo" aria-label="무대 설정"><svg class="i"><use href="#i-info"/></svg></button>
   </header>
 
+  <div class="st-mode" role="group" aria-label="재생 모드">
+    <div class="segwrap">
+      <button class="seg on" id="segMr" data-mode="mr" aria-pressed="true"><span>반주</span><small>MR</small></button>
+      <button class="seg" id="segVocal" data-mode="vocal" aria-pressed="false"><span>따라부르기</span><small>원곡</small></button>
+    </div>
+  </div>
+
   <div class="st-prog">
-    <div class="bar"><i id="stBar"></i><b id="stDot"></b></div>
+    <div class="bar"><i id="stBar"></i><b id="stDot"></b><s id="abMa" hidden></s><s id="abMb" hidden></s></div>
     <div class="meta">
       <span class="live" id="stLive"><i></i>반주 재생 중</span>
       <button class="lynote" id="lyNote" hidden></button>
@@ -240,6 +247,9 @@
   </div>
 
   <div class="st-tools">
+    <button class="tool pract" id="tBack" hidden><svg class="i"><use href="#i-back"/></svg>5초</button>
+    <button class="tool pract" id="tAb" hidden><b id="abVal">A-B</b>구간</button>
+    <button class="tool pract" id="tRate" hidden><b id="rateVal">1x</b>속도</button>
     <button class="tool" id="tAd"><svg class="i"><use href="#i-refresh"/></svg>광고 넘김</button>
     <button class="tool" id="tQueue"><svg class="i"><use href="#i-list"/></svg>예약 <b id="tQ">0</b></button>
     <button class="tool" id="tWake"><svg class="i"><use href="#i-sun"/></svg>켜둠</button>
@@ -297,6 +307,13 @@
       <button class="btn small" id="setBgVideo">영상 배경</button>
       <button class="btn small" id="setBgArt">앨범 배경</button>
     </div>
+
+    <h3>따라부르기</h3>
+    <div class="toggle">
+      <div><b>지금 모드</b><span id="vModeNow">반주(MR)로 부르고 있어요</span></div>
+      <button class="btn small" id="setVocal">원곡 연결·전환</button>
+    </div>
+    <p class="note" style="margin-top:10px">무대 위 <b>반주 / 따라부르기</b> 버튼으로 바로 바꿀 수 있습니다. 따라부르기에서는 <b>속도·A-B 구간 반복·5초 되감기</b>로 연습합니다.</p>
 
     <h3>광고</h3>
     <div class="toggle">
@@ -362,6 +379,28 @@
 </div>
 
 <!-- =====================================================================
+     따라부르기 시트
+     ===================================================================== -->
+<div class="sheet" id="sheetVocal" role="dialog" aria-modal="true" aria-label="따라부르기" aria-hidden="true">
+  <div class="inner" tabindex="-1">
+    <div class="grab"></div>
+    <h2>따라부르기</h2>
+    <p style="color:var(--ink-4);font-size:11.5px">원곡(가이드 보컬)으로 바꿔 부릅니다. 반주는 그대로 두고 목소리만 들으며 따라 불러 보세요.</p>
+    <div class="vsong"><b id="vSong">—</b><p id="vState">—</p><div class="vnow" id="vNow" hidden></div></div>
+    <h3>원곡 영상 연결</h3>
+    <div class="inline">
+      <input type="text" id="vUrl" placeholder="https://youtu.be/..." autocomplete="off" spellcheck="false" aria-label="원곡 유튜브 주소">
+      <button class="btn small primary" id="vSave">연결</button>
+    </div>
+    <div class="row2">
+      <a class="btn small" id="vSearch" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=">유튜브에서 원곡 찾기<svg class="i sm" style="display:inline-block;vertical-align:-3px;margin-left:5px"><use href="#i-ext"/></svg></a>
+      <button class="btn small ghost" id="vClose">닫기</button>
+    </div>
+    <p class="note" style="margin-top:14px">유튜브는 한 영상에서 보컬만 빼거나 넣을 수 없습니다. 그래서 이 앱은 곡마다 <b>재생이 확인된 원곡 영상</b>을 따로 연결해 두고 전환합니다. 원곡과 MR은 인트로 길이가 달라 처음 몇 초가 어긋날 수 있고, 무대 설정의 <b>가사 늦게·빠르게</b>로 곡별로 맞출 수 있습니다. 원곡 영상이 외부 재생을 막아 둔 경우(오류 150)에는 반주로 돌아갑니다.</p>
+  </div>
+</div>
+
+<!-- =====================================================================
      무대 예약 시트
      ===================================================================== -->
 <div class="sheet qsheet" id="sheetQueue" role="dialog" aria-modal="true" aria-label="예약" aria-hidden="true">
@@ -385,15 +424,18 @@
     <h2>사용법</h2>
     <h3>1 · 곡 고르기</h3>
     <p>분위기 카드나 연령 탭에서 골라 <b>바로</b>를 누르면 무대가 열립니다. 목록에 없는 곡은 검색 결과 아래 <b>TJ노래방에서 찾기</b>로 채널을 열어 제목을 확인하고, 재생되는 영상 주소를 복사해 <b>링크로 담기</b>에 붙여넣으세요. TJ 공식 영상은 화면 재생이 막혀(오류 150) 담지 않고, 같은 곡의 재생 확인된 반주가 있으면 바로 제안합니다.</p>
-    <h3>2 · 무대</h3>
+    <h3>2 · 따라부르기</h3>
+    <p>무대 위 <b>반주 / 따라부르기</b> 버튼으로 바꿉니다. 기본은 언제나 <b>반주(MR)</b>이고, 따라부르기를 누르면 그 곡의 <b>원곡(가이드 보컬)</b> 영상으로 바뀌면서 같은 가사가 이어집니다. 유튜브는 한 영상에서 보컬만 빼거나 넣을 수 없어서, 곡마다 재생이 확인된 원곡 영상을 미리 연결해 두었습니다(82곡 실측). 원곡과 반주는 인트로 길이가 달라 처음 몇 초가 어긋날 수 있고, 무대 설정에서 <b>가사 늦게·빠르게</b>로 곡별로 맞추면 그 곡에만 저장됩니다.</p>
+    <p>따라부르기에서는 연습 도구 세 가지가 나타납니다. <b>속도</b>는 0.85x부터 1.15x까지 단계별로 바뀌고, <b>A-B 구간</b>은 한 번 눌러 시작점, 다시 눌러 끝점을 잡으면 그 구간만 반복합니다(세 번째에 해제). <b>5초</b>는 방금 지나간 다섯 초를 되감습니다. 목록에 없는 곡은 따라부르기를 누를 때 <b>원곡 영상 주소를 붙여넣어</b> 연결할 수 있고, 주소는 이 브라우저에 곡별로 기억됩니다.</p>
+    <h3>3 · 무대</h3>
     <p>가운데 가사가 지금 부르는 줄에서 초록으로 채워집니다. 가사를 손으로 밀면 4초간 멈추고, <b>따라가기</b>로 돌아옵니다. 아래 원형 버튼은 <b>볼륨 · 완료 · 재시작</b>입니다. 가사가 조금 어긋나면 무대 설정에서 <b>가사 늦게/빠르게</b>로 0.5초씩 맞추세요. 맞춘 값은 <b>그 곡에만</b> 저장되어 다음에 같은 곡을 부를 때 자동으로 적용되고, <b>0초로</b>를 누르면 지워집니다.</p>
-    <h3>3 · 광고</h3>
+    <h3>4 · 광고</h3>
     <p>광고가 붙으면 무대에 <b>광고 안내</b>가 뜨고, 8초·20초가 지나면 문구가 바뀝니다. 가장 빠른 길은 <b>유튜브 화면 열기</b>로 유튜브 자체 <b>건너뛰기</b>를 누르는 것이고, 건너뛰기가 없는 광고는 <b>다른 반주로</b> 바꾸거나 <b>새로고침</b>합니다. 광고 화면에서는 플레이어가 화면을 채우고, 건너뛰기는 유튜브가 광고 위에 직접 그리는 버튼이라 그대로 누를 수 있습니다(아래 재생 바는 앱이 일부러 감춥니다). 유튜브 정책상 광고를 코드로 건너뛸 수는 없습니다. 자동 넘김은 기본 꺼짐이며, 켜면 다른 반주 1회 → 새로고침 1회까지만 시도합니다.</p>
-    <h3>4 · 화면 켜둠 · 절전</h3>
+    <h3>5 · 화면 켜둠 · 절전</h3>
     <p>부르는 동안 화면이 꺼지지 않습니다. <b>절전</b>을 누르면 새까만 화면으로 덮여 배터리를 아끼고, <b>길게 누르기</b> 또는 <b>두 번 탭</b>으로 돌아옵니다. 반주는 그대로 이어집니다.</p>
-    <h3>5 · 채점과 기록</h3>
+    <h3>6 · 채점과 기록</h3>
     <p><b>완료</b>를 누르면 60~100점이 매겨지고 명예의 전당에 남습니다. 점수는 마이크로 목소리를 분석하지 않는 무작위 점수입니다(마이크 권한을 쓰지 않습니다). 크레딧은 곡마다 1개씩 줄고 <b>충전</b>으로 10개가 채워집니다.</p>
-    <h3>6 · 저장과 설치</h3>
+    <h3>7 · 저장과 설치</h3>
     <ul>
       <li>현재 곡·예약·점수 기록·크레딧·직접 넣은 가사는 이 브라우저에만 저장됩니다.</li>
       <li>안드로이드 크롬: 메뉴 ⋮ → <b>앱 설치</b>. 아이폰 사파리: 공유 → <b>홈 화면에 추가</b>.</li>
@@ -419,6 +461,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.addEventListener('error',function(e){try{document.documentElement.setAttribute('data-last-error',(e.message||'error')+' @'+(e.filename||'').split('/').pop()+':'+(e.lineno||0));}catch(x){}});</script>
-<script src="./app.js?v=20" defer></script>
+<script src="./app.js?v=21" defer></script>
 </body>
 </html>
