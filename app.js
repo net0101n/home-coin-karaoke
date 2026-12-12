@@ -1176,7 +1176,9 @@
     if (AD.sig === 'ad-wait') return '광고이거나 영상 준비가 늦어지고 있어요. 조금만 기다리거나 ‘다른 반주로’ 바꿔 보세요.';
     if (s < 5) return '곧 오른쪽 아래에 ‘건너뛰기’가 나타나요. 그 자리를 표시해 두었습니다.';
     if (s < 20) return '표시된 자리의 ‘건너뛰기’를 누르면 바로 시작해요.';
-    return '건너뛰기가 없는 광고 같아요. ‘다른 반주로 바로’가 가장 빠릅니다.';
+    return hasAltNow()
+      ? '건너뛰기가 없는 광고 같아요. ‘다른 반주로 바로’가 가장 빠릅니다.'
+      : '건너뛰기가 없는 광고 같아요. ‘새로고침’으로 한 번 더 시도해 보세요.';
   }
 
   function adRender() {
@@ -1186,6 +1188,7 @@
     $('#stAd').hidden = !showPanel;
     $('#adPill').hidden = !(AD.on && !AD.open);
     $('#adPointer').hidden = !showPanel;
+    $('#adNow').hidden = !showPanel;
     /* 배경을 앨범 이미지로 두었더라도 광고 중에는 실제 플레이어를 보여 줘야 합니다. */
     $('#ytHost').style.display = (AD.on || st.bg !== 'art') ? '' : 'none';
     if (!showPanel) return;
@@ -1193,6 +1196,7 @@
     $('#stAd').classList.toggle('noalt', !alt);
     $('#adTitle').textContent = AD.preview ? '광고가 나오면 이렇게 넘기세요' : '광고가 나오고 있어요';
     $('#adHintText').textContent = adHintText();
+    if ($('#adNowTitle')) $('#adNowTitle').textContent = (st.current && (st.current.title || st.current.t)) || '';
     $('#adTime').textContent = fmt(Math.max(0, AD.sec));
     $('#adOut').href = 'https://www.youtube.com/watch?v=' + (activeId() || '');
     $('#stAd').classList.toggle('long', (AD.sec || 0) >= 20);
