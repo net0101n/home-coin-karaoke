@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>희철's 노래방 — 모바일 렌더 확인 (임시 QA)</title>
+<style>
+  html, body { margin: 0; background: #14120f; color: #eee; font: 13px/1.5 -apple-system, "Malgun Gothic", sans-serif; }
+  .wrap { padding: 14px; display: flex; gap: 18px; align-items: flex-start; }
+  .cap { margin: 0 0 8px; color: #c9c2b6; font-size: 12px; }
+  .phone { width: 390px; height: 844px; border: 0; display: block; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+  .phone.s { width: 360px; height: 800px; }
+  .col { flex: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="col">
+    <p class="cap">390 × 844</p>
+    <iframe class="phone" id="p390" src="../?qa=390" title="390px"></iframe>
+  </div>
+  <div class="col">
+    <p class="cap">360 × 800</p>
+    <iframe class="phone s" id="p360" src="../?qa=360" title="360px"></iframe>
+  </div>
+</div>
+</body>
+</html>
