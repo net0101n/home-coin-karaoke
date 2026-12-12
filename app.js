@@ -1072,10 +1072,11 @@
     if (!x || !x.armed) return '';
     if (x.vid && x.songId && x.vid !== x.songId) return 'ad-id';
     if (x.exp > 40 && x.dur > 4 && Math.abs(x.dur - x.exp) > 25 && x.cur < 30) return 'ad-length';
+    /* 2026-12-12 실측: 프리롤 광고는 상태 -1로 보고되면서 getDuration()은 이미 본영상 길이를
+       돌려줍니다. 그래서 '길이가 없을 때'만 보면 실제 광고를 통째로 놓칩니다. */
+    if (x.state === -1 && x.since > 2) return x.dur ? 'ad-wait' : 'ad-pre';
     if (!x.dur) {
-      /* 프리롤의 지문: 본영상 메타데이터가 없는데 상태가 'paused'. 빨리 잡아야 5초 광고를 놓치지 않습니다. */
       if (x.state === 2 && x.since > 1.5) return 'ad-pre';
-      if (x.state === -1 && x.since > 2.5) return 'ad-pre';
       if (x.state === 5 && x.since > 2) return 'ad-pre';
       if (x.state !== 0 && x.since > 8) return 'ad-wait';
     }
