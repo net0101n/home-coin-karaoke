@@ -190,6 +190,12 @@ body.searching .moods,body.searching .ages{display:none}
 .empty .ytlink:active{background:#000}
 .empty .ytlink .i{width:12px;height:12px;opacity:.7}
 
+/* 온라인(유튜브) 검색 결과 */
+.livesec{margin-top:26px}
+.livesec .listhead h3{font-size:14px}
+.song.live .art .blk{position:absolute;right:4px;bottom:4px;padding:1px 4px;border-radius:4px;background:rgba(20,20,24,.82);color:#fff;font-size:8px;font-weight:800;letter-spacing:.04em}
+.song.live .m b{white-space:normal;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+
 .fineprint{margin:14px 2px 0;font-size:10.5px;line-height:1.8;color:var(--ink-4)}
 
 /* paste */

@@ -142,7 +142,11 @@
     { id: 'SKmLakHmuIg', t: '똑같아요', a: '동요', g: 'family', sec: 66, v: '', ch: 'MUZEMAKER KIDS', m: ['family'], alt: ['4bRb67Kz1W8'] },
     { id: '8m_xhVPhto0', t: '숲 속을 걸어요', a: '동요', g: 'family', sec: 81, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['xzUihm6reH0'] },
     { id: '90PmTSLRZpk', t: '파란 마음 하얀 마음', a: '동요', g: 'family', sec: 96, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['yt-yvjXab2Q'] },
-    { id: 'wE0jqWtLv9k', t: '아기상어 (상어 가족)', a: '동요', g: 'family', sec: 93, v: '', ch: 'Enjoy Your Life!', m: ['family'], alt: ['Rvjj5fa28eI'] }
+    { id: 'wE0jqWtLv9k', t: '아기상어 (상어 가족)', a: '동요', g: 'family', sec: 93, v: '', ch: 'Enjoy Your Life!', m: ['family'], alt: ['Rvjj5fa28eI'] },
+
+    /* 신곡 — 2026-12-12 실측: TJ·금영 공식 영상은 오류 150이라 넣지 않고,
+       재생되는 반주(MR)와 원곡 영상만 담았습니다. */
+    { id: 'POKTpL49Ebo', t: 'NEON', a: 'A2O LITE', g: '10s', sec: 229, v: 'D968qfUZMUE', ch: 'Made Instrumental', m: ['party'], alt: ['EGMWl3cSPYc'] }
   ];
 
   var CHANNELS = {
@@ -500,12 +504,18 @@
     return out;
   }
   /* 검색은 낱말 단위입니다 — '산토끼 동요'처럼 두 낱말을 넣어도 찾습니다.
-     예전에는 공백을 지운 '산토끼동요' 한 덩어리로 비교해서 아예 결과가 없었습니다. */
+     예전에는 공백을 지운 '산토끼동요' 한 덩어리로 비교해서 아예 결과가 없었습니다.
+     숫자 0과 알파벳 O는 서로 바꾸어도 맞춥니다('A20 LITE' ↔ 'A2O LITE'). */
+  function foldNum(s) { return s.replace(/0/g, 'o'); }
   function matchesQuery(s, q) {
     if (!q) return true;
     var hay = norm(s.t) + '|' + norm(s.a) + '|' + norm(s.ch) + '|' + norm(s.t + s.a);
+    var hayF = foldNum(hay);
     var words = String(q).split(/\s+/).filter(Boolean);
-    var all = words.length > 0 && words.every(function (w) { return hay.indexOf(norm(w)) >= 0; });
+    var all = words.length > 0 && words.every(function (w) {
+      var n = norm(w);
+      return hay.indexOf(n) >= 0 || hayF.indexOf(foldNum(n)) >= 0;
+    });
     if (all) return true;
     var jamo = q.replace(/\s+/g, '');
     return /^[ㄱ-ㅎ]+$/.test(jamo) && chosung(s.t).indexOf(jamo) >= 0;
@@ -555,6 +565,163 @@
     $('#listNote').textContent = items.length
       ? '총 ' + CATALOG.length + '곡 · 2026-12-12 화면 재생 실측 확인 · TJ 공식 채널 영상은 재생 차단(오류 150)으로 제외'
       : '목록에 없어도 유튜브에서 찾아 주소만 붙여넣으면 부를 수 있어요.';
+
+    /* 검색어가 있으면 유튜브에서도 같이 찾아 봅니다(목록에 없는 곡도 바로 띄기 위해). */
+    if (q) armLive(q); else liveReset();
+  }
+
+  /* ---------- 온라인 검색 (유튜브) ----------
+     정적 GitHub Pages 앱은 유튜브 검색 페이지를 직접 읽을 수 없습니다(CORS 헤더가 없습니다).
+     그래서 CORS를 허용하는 공개 Invidious 미러를 씁니다.
+     2026-12-12 실측: invidious.f5.si → HTTP 200 · Access-Control-Allow-Origin: * · 20건 정상.
+     나머지 공개 미러는 403/521/000(죽음)이어서 예비 목록으로만 둡니다.
+     미러는 언제든 죽으므로 짧게 여러 곳을 시도하고, 전부 실패하면
+     '유튜브에서 찾기 + 주소 붙여넣기'로 안내합니다. */
+  var LIVE_HOSTS = [
+    'https://invidious.f5.si',
+    'https://invidious.protokolla.fi',
+    'https://invidious.jing.rocks'
+  ];
+  var live = { q: '', items: [], state: 'idle', seq: 0, err: '', cache: {}, t: 0 };
+
+  function liveFetch(host, q, ms) {
+    return new Promise(function (resolve, reject) {
+      var ctl = null, timer = 0;
+      try {
+        ctl = new AbortController();
+        timer = setTimeout(function () { try { ctl.abort(); } catch (e) {} }, ms);
+      } catch (e) {}
+      fetch(host + '/api/v1/search?q=' + encodeURIComponent(q), ctl ? { signal: ctl.signal } : {})
+        .then(function (r) { if (!r.ok) throw new Error('http' + r.status); return r.json(); })
+        .then(function (d) { clearTimeout(timer); resolve(d); })
+        .catch(function (e) { clearTimeout(timer); reject(e); });
+    });
+  }
+
+  /* 0↔O 혼동·공백·대소문자는 유튜브 검색도 잘 견디지만,
+     결과가 비면 한 번 더 바꿔 넣어 봅니다. ('A20 LITE' ↔ 'A2O LITE') */
+  function liveVariants(q) {
+    var out = [q];
+    var sw = q.replace(/0/g, 'O').replace(/o/g, '0');
+    if (sw !== q) out.push(sw);
+    var sw2 = q.replace(/0/g, 'o');
+    if (sw2 !== q && out.indexOf(sw2) < 0) out.push(sw2);
+    return out;
+  }
+
+  function liveSearch(q) {
+    if (!q || q.length < 1) { liveReset(); return; }
+    var key = norm(q);
+    if (live.cache[key] && Date.now() - live.cache[key].at < 120000) {
+      live.q = q; live.items = live.cache[key].items; live.state = 'done'; live.err = '';
+      renderLive();
+      return;
+    }
+    var seq = ++live.seq;
+    live.q = q; live.items = []; live.state = 'loading'; live.err = '';
+    renderLive();
+    var variants = liveVariants(q);
+    var vi = 0;
+    function tryVariants() {
+      if (seq !== live.seq) return;
+      if (vi >= variants.length) { }
+      var vq = variants[vi++];
+      function tryHost(i) {
+        if (seq !== live.seq) return;
+        if (i >= LIVE_HOSTS.length) {
+          if (vi < variants.length) { tryVariants(); return; }
+          live.state = 'error';
+          live.err = '지금은 온라인 검색을 쓸 수 없어요';
+          renderLive();
+          return;
+        }
+        liveFetch(LIVE_HOSTS[i], vq, 6500).then(function (d) {
+          if (seq !== live.seq) return;
+          var items = (Array.isArray(d) ? d : []).filter(function (v) { return v && v.videoId; }).map(function (v) {
+            return {
+              id: v.videoId,
+              t: nfc(v.title || ''),
+              a: nfc(v.author || ''),
+              sec: parseInt(v.lengthSeconds, 10) || 0,
+              views: v.viewCount || 0,
+              blocked: /TJ\s*노래방|TJ Karaoke|금영|KY Karaoke|태진/i.test((v.author || '') + ' ' + (v.title || ''))
+            };
+          });
+          if (!items.length) { tryHost(i + 1); return; }
+          live.items = items.slice(0, 10);
+          live.state = 'done'; live.err = '';
+          live.cache[key] = { at: Date.now(), items: live.items };
+          renderLive();
+        }).catch(function () { tryHost(i + 1); });
+      }
+      tryHost(0);
+    }
+    tryVariants();
+  }
+
+  function liveReset() {
+    live.seq++;
+    live.q = ''; live.items = []; live.state = 'idle'; live.err = '';
+    renderLive();
+  }
+
+  /* 타이핑 중에는 마지막 입력만 검색합니다(420ms). */
+  function armLive(q) {
+    if (live.q === q && (live.state === 'loading' || live.state === 'done')) return;
+    clearTimeout(live.t);
+    live.t = setTimeout(function () { liveSearch(q); }, 420);
+  }
+
+  function renderLive(errText) {
+    var wrap = $('#liveWrap');
+    if (!wrap) return;
+    var q = live.q;
+    var show = !!q && live.state !== 'idle';
+    wrap.hidden = !show;
+    if (!show) return;
+    $('#liveTitle').textContent = '유튜브 검색 결과';
+    var box = $('#liveSongs');
+    var note = $('#liveNote');
+    if (live.state === 'loading') {
+      $('#liveCount').textContent = '';
+      box.innerHTML = '<li class="empty" style="padding:18px 12px"><b class="etitle">유튜브에서 ‘' + esc(q) + '’ 찾는 중…</b></li>';
+      note.textContent = '';
+      return;
+    }
+    if (live.state === 'error') {
+      $('#liveCount').textContent = '';
+      box.innerHTML = '<li class="empty" style="padding:16px 12px">' +
+        '<b class="etitle">' + esc(errText || live.err || '온라인 검색을 쓸 수 없어요') + '</b>' +
+        '<p class="esub">앱은 화면 재생이 확인된 반주만 담습니다. 유튜브에서 찾은 주소를 붙여넣으면 바로 부를 수 있어요.</p>' +
+        '<div class="links"><button class="mini" data-do="paste">주소 붙여넣기</button>' +
+        '<a class="mini" href="' + CHANNELS.yt.search + encodeURIComponent(q + ' 반주 MR') + '" target="_blank" rel="noopener">유튜브에서 찾기</a></div></li>';
+      note.textContent = '유튜브에서도 같은 검색어로 찾아 볼 수 있습니다.';
+      return;
+    }
+    var items = live.items;
+    $('#liveCount').textContent = items.length + '개';
+    box.innerHTML = items.map(function (v) {
+      return '<li class="song live" data-live="1" data-id="' + v.id + '">' +
+        '<span class="art"><img loading="lazy" src="' + thumb(v.id) + '" alt="">' +
+          (v.blocked ? '<span class="blk" title="유튜브에서만 재생">TJ</span>' : '') + '</span>' +
+        '<div class="m"><b>' + esc(v.t) + '</b><span>' + esc(v.a) + '</span></div>' +
+        '<span class="dur">' + (v.sec ? fmt(v.sec) : '') + '</span>' +
+        '<div class="acts">' +
+          '<button class="sbtn go" data-act="live" aria-label="이 영상으로 부르기"><svg class="i"><use href="#i-play"/></svg></button>' +
+        '</div></li>';
+    }).join('');
+    note.textContent = '유튜브 검색 결과입니다. 반주(MR)인지 확인하고 고르세요. TJ·금영 공식 영상은 화면 재생이 막혀(오류 150) 앱에서 틀 수 없습니다.';
+  }
+
+  function playLive(id) {
+    var it = null;
+    for (var i = 0; i < live.items.length; i++) if (live.items[i].id === id) { it = live.items[i]; break; }
+    if (!it && st.queue.length) it = null;
+    if (!it) return;
+    var base = { id: it.id, title: it.t, artist: it.a, sec: it.sec || 0, ch: it.a, m: [], alt: [] };
+    playSong(base);
+    if (it.blocked) toast('TJ·금영 공식 영상은 화면 재생이 막힐 수 있어요 · 안 되면 유튜브에서 열어 주세요', 3200);
+    else toast('유튜브 검색 결과로 무대를 엽니다', 2000);
   }
 
   function updateNowMarkers() {
@@ -1981,6 +2148,10 @@
     });
 
     /* 곡 목록 */
+    $('#liveSongs').addEventListener('click', function (e) {
+      var row = e.target.closest('.song'); if (!row) return;
+      playLive(row.getAttribute('data-id'));
+    });
     $('#songs').addEventListener('click', function (e) {
       var row = e.target.closest('.song'); if (!row) return;
       var id = row.getAttribute('data-id');
