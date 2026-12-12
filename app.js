@@ -262,7 +262,7 @@
   st.baseOffset = (typeof st.baseOffset === 'number' && isFinite(st.baseOffset)) ? clamp(st.baseOffset, -8, 8) : 0;
   st.size = (typeof st.size === 'number' && isFinite(st.size)) ? clamp(st.size, 16, 38) : 22;
   st.vol = (typeof st.vol === 'number' && isFinite(st.vol)) ? clamp(st.vol, 0, 100) : 80;
-  st.rate = (typeof st.rate === 'number' && isFinite(st.rate)) ? nearestRate(st.rate) : 1;
+  st.rate = (typeof st.rate === 'number' && isFinite(st.rate)) ? st.rate : 1;
   if (['dark', 'light'].indexOf(st.theme) < 0) st.theme = 'dark';
   if (['video', 'art'].indexOf(st.bg) < 0) st.bg = 'video';
 
@@ -2190,7 +2190,7 @@
      ========================================================= */
   function init() {
     document.documentElement.style.setProperty('--ly-size', st.size + 'px');
-    rate = st.rate;
+    rate = nearestRate(st.rate);
     setTheme(st.theme);
     setBg(st.bg);
     setVolume(st.vol);
