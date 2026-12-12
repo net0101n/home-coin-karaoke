@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QA · vocal embed check</title>
+<style>
+  body{margin:0;font:12px/1.45 ui-monospace,SFMono-Regular,Menlo,monospace;background:#16161a;color:#e8e8ea}
+  #out{padding:10px 12px;white-space:pre-wrap}
+  #grid{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+  #grid>div{background:#000;width:200px;height:112px}
+</style>
+</head>
+<body>
+<div id="out">init</div>
+<div id="grid"></div>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search);
+  var ids = (p.get('ids') || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+  var out = document.getElementById('out');
+  var grid = document.getElementById('grid');
+  window.__R = {};
+  window.__DONE = false;
+  function render() { out.textContent = ids.length + ' ids · ' + JSON.stringify(window.__R); }
+  window.onYouTubeIframeAPIReady = function () {
+    ids.forEach(function (id, i) {
+      var d = document.createElement('div'); d.id = 'yt' + i;
+      grid.appendChild(d);
+      try {
+        new YT.Player('yt' + i, {
+          videoId: id, width: 200, height: 112,
+          playerVars: { autoplay: 0, controls: 0, rel: 0, playsinline: 1, origin: location.origin, mute: 1, iv_load_policy: 3 },
+          events: {
+            onReady: function (e) {
+              var o = { r: 'ready' };
+              try { o.dur = Math.round(e.target.getDuration() || 0); } catch (x) {}
+              try { var vd = e.target.getVideoData(); o.t = vd && vd.title; o.vid = vd && vd.video_id; } catch (x) {}
+              window.__R[id] = o; render();
+              try { e.target.playVideo(); } catch (x) {}
+            },
+            onError: function (e) { window.__R[id] = { r: 'err', code: e.data }; render(); },
+            onStateChange: function (e) {
+              var cur = window.__R[id];
+              if (!cur) return;
+              if (e.data === 1) { cur.play = 1; render(); }
+              if (e.data === -1 || e.data === 5) { cur.state = e.data; render(); }
+            }
+          }
+        });
+      } catch (err) { window.__R[id] = { r: 'throw' }; render(); }
+    });
+    setTimeout(function () {
+      ids.forEach(function (id) { if (!window.__R[id]) window.__R[id] = { r: 'no-event' }; });
+      render(); window.__DONE = true;
+    }, 13000);
+  };
+  var src = document.createElement('script'); src.src = 'https://www.youtube.com/iframe_api';
+  document.head.appendChild(src);
+})();
+</script>
+</body>
+</html>
