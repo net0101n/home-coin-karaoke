@@ -441,7 +441,7 @@ body.searching .moods,body.searching .ages{display:none}
 }
 
 /* tools */
-.st-tools{position:relative;z-index:3;display:flex;justify-content:center;gap:4px;padding:2px 8px 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.st-tools{position:relative;z-index:3;display:flex;justify-content:safe center;gap:4px;padding:2px 8px 4px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
 .st-tools::-webkit-scrollbar{display:none}
 .tool{
   display:inline-flex;align-items:center;gap:5px;height:44px;padding:0 11px;border-radius:999px;
