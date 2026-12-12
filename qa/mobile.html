@@ -7,23 +7,57 @@
 <title>희철's 노래방 — 모바일 렌더 확인 (임시 QA)</title>
 <style>
   html, body { margin: 0; background: #14120f; color: #eee; font: 13px/1.5 -apple-system, "Malgun Gothic", sans-serif; }
-  .wrap { padding: 14px; display: flex; gap: 18px; align-items: flex-start; }
-  .cap { margin: 0 0 8px; color: #c9c2b6; font-size: 12px; }
-  .phone { width: 390px; height: 844px; border: 0; display: block; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
-  .phone.s { width: 360px; height: 800px; }
-  .col { flex: none; }
+  .bar { display: flex; gap: 6px; padding: 10px; flex-wrap: wrap; align-items: center; }
+  .bar button { padding: 8px 12px; border-radius: 8px; border: 1px solid #4a4640; background: #262320; color: #eee; font: inherit; cursor: pointer; }
+  .bar button:active { background: #3a3531; }
+  .bar span { color: #8f887e; font-size: 11px; }
+  .phone { width: 390px; height: 844px; border: 0; display: block; background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,.5); margin: 0 10px 10px; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="col">
-    <p class="cap">390 × 844</p>
-    <iframe class="phone" id="p390" src="../?qa=390" title="390px"></iframe>
-  </div>
-  <div class="col">
-    <p class="cap">360 × 800</p>
-    <iframe class="phone s" id="p360" src="../?qa=360" title="360px"></iframe>
-  </div>
+<div class="bar">
+  <button id="b-open">무대 열기</button>
+  <button id="b-ad">광고 패널(실제 광고처럼)</button>
+  <button id="b-preview">광고 미리보기</button>
+  <button id="b-collapse">안내 접기</button>
+  <button id="b-close">광고 끝(본곡 시작)</button>
+  <button id="b-360">360 폭으로</button>
+  <button id="b-390">390 폭으로</button>
+  <button id="b-rotate">가로로</button>
+  <span id="log"></span>
 </div>
+<iframe class="phone" id="app" src="../?qa=1" title="희철's 노래방"></iframe>
+<script>
+  const f = document.getElementById('app');
+  const log = document.getElementById('log');
+  function W() { return f.contentWindow; }
+  function D() { return f.contentDocument; }
+  function say(t) { log.textContent = t; }
+  f.addEventListener('load', function () { say('로드 완료'); });
+  document.getElementById('b-open').addEventListener('click', function () {
+    D().getElementById('miniOpen').click(); say('무대 열기');
+  });
+  document.getElementById('b-ad').addEventListener('click', function () {
+    W().__HK.simulateAd('ad-pre'); say('광고 패널 표시');
+  });
+  document.getElementById('b-preview').addEventListener('click', function () {
+    W().__HK.simulateAd('preview'); say('미리보기 표시');
+  });
+  document.getElementById('b-collapse').addEventListener('click', function () {
+    D().getElementById('adClose').click(); say('안내 접기');
+  });
+  document.getElementById('b-close').addEventListener('click', function () {
+    W().__HK.closeAd(); say('광고 끝');
+  });
+  document.getElementById('b-360').addEventListener('click', function () {
+    f.style.width = '360px'; f.style.height = '800px'; say('360×800');
+  });
+  document.getElementById('b-390').addEventListener('click', function () {
+    f.style.width = '390px'; f.style.height = '844px'; say('390×844');
+  });
+  document.getElementById('b-rotate').addEventListener('click', function () {
+    f.style.width = '844px'; f.style.height = '390px'; say('가로 844×390');
+  });
+</script>
 </body>
 </html>
