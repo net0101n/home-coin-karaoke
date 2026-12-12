@@ -1516,6 +1516,11 @@
     s += durScore(item, song);
     if ((item.syncedLyrics || '').trim()) s += 1;
     if (expectsKorean(song)) s += Math.min(3, scriptCount((item.syncedLyrics || '') + (item.plainLyrics || '')).h / 30);
+    /* 가족이 같이 보는 앱이라 원곡·일반 버전을 먼저 고릅니다. */
+    var tn = nfc(item.trackName || '');
+    if (/\bexplicit\b|19\+|성인/i.test(tn)) s -= 8;
+    else if (/\bclean\b/i.test(tn)) s += 1;
+    if (/\blive\b|라이브|\bcd only\b|\binst\.?\b|instrumental/i.test(tn)) s -= 2;
     return s;
   }
   function pickLyric(items, song, trackHints, artistHint) {
