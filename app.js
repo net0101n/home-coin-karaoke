@@ -1084,8 +1084,11 @@
           }, 1400);
         }
       }
+      /* 광고 화면을 열어 둔 채 새 광고가 붙으면 그때 건너뛰기 자리 표시를 다시 띄웁니다. */
+      if ($('#stage').classList.contains('adview') && !adManual) setAdPointer(true);
     } else if (state === 1) {
       hideAdIfEnded();
+      if (adPinned) setAdPointer(false);
     }
   }
   function hideAdIfEnded() {
@@ -1096,6 +1099,88 @@
     if (!st.current) return false;
     return altList(st.current).some(function (id) { return id !== st.current.id; });
   }
+  /* ---------- 광고 넘김 가이드 ----------
+     유튜브는 광고 자동 스킵을 API로 허용하지 않습니다. 그래서 앱은 “대신 넘기는” 대신
+     (1) 지금 몇 초인지에 따라 무엇을 할지 한 줄로 알려 주고, (2) 유튜브 화면을 열면
+     건너뛰기 버튼이 나타나는 자리를 터치를 막지 않는 표시로 가리키고,
+     (3) 가이드 시트에서 같은 동작을 바로 실행하게 합니다. */
+  function adPhaseOf(sec) {
+    if (sec < 5) return 1;
+    if (sec < 15) return 2;
+    if (sec < 30) return 3;
+    return 4;
+  }
+  function adPhaseLabel(sec) {
+    var p = adPhaseOf(sec);
+    if (p === 1) return '5초 대기 · 건너뛰기 준비 중';
+    if (p === 2) return '지금 ‘건너뛰기’를 누를 때';
+    if (p === 3) return '15초 무스킵 · 새로고침 추천';
+    return '연속 광고 · 다른 반주 추천';
+  }
+  function setAdPhase(phase, sec, manual) {
+    var route = $('#adRoute');
+    if (route) {
+      $$('li', route).forEach(function (li) {
+        var p = parseInt(li.getAttribute('data-p'), 10);
+        var on = !manual && (phase >= 3 ? p === 3 : p === phase);
+        li.classList.toggle('on', on);
+        li.classList.toggle('done', !manual && p < phase);
+        if (on) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+    }
+    var hint = $('#adHint');
+    if (!hint) return;
+    if (manual) {
+      hint.textContent = '실제 광고가 붙으면 이 카드가 자동으로 뜨고, 시간에 맞춰 안내가 바뀝니다.';
+      return;
+    }
+    if (phase === 1) hint.textContent = '유튜브는 보통 5초 뒤 오른쪽 아래에 ‘건너뛰기’를 보여줘요. 약 ' + Math.max(1, 5 - sec) + '초만 기다려 주세요.';
+    else if (phase === 2) hint.textContent = '지금이에요 — 유튜브 화면 오른쪽 아래 ‘건너뛰기’를 누르세요.';
+    else if (phase === 3) hint.textContent = '건너뛰기가 없는 15초 광고예요. ‘새로고침’으로 한 번 다시 시도하거나 ‘다른 반주로’ 바꾸세요.';
+    else hint.textContent = '연속 광고일 수 있어요. ‘다른 반주로’가 가장 빨라요 — 새로고침은 광고를 다시 부를 수 있어요.';
+  }
+  function guideStatusText() {
+    if (!st.current) return '먼저 곡을 골라 주세요.';
+    if (adVisible && !adManual) {
+      var sec = Math.floor((performance.now() - adShownAt) / 1000);
+      return '지금 광고 ' + fmt(sec) + ' · ' + adPhaseLabel(sec);
+    }
+    return '지금은 재생 중인 광고가 없어요. 광고가 붙으면 무대에 안내가 자동으로 뜹니다.';
+  }
+  function updateGuideStatus() {
+    var box = $('#gStatus');
+    if (!box || !$('#sheetAdGuide').classList.contains('on')) return;
+    box.textContent = guideStatusText();
+    box.classList.toggle('live', !!(adVisible && !adManual));
+  }
+  function openAdGuide() {
+    var alt = hasAltNow();
+    $('#gAlt').hidden = !alt;
+    $('#gStatus').textContent = guideStatusText();
+    $('#gStatus').classList.toggle('live', !!(adVisible && !adManual));
+    openModal($('#sheetAdGuide'));
+  }
+  function placeAdPointer() {
+    var el = $('#adPointer');
+    if (!el || el.hidden) return;
+    var vw = window.innerWidth || document.documentElement.clientWidth || 390;
+    var vh = window.innerHeight || document.documentElement.clientHeight || 844;
+    /* 유튜브 플레이어는 16:9로 화면 가운데에 들어가고, 건너뛰기는 그 오른쪽 아래에 그려집니다. */
+    var videoW = Math.min(vw, vh * 16 / 9);
+    var videoH = videoW * 9 / 16;
+    var right = Math.max(8, Math.round((vw - videoW) / 2 + 10));
+    var bottom = Math.max(8, Math.round((vh - videoH) / 2 + 10));
+    el.style.right = right + 'px';
+    el.style.bottom = bottom + 'px';
+  }
+  function setAdPointer(on) {
+    var el = $('#adPointer');
+    if (!el) return;
+    var show = !!on && adVisible && !adManual;
+    el.hidden = !show;
+    if (show) placeAdPointer();
+  }
+
   function showAd(on, hasAlt, manual) {
     adVisible = !!on;
     adManual = !!manual && !!on;
@@ -1103,7 +1188,6 @@
     if (on) { adShownAt = performance.now(); adElapsed = 0; }
     $('#stAd').hidden = !on;
     $('#adAlt').hidden = !hasAlt;
-    $('#adStepAlt').hidden = !hasAlt;
     if (on) {
       $('#adTime').hidden = !!manual;
       $('#adTime').textContent = '0:00';
@@ -1111,31 +1195,36 @@
       if ($('#adAlt')) $('#adAlt').classList.remove('hot');
       $('#adTitle').textContent = manual ? '광고가 나오면 이렇게 넘기세요' : '광고가 재생되고 있어요';
       $('#adWarn').textContent = manual
-        ? '지금은 광고가 재생 중이 아닙니다. 실제 광고가 붙으면 이 안내가 자동으로 뜨고, 8초·20초에 문구가 바뀝니다.'
-        : '15초 광고는 유튜브 화면에서만 끝낼 수 있어요. 건너뛰기가 없으면 다른 반주가 더 빠릅니다.';
+        ? '지금은 광고가 재생 중이 아닙니다. 실제 광고가 붙으면 이 안내가 자동으로 뜹니다.'
+        : '유튜브는 앱이 광고를 대신 넘기는 것을 허용하지 않아요.';
+      setAdPhase(manual ? 0 : 1, 0, !!manual);
       if (st.current) {
         var aq = ((st.current.title || st.current.t || '') + ' ' + (st.current.artist || st.current.a || '') + ' MR').trim();
         $('#adOut').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(aq);
       }
+      updateGuideStatus();
       if (manual) adManualTimer = setTimeout(function () { if (adManual) showAd(false); }, 12000);
     }
-    if (!on) { adPinned = false; toggleAdView(false); }
+    if (!on) { adPinned = false; setAdPointer(false); toggleAdView(false); }
   }
   function adTick() {
-    if (!adVisible || adManual || adPinned) return;
+    if (!adVisible) return;
     var sec = Math.floor((performance.now() - adShownAt) / 1000);
     if (sec === adElapsed) return;
     adElapsed = sec;
+    /* 광고 화면(고정 안내)·미리보기에서는 시각 안내만 갱신합니다. */
+    if (adPinned || adManual) { updateGuideStatus(); return; }
     $('#adTime').textContent = fmt(sec);
     var panel = $('#stAd');
     if (panel) panel.classList.toggle('long', sec >= 20);
     if (sec >= 20) {
       $('#adTitle').textContent = '긴 광고가 이어지고 있어요 (' + fmt(sec) + ')';
-      $('#adWarn').textContent = '스킵이 없는 광고입니다. ‘다른 반주로’ 또는 ‘유튜브에서 다른 반주’로 넘어가는 편이 빨라요.';
       if ($('#adAlt')) $('#adAlt').classList.add('hot');
-    } else if (sec >= 8) {
-      $('#adWarn').textContent = '건너뛰기 버튼이 아직 안 보이면 조금만 기다려 주세요 · 15초 광고는 끝까지 봐야 해요.';
+    } else {
+      $('#adTitle').textContent = '광고가 재생되고 있어요';
     }
+    setAdPhase(adPhaseOf(sec), sec, false);
+    updateGuideStatus();
   }
 
   function toggleAdView(on) {
@@ -1149,6 +1238,7 @@
     $('#adView').textContent = next ? '무대로 돌아가기' : '유튜브 화면 열기';
     if (next) {
       /* 광고 화면에서는 안내를 고정해 두고, 유튜브가 그리는 건너뛰기만 누르면 되게 합니다. */
+      var fromPreview = adManual;
       if (!adVisible) showAd(true, hasAltNow());
       adPinned = true;
       adManual = false;
@@ -1156,19 +1246,21 @@
       adVisible = true;
       if ($('#volPop')) $('#volPop').hidden = true;
       $('#adTime').hidden = true;
-      $('#adTitle').textContent = '유튜브 화면에서 재생 중';
-      $('#adWarn').textContent = '유튜브가 그리는 ‘건너뛰기’를 누르면 가장 빨라요. 버튼이 없으면 아래 다른 반주가 낫습니다.';
-      toast('유튜브 화면에서 재생 중이에요 · 오른쪽 아래 ‘건너뛰기’를 누르세요', 3600);
+      $('#adTitle').textContent = fromPreview ? '유튜브 화면 미리보기' : '유튜브 화면에서 재생 중';
+      $('#adHint').textContent = fromPreview
+        ? '지금은 광고가 없어요. 실제 광고가 붙으면 오른쪽 아래 이 자리에 ‘건너뛰기’가 나타납니다.'
+        : '오른쪽 아래 표시된 자리에 ‘건너뛰기’가 나타나면 바로 누르세요. 끝까지 없으면 ‘새로고침’.';
+      $('#adWarn').textContent = '표시는 ‘건너뛰기’가 나타나는 자리예요. 표시는 터치를 막지 않아 그대로 눌립니다.';
+      setAdPointer(!fromPreview);
+      updateGuideStatus();
+      toast(fromPreview
+        ? '광고가 붙으면 이 화면 오른쪽 아래에 ‘건너뛰기’가 나타나요'
+        : '유튜브 화면에서 재생 중이에요 · 오른쪽 아래 ‘건너뛰기’를 누르세요', 3600);
     } else if (adPinned) {
       adPinned = false;
+      setAdPointer(false);
       showAd(false);
     }
-  }
-
-  function skipAd() {
-    if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
-    if (hasAltNow() && !adSwitchTried) { switchAlt('ad'); return; }
-    refreshPlayer(true);
   }
 
   function switchAlt(reason) {
@@ -1458,7 +1550,7 @@
     setTimeout(function () { if (lyr.els[lyr.lastIdx]) scrollToLine(lyr.els[lyr.lastIdx]); }, 120);
   }
   function closeStage() {
-    [$('#sheetInfo'), $('#sheetQueue'), $('#sheetLyrics')].forEach(function (el) {
+    [$('#sheetInfo'), $('#sheetQueue'), $('#sheetLyrics'), $('#sheetAdGuide'), $('#sheetVocal')].forEach(function (el) {
       if (el && el.classList.contains('on')) closeModal(el);
     });
     $('#stage').classList.add('hidden');
@@ -1884,10 +1976,33 @@
     }, { passive: true });
     $('#tAd').addEventListener('click', function () {
       if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
-      if (adVisible) { skipAd(); return; }
+      openAdGuide();
+      vibrate(4);
+    });
+    $('#adGuide').addEventListener('click', function () { openAdGuide(); vibrate(4); });
+    $('#gView').addEventListener('click', function () {
+      closeModal($('#sheetAdGuide'));
+      if ($('#stage').classList.contains('adview')) { toast('오른쪽 아래 ‘건너뛰기’를 누르세요', 2600); return; }
+      toggleAdView(true);
+      vibrate(4);
+    });
+    $('#gSkip').addEventListener('click', function () {
+      closeModal($('#sheetAdGuide'));
+      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
+      refreshPlayer(true);
+    });
+    $('#gAlt').addEventListener('click', function () {
+      closeModal($('#sheetAdGuide'));
+      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
+      switchAlt('guide');
+    });
+    $('#gPreview').addEventListener('click', function () {
+      closeModal($('#sheetAdGuide'));
+      if (!st.current) { toast('먼저 곡을 골라 주세요'); return; }
       showAd(true, hasAltNow(), true);
       toast('광고가 감지되면 이 안내에서 바로 넘길 수 있어요', 2600);
     });
+    $('#gClose').addEventListener('click', function () { closeModal($('#sheetAdGuide')); });
     $('#adSkip').addEventListener('click', function () { refreshPlayer(true); });
     $('#adAlt').addEventListener('click', function () { switchAlt('ad'); });
     $('#adView').addEventListener('click', function () { toggleAdView(); vibrate(4); });
@@ -2111,7 +2226,11 @@
       vibrate(8);
     });
 
-    window.addEventListener('resize', function () { if (lyr.els[lyr.lastIdx]) scrollToLine(lyr.els[lyr.lastIdx]); });
+    window.addEventListener('resize', function () {
+      if (lyr.els[lyr.lastIdx]) scrollToLine(lyr.els[lyr.lastIdx]);
+      placeAdPointer();
+    });
+    window.addEventListener('orientationchange', function () { setTimeout(placeAdPointer, 260); });
   }
 
   function syncInfo() {

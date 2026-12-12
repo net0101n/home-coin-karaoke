@@ -411,12 +411,20 @@ body.searching .moods,body.searching .ages{display:none}
 .adhead b{flex:1;min-width:0;font-size:12.5px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .adhead .adclock{font-size:11px;color:rgba(255,255,255,.62);font-variant-numeric:tabular-nums}
 .st-ad #adClose{flex:none;position:relative;width:30px;height:30px;border-radius:999px;display:grid;place-items:center;color:rgba(255,255,255,.62);background:rgba(255,255,255,.08)}
-.adsteps{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
-.adsteps li{display:flex;gap:7px;align-items:flex-start;font-size:11px;line-height:1.45;color:rgba(255,255,255,.66);word-break:keep-all}
-.adsteps li i{flex:none;width:15px;height:15px;margin-top:1px;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;font-size:9px;font-style:normal;font-weight:700;display:grid;place-items:center}
-.adsteps b{color:#fff;font-weight:700}
+/* 광고 넘김 단계 띠 — 지금 어느 단계인지 한눈에 */
+.adroute{list-style:none;margin:8px 0 0;padding:0;display:flex;gap:4px;align-items:center}
+.adroute li{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:4px;height:24px;padding:0 5px;border-radius:7px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:9.5px;font-weight:650;color:rgba(255,255,255,.44);white-space:nowrap;overflow:hidden;transition:.2s}
+.adroute li span{overflow:hidden;text-overflow:ellipsis}
+.adroute li i{flex:none;width:13px;height:13px;border-radius:50%;background:rgba(255,255,255,.14);color:rgba(255,255,255,.7);font-size:8.5px;font-style:normal;font-weight:800;display:grid;place-items:center}
+.adroute li.done{color:rgba(255,255,255,.58)}
+.adroute li.done i{background:rgba(125,237,198,.3);color:#DFFBF0}
+.adroute li.on{background:rgba(125,237,198,.16);border-color:rgba(125,237,198,.42);color:#C8FCEB;box-shadow:0 0 0 1px rgba(125,237,198,.12) inset}
+.adroute li.on i{background:#8DF0CE;color:#07241C}
+.adhint{margin:7px 0 0;font-size:11.5px;line-height:1.55;color:rgba(255,255,255,.88);font-weight:600;letter-spacing:-.01em;word-break:keep-all;min-height:36px}
 .st-ad .acts{display:flex;gap:6px;margin-top:9px;flex-wrap:wrap;align-items:center}
 .st-ad .acts button,.st-ad .acts a{flex:none;height:44px;padding:0 14px;border-radius:999px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.12);color:#fff;display:inline-flex;align-items:center;text-decoration:none}
+.st-ad .acts button{display:inline-flex;align-items:center;gap:5px}
+.st-ad .acts button .i{width:12px;height:12px;position:relative;top:.5px}
 .st-ad .acts.sub{margin-top:6px}
 .st-ad .acts.sub button,.st-ad .acts.sub a{height:44px;font-size:11px}
 .st-ad.long{border-color:rgba(226,59,54,.55)}
@@ -425,6 +433,7 @@ body.searching .moods,body.searching .ages{display:none}
 .st-ad #adView{background:#fff;color:#141416}
 .st-ad #adAlt{background:#8DF0CE;color:#0B2B22}
 .st-ad #adSkip{background:rgba(255,255,255,.09);color:rgba(255,255,255,.85)}
+.st-ad #adGuide{background:rgba(125,237,198,.14);color:#C8FCEB;border:1px solid rgba(125,237,198,.3)}
 .st-ad #adOut{background:none;color:rgba(255,255,255,.55);text-decoration:underline;text-underline-offset:2px;padding:0 6px}
 .adwarn{margin-top:8px;font-size:10px;line-height:1.5;color:rgba(255,255,255,.4);word-break:keep-all}
 
@@ -434,7 +443,16 @@ body.searching .moods,body.searching .ages{display:none}
 .stage.adview .bg-img,.stage.adview .bg-scrim{opacity:0;pointer-events:none}
 .stage.adview .st-top,.stage.adview .st-prog,.stage.adview .st-lyrics,.stage.adview .st-tools,.stage.adview .st-controls,.stage.adview .volpop,.stage.adview .follow-pill{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
 .stage.adview .st-ad{z-index:9;background:rgba(18,18,22,.94);position:fixed;top:calc(8px + var(--safe-t));left:50%;transform:translateX(-50%);width:min(520px,calc(100% - 16px));margin:0}
-.stage.adview .st-ad .adsteps{display:none}
+.stage.adview .st-ad .adroute{display:none}
+.stage.adview .st-ad .adhint{margin-top:9px;min-height:0;font-size:11px}
+
+/* 광고 화면 — 유튜브가 그리는 '건너뛰기' 자리를 가리키는 표시 (터치를 막지 않음) */
+.ad-pointer{position:fixed;z-index:10;display:flex;flex-direction:column;align-items:flex-end;gap:6px;pointer-events:none!important;touch-action:auto}
+.ad-pointer[hidden]{display:none}
+.ap-ring{position:relative;width:104px;height:44px;border-radius:999px;border:2px dashed rgba(125,237,198,.92);background:rgba(125,237,198,.05);box-shadow:0 0 0 6px rgba(125,237,198,.1),0 0 22px rgba(125,237,198,.32);animation:apPulse 1.7s ease-in-out infinite}
+.ap-lbl{display:inline-flex;flex-direction:column;align-items:flex-end;gap:1px;padding:6px 10px;border-radius:10px;background:rgba(10,10,12,.8);border:1px solid rgba(125,237,198,.34);color:#E7FCF5;font-size:11px;font-weight:750;letter-spacing:-.01em;white-space:nowrap;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 10px 24px -16px rgba(0,0,0,.9)}
+.ap-lbl small{font-size:9.5px;font-weight:600;color:rgba(231,252,245,.6);letter-spacing:-.01em}
+@keyframes apPulse{0%,100%{box-shadow:0 0 0 6px rgba(125,237,198,.09),0 0 18px rgba(125,237,198,.22)}50%{box-shadow:0 0 0 9px rgba(125,237,198,.15),0 0 26px rgba(125,237,198,.42)}}
 .stage.adview .st-ad .adwarn{margin-top:8px;font-size:10.5px;color:rgba(255,255,255,.62)}
 @media (orientation:portrait){
   .stage.adview .st-ad{top:auto;bottom:calc(10px + var(--safe-b))}
@@ -555,6 +573,31 @@ body.searching .moods,body.searching .ages{display:none}
 .sheet .tjbox b{font-size:12.5px;color:var(--accent-ink)}
 .sheet .tjbox p{margin:5px 0 8px;font-size:11.5px;color:var(--ink-3)}
 .sheet .tjbox a{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 14px;border-radius:999px;background:var(--accent);color:#fff;font-size:11.5px;font-weight:650;text-decoration:none}
+
+/* 광고 넘김 가이드 시트 */
+.adg .gsub{margin-top:2px;font-size:11.5px;line-height:1.7;color:var(--ink-3);word-break:keep-all}
+.gstatus{margin-top:11px;display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-radius:11px;background:var(--paper-2);border:1px solid var(--line);font-size:11.5px;font-weight:600;line-height:1.55;color:var(--ink-2);word-break:keep-all}
+.gstatus::before{content:"";flex:none;width:7px;height:7px;margin-top:5px;border-radius:50%;background:var(--ink-4)}
+.gstatus.live{background:rgba(14,124,102,.075);border-color:rgba(14,124,102,.22);color:#0A5D4C}
+.gstatus.live::before{background:#0E7C66;box-shadow:0 0 0 4px rgba(14,124,102,.14)}
+.gmock{display:flex;align-items:center;gap:12px;margin-top:13px}
+.gm-stage{position:relative;flex:none;width:186px;aspect-ratio:16/9;border-radius:11px;background:#0B0B0E;border:1px solid rgba(22,22,25,.18);overflow:hidden}
+.gm-ad{position:absolute;left:7px;top:7px;font-size:7.5px;font-weight:800;letter-spacing:.08em;color:#fff;background:#E23B36;border-radius:4px;padding:2px 4px}
+.gm-skip{position:absolute;right:7px;bottom:6px;display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:5px;background:rgba(255,255,255,.94);color:#111;font-size:8.5px;font-weight:800;letter-spacing:-.02em}
+.gm-skip::before{content:"";position:absolute;inset:-5px;border-radius:9px;border:2px dashed #7DEDC6}
+.gm-cap{flex:1;min-width:0;font-size:11px;line-height:1.6;color:var(--ink-3);word-break:keep-all}
+.gm-cap b{color:var(--ink-2);font-weight:700}
+.gsteps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:11px}
+.gsteps li{display:flex;gap:10px;align-items:flex-start}
+.gsteps .n{flex:none;width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;font-weight:750;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.gsteps .gbody{min-width:0}
+.gsteps b{display:block;font-size:12.5px;font-weight:700;line-height:1.45;color:var(--ink);letter-spacing:-.02em;word-break:keep-all}
+.gsteps p{margin:4px 0 8px;font-size:11.5px;line-height:1.65;color:var(--ink-3);word-break:keep-all}
+.gsteps .btn{max-width:100%}
+.gnote{margin-top:15px;padding:11px 13px;border-radius:12px;background:var(--paper-2);border:1px solid var(--line)}
+.gnote b{display:block;font-size:11.5px;color:var(--ink)}
+.gnote p{margin:4px 0 0;font-size:11px;line-height:1.65;color:var(--ink-3);word-break:keep-all}
+.adg .row2{margin-top:14px}
 
 /* 따라부르기 시트 */
 .sheet .vsong{margin-top:14px;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--paper-2)}
