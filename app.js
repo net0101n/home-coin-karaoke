@@ -40,13 +40,13 @@
     { id: 'qZGbzi1Lcys', t: 'Ditto', a: 'NewJeans', g: '10s', sec: 186, v: 'sBvD1OhIIsw', ch: 'oncezen mixes', m: ['party', 'female'] },
     { id: 'keCpWykkVbg', t: 'Hype Boy', a: 'NewJeans', g: '10s', sec: 175, v: 'jM-K-h9gUdM', ch: 'cherrys cool karaoke', m: ['party', 'female'] },
     { id: 'T_8coSTD1jA', t: 'LOVE DIVE', a: 'IVE', g: '10s', sec: 180, v: 'Y8JFxS1HlDo', ch: 'Made Instrumental', m: ['party', 'female'] },
-    { id: 'DLaE5SEqKjU', t: 'Drama', a: 'aespa', g: '10s', sec: 220, v: 'D8VEhcPeSlc', ch: 'KPOP INSTRUMENTALS', m: ['party'] },
-    { id: 'cOCSg7hkU20', t: 'Seven', a: '정국', g: '10s', sec: 185, v: 'Vs64cZbeY88', ch: 'Sing Along!', m: ['party'] },
+    { id: 'DLaE5SEqKjU', t: 'Drama', a: 'aespa', g: '10s', sec: 220, v: 'D8VEhcPeSlc', ch: 'KPOP INSTRUMENTALS', m: ['party'] , alt: ['kPGdOPgh3CU'] },
+    { id: 'cOCSg7hkU20', t: 'Seven', a: '정국', g: '10s', sec: 185, v: 'Vs64cZbeY88', ch: 'Sing Along!', m: ['party'] , alt: ['hq4GUxVeh7M', 'znDERtRcq9M'] },
     { id: '0rUO0pxJKdw', t: 'Dynamite', a: '방탄소년단', g: '10s', sec: 199, v: 'BflFNMl_UWY', ch: 'BANGTANTV', m: ['party'] },
     { id: 'go4Wrb3mZBQ', t: 'How You Like That', a: 'BLACKPINK', g: '10s', sec: 192, v: 'ioNng23DkIM', ch: 'Mi Balmz Karaoke Track', m: ['party', 'female'] },
     { id: 'yjNXb6ri-Pw', t: '첫 만남은 계획대로 되지 않아', a: 'TWS', g: '10s', sec: 153, v: 'QxHIwPmjfjE', ch: 'ONECOER', m: ['party'] },
     { id: 'LW5fQzGiUKw', t: '에피소드', a: '이무진', g: '10s', sec: 205, v: 'MjXeOAouF3w', ch: 'Dani Remedy', m: ['ballad'] },
-    { id: 'cGIqKQj6KIs', t: '사랑인가 봐', a: '멜로망스', g: '10s', sec: 189, v: 'McidaTgrQB0', ch: '은성 반주기', m: ['ballad', 'love'] },
+    { id: 'cGIqKQj6KIs', t: '사랑인가 봐', a: '멜로망스', g: '10s', sec: 189, v: 'McidaTgrQB0', ch: '은성 반주기', m: ['ballad', 'love'] , alt: ['F4eMecJ9Y_U'] },
     { id: 'VcllvzT5TJg', t: 'Attention', a: 'NewJeans', g: '10s', sec: 181, v: 'x8RIixqumUc', ch: 'oncezen mixes', m: ['party', 'female'], alt: ['OEDyl6EL4S8'] },
 
     /* 20대 */
@@ -57,9 +57,9 @@
     { id: '3i9Va1OPChM', t: '주저하는 연인들을 위해', a: '잔나비', g: '20s', sec: 265, v: '_C1aQZNUoaY', ch: '진짜 반주 올려요', m: ['ballad', 'female'], alt: ['eo9lV1mb7CU'] },
     { id: 'jtspgzwwlI0', t: '사건의 지평선', a: '윤하', g: '20s', sec: 301, v: 'Q4c1dwxW0rs', ch: '진짜 반주 올려요', m: ['ballad', 'female'], alt: ['buXuKj0qmtM'] },
     { id: 'Q1PMjjeYnlg', t: '선물', a: '멜로망스', g: '20s', sec: 261, v: 'qYYJqWsBb1U', ch: '진짜 반주 올려요', m: ['love', 'ballad'], alt: ['2Y7EbvijtcE'] },
-    { id: 'FebQCsS0I44', t: '양화대교', a: '자이언티', g: '20s', sec: 243, v: 'uLUvHUzd4UA', ch: '라라노래방', m: ['ballad'] },
+    { id: 'FebQCsS0I44', t: '양화대교', a: '자이언티', g: '20s', sec: 243, v: 'uLUvHUzd4UA', ch: '라라노래방', m: ['ballad'] , alt: ['_5lD6MflAA8', 'eLU5cXRoxFk'] },
     { id: 'v_9jE9dbbBk', t: '취중고백', a: '김민석', g: '20s', sec: 229, v: 'zFl56wl3uuw', ch: '진짜 반주 올려요', m: ['love', 'ballad'], alt: ['5C4r7SDw0Jg'] },
-    { id: 'f1HYdZfImOU', t: 'Love Lee', a: 'AKMU', g: '20s', sec: 180, v: '4aMwrx0JizM', ch: 'Lirisoo', m: ['party', 'female'] },
+    { id: 'f1HYdZfImOU', t: 'Love Lee', a: 'AKMU', g: '20s', sec: 180, v: '4aMwrx0JizM', ch: 'Lirisoo', m: ['party', 'female'] , alt: ['kn__WXShHk8'] },
     { id: 'OtSaoSOhdxI', t: '한숨', a: '이하이', g: '20s', sec: 295, v: '5iSlfF8TQ9k', ch: '어깨너머 통기타', m: ['ballad', 'female'], alt: ['eiPqgzfvF4I'] },
     { id: 'nbfcMUasAw0', t: '비도 오고 그래서', a: '헤이즈', g: '20s', sec: 221, v: 'afxLaQiLu-o', ch: '싱잇 Singit', m: ['ballad', 'love', 'female'], alt: ['6BVWj-LfAks'] },
     { id: 'qLF_80fx7Kw', t: 'Square (2017)', a: '백예린', g: '20s', sec: 263, v: '4iFP_wd6QU8', ch: '어송포유', m: ['female', 'ballad'], alt: ['LjwxsxPyeGw'] },
@@ -72,65 +72,77 @@
     { id: 'izdJuupft_0', t: '팔레트', a: '아이유', g: '20s', sec: 220, v: 'd9IxdwEFk1c', ch: 'Yonji Vinsumōku', m: ['female'] },
 
     /* 20대 — 2026-12-12 레드팀 2라운드 추가 (전부 IFrame 재생 실측) */
-    { id: 'Q-Wz1K3CIbI', t: '그건 아마 우리의 잘못은 아닐 거야', a: '백예린', g: '20s', sec: 234, v: 'IRNBtocmQ58', ch: 'PROJECT8 TOWN', m: ['female', 'ballad'] },
-    { id: 'TwLEUWNyQKs', t: '폰서트', a: '10cm', g: '20s', sec: 198, v: 'qJQA2ZIFKig', ch: '10CM - Topic', m: ['love', 'female'] },
-    { id: '3xnrYX5jSew', t: '에잇', a: '아이유', g: '20s', sec: 169, v: 'U_fNmN1769k', ch: 'KPOP Special Archive', m: ['female', 'love'] },
+    { id: 'Q-Wz1K3CIbI', t: '그건 아마 우리의 잘못은 아닐 거야', a: '백예린', g: '20s', sec: 234, v: 'IRNBtocmQ58', ch: 'PROJECT8 TOWN', m: ['female', 'ballad'] , alt: ['kavOd85PdXM', 'Z5zknBpabSE'] },
+    { id: 'TwLEUWNyQKs', t: '폰서트', a: '10cm', g: '20s', sec: 198, v: 'qJQA2ZIFKig', ch: '10CM - Topic', m: ['love', 'female'] , alt: ['RJateih0PDA', '7TTn8tPDtk4'] },
+    { id: '3xnrYX5jSew', t: '에잇', a: '아이유', g: '20s', sec: 169, v: 'U_fNmN1769k', ch: 'KPOP Special Archive', m: ['female', 'love'] , alt: ['7FvPgsAXmG0', 'tli5kH7p_S8'] },
     { id: 'chTsYw7ypHk', t: '헤어지자 말해요', a: '박재정', g: '20s', sec: 244, v: 'SrQzxD8UFdM', ch: 'romanticfactory', m: ['ballad', 'love'] },
     { id: 'AVf3Mpx2J9I', t: '한 페이지가 될 수 있게', a: 'DAY6', g: '20s', sec: 206, v: 'vnS_jn2uibs', ch: '진짜 반주 올려요', m: ['party', 'love'], alt: ['sz2fTTeaWys'] },
     { id: 'JinY9oMPLxA', t: 'INVU', a: '태연', g: '20s', sec: 209, v: 'AbZH7XWDW_k', ch: 'lonitx', m: ['female', 'party'], alt: ['xAUMIAi5KMg'] },
-    { id: 'Jag8hdMcKks', t: '오래된 노래', a: '스탠딩에그', g: '20s', sec: 273, v: 'LMyH5WT7JEM', ch: '진짜 반주 올려요', m: ['love', 'ballad'] },
+    { id: 'Jag8hdMcKks', t: '오래된 노래', a: '스탠딩에그', g: '20s', sec: 273, v: 'LMyH5WT7JEM', ch: '진짜 반주 올려요', m: ['love', 'ballad'] , alt: ['sXCK7r9N5Ec'] },
     { id: '_5q6kGmKJJ0', t: 'Beautiful', a: 'Crush', g: '20s', sec: 228, v: 'W0cs6ciCt_k', ch: 'Crush - Topic', m: ['love', 'female'], alt: ['HNEcD3xbizY'] },
-    { id: '77z9fwnpRMo', t: '신호등', a: '이무진', g: '20s', sec: 238, v: 'SK6Sm2Ki9tI', ch: 'BlankMusik', m: ['ballad'] },
+    { id: '77z9fwnpRMo', t: '신호등', a: '이무진', g: '20s', sec: 238, v: 'SK6Sm2Ki9tI', ch: 'BlankMusik', m: ['ballad'] , alt: ['2T9LgwK57u0', 'aRnJySvGpQA'] },
 
     /* 30대 */
     { id: 'Eg-HVY6pQBk', t: '벚꽃 엔딩', a: '버스커버스커', g: '30s', sec: 257, v: '4lce8M3i48U', ch: '어깨너머 통기타', m: ['memory', 'party'], alt: ['uoEMFBTZXFA'] },
     { id: 'Fbr4W5GE_qM', t: '너에게 난, 나에게 넌', a: '자전거 탄 풍경', g: '30s', sec: 231, v: 'SZkkZLSCv44', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'gt-HD0avICQ', t: '기억의 습작', a: '전람회', g: '30s', sec: 333, v: 'wwhG7pDvADI', ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
-    { id: 'qhaY-LMjRHY', t: '좋은 사람', a: '토이', g: '30s', sec: 272, v: 'b93M_P66zw4', ch: '은성 반주기', m: ['love', 'ballad'] },
-    { id: 'OYRXEu03osA', t: '나는 나비', a: 'YB', g: '30s', sec: 215, v: '03tKh-FhkfY', ch: 'RockCrabSinabro', m: ['party'] },
-    { id: '49D_hVpQh8w', t: '거리에서', a: '성시경', g: '30s', sec: 279, v: '8WYz-UEcLks', ch: '시현이', m: ['ballad', 'love'] },
-    { id: 'm9hAqpMAIdM', t: '여행을 떠나요', a: '조용필', g: '30s', sec: 209, v: 'jlYy6pB8ixc', ch: '은성 반주기', m: ['memory', 'party'] },
+    { id: 'gt-HD0avICQ', t: '기억의 습작', a: '전람회', g: '30s', sec: 333, v: 'wwhG7pDvADI', ch: '어깨너머 통기타', m: ['memory', 'ballad'] , alt: ['-mkLvfoIt7M'] },
+    { id: 'qhaY-LMjRHY', t: '좋은 사람', a: '토이', g: '30s', sec: 272, v: 'b93M_P66zw4', ch: '은성 반주기', m: ['love', 'ballad'] , alt: ['ZhjSC6yQiyI', 'llxqJV6tfX0'] },
+    { id: 'OYRXEu03osA', t: '나는 나비', a: 'YB', g: '30s', sec: 215, v: '03tKh-FhkfY', ch: 'RockCrabSinabro', m: ['party'] , alt: ['rHWx4qMKWGw', 'hSuOV9GkfxU'] },
+    { id: '49D_hVpQh8w', t: '거리에서', a: '성시경', g: '30s', sec: 279, v: '8WYz-UEcLks', ch: '시현이', m: ['ballad', 'love'] , alt: ['QyVqpVhS3Es', '0AfxOWOkvzQ'] },
+    { id: 'm9hAqpMAIdM', t: '여행을 떠나요', a: '조용필', g: '30s', sec: 209, v: 'jlYy6pB8ixc', ch: '은성 반주기', m: ['memory', 'party'] , alt: ['xg376UrsAX4'] },
     { id: 'CazxTstnZ9k', t: '사랑했나봐', a: '윤도현', g: '30s', sec: 242, v: 'unu7P7BTy18', ch: '어깨너머 통기타', m: ['ballad', 'love'], alt: ['ILWImsB6SeE'] },
-    { id: '9PUB6WqZugY', t: '비와 당신', a: '박중훈', g: '30s', sec: 228, v: 'XWaLGYjOSP4', ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
+    { id: '9PUB6WqZugY', t: '비와 당신', a: '박중훈', g: '30s', sec: 228, v: 'XWaLGYjOSP4', ch: '어깨너머 통기타', m: ['memory', 'ballad'] , alt: ['ek81DNDWDpg', 'K_Pz5CIe98Q'] },
     { id: 'pm7KUBTAuGo', t: '날씨의 요정', a: '신인류', g: '30s', sec: 227, v: 'pdb0iAoSmfg', ch: '이 바보야', m: ['ballad'] },
-    { id: 'ImpdSYQpshM', t: '두사람', a: '성시경', g: '30s', sec: 258, v: 'GtYO-9I4dUQ', ch: 'MR', m: ['love', 'ballad'] },
+    { id: 'ImpdSYQpshM', t: '두사람', a: '성시경', g: '30s', sec: 258, v: 'GtYO-9I4dUQ', ch: 'MR', m: ['love', 'ballad'] , alt: ['eWMBkHWqq78', 'KPyxfhcGhbI'] },
     { id: 'XncGHCau54U', t: '희재', a: '성시경', g: '30s', sec: 281, v: 'aWXy974QLCk', ch: 'Release - Topic', m: ['ballad', 'love'], alt: ['N2vufhC9uak'] },
-    { id: 'uwcG5Y7R3WA', t: '소녀', a: '오혁', g: '30s', sec: 227, v: 'rZRLwkf1c4Q', ch: '진짜 반주 올려요', m: ['memory', 'ballad'] },
+    { id: 'uwcG5Y7R3WA', t: '소녀', a: '오혁', g: '30s', sec: 227, v: 'rZRLwkf1c4Q', ch: '진짜 반주 올려요', m: ['memory', 'ballad'] , alt: ['XurKv_9JETg', 'rvaQlnTQuZg'] },
     { id: '_BegycZzBaA', t: '좋니', a: '윤종신', g: '30s', sec: 329, v: 'b1kQvZhQ6_M', ch: '진짜 반주 올려요', m: ['ballad', 'love'], alt: ['HlfpRGI_x3k'] },
     { id: 'nV2tkWs2G9A', t: '왜 그래', a: '김현철', g: '30s', sec: 272, v: 'n-r3KorZEhs', ch: 'Kim Hyun Chul - Topic', m: ['memory', 'party'], alt: ['zyn3zs2ljjU'] },
 
     /* 40대 */
     { id: '7DtGGZP96RE', t: '서른 즈음에', a: '김광석', g: '40s', sec: 284, v: 'L7lED8RtdAI', ch: 'RockCrabSinabro', m: ['memory', 'ballad'], alt: ['LqZLO-X23Qg'] },
-    { id: 'jlosNKIupHs', t: '사랑했지만', a: '김광석', g: '40s', sec: 279, v: 'ZZEv8ZB6G_s', ch: '어깨너머 통기타', m: ['ballad', 'memory'] },
-    { id: 'o23VIAZK5a8', t: '광화문 연가', a: '이문세', g: '40s', sec: 226, v: 'eL5kww1v2R0', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'hX6mbx91hMQ', t: '붉은 노을', a: '이문세', g: '40s', sec: 221, v: 'YPxFfc84GDE', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'wwvM_Z6iiPw', t: '그대와 영원히', a: '이문세', g: '40s', sec: 264, v: 'bYk-p89kV58', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'tV-oouSsO8k', t: '내 사랑 내 곁에', a: '김현식', g: '40s', sec: 273, v: '7uj3nZ730_s', ch: 'B.B Factory', m: ['memory'] },
-    { id: '4F76G_01sfg', t: '천일동안', a: '이승환', g: '40s', sec: 308, v: 'mMVdPKvokVc', ch: '어깨너머 통기타', m: ['memory', 'ballad'] },
-    { id: 'VHWbb6as7oo', t: '미소 속에 비친 그대', a: '신승훈', g: '40s', sec: 294, v: 'k4X0z_LvDDs', ch: '신승훈 Official', m: ['memory'] },
-    { id: 'NFfA2iRfd90', t: 'Never Ending Story', a: '부활', g: '40s', sec: 237, v: 'VWqcR2cSBnk', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'waWA2S5g9Ew', t: '제발', a: '들국화', g: '40s', sec: 268, v: 'cOC8CJfKcvw', ch: '은성 반주기', m: ['memory'] },
-    { id: '_QU9lZuPqqY', t: '아침 이슬', a: '양희은', g: '40s', sec: 217, v: 'N4ivxYJJDpg', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'FFSz49J7dss', t: '너를 위해', a: '임재범', g: '40s', sec: 245, v: '_H0XSpYINmI', ch: '임재범 Official', m: ['memory', 'ballad'] },
+    { id: 'jlosNKIupHs', t: '사랑했지만', a: '김광석', g: '40s', sec: 279, v: 'ZZEv8ZB6G_s', ch: '어깨너머 통기타', m: ['ballad', 'memory'] , alt: ['s-L1wE5H2Hg', 'BFVF0WoK4t4'] },
+    { id: 'o23VIAZK5a8', t: '광화문 연가', a: '이문세', g: '40s', sec: 226, v: 'eL5kww1v2R0', ch: '어깨너머 통기타', m: ['memory'] , alt: ['pi50Liy-XIM', 'CllWrSkJ2Tg'] },
+    { id: 'hX6mbx91hMQ', t: '붉은 노을', a: '이문세', g: '40s', sec: 221, v: 'YPxFfc84GDE', ch: '어깨너머 통기타', m: ['memory'] , alt: ['IhIXeTB9UTQ'] },
+    { id: 'wwvM_Z6iiPw', t: '그대와 영원히', a: '이문세', g: '40s', sec: 264, v: 'bYk-p89kV58', ch: '어깨너머 통기타', m: ['memory'] , alt: ['9FdnsH0etK4'] },
+    { id: 'tV-oouSsO8k', t: '내 사랑 내 곁에', a: '김현식', g: '40s', sec: 273, v: '7uj3nZ730_s', ch: 'B.B Factory', m: ['memory'] , alt: ['kVLfDxAsLsY', 'fNa_Etyjre0'] },
+    { id: '4F76G_01sfg', t: '천일동안', a: '이승환', g: '40s', sec: 308, v: 'mMVdPKvokVc', ch: '어깨너머 통기타', m: ['memory', 'ballad'] , alt: ['e-als98ze7I'] },
+    { id: 'VHWbb6as7oo', t: '미소 속에 비친 그대', a: '신승훈', g: '40s', sec: 294, v: 'k4X0z_LvDDs', ch: '신승훈 Official', m: ['memory'] , alt: ['i8qhTc-CmW0', 'YTbcP7Qm4vU'] },
+    { id: 'NFfA2iRfd90', t: 'Never Ending Story', a: '부활', g: '40s', sec: 237, v: 'VWqcR2cSBnk', ch: '어깨너머 통기타', m: ['memory'] , alt: ['zC7ZQIgaC3U'] },
+    { id: 'waWA2S5g9Ew', t: '제발', a: '들국화', g: '40s', sec: 268, v: 'cOC8CJfKcvw', ch: '은성 반주기', m: ['memory'] , alt: ['TsjBbHzed98'] },
+    { id: '_QU9lZuPqqY', t: '아침 이슬', a: '양희은', g: '40s', sec: 217, v: 'N4ivxYJJDpg', ch: '어깨너머 통기타', m: ['memory'] , alt: ['Rz5sVzCzJYY', 'mLarvOHCh9A'] },
+    { id: 'FFSz49J7dss', t: '너를 위해', a: '임재범', g: '40s', sec: 245, v: '_H0XSpYINmI', ch: '임재범 Official', m: ['memory', 'ballad'] , alt: ['hKFl-4sGfRo'] },
     { id: 'YVZ4na-3ON8', t: '한잔 더', a: '바비킴', g: '40s', sec: 228, v: 'PklnqeCxJhU', ch: '은성 반주기', m: ['party', 'memory'], alt: ['mJ6xHJCuCK8'] },
 
     /* 50대 이상 */
-    { id: 'LZI_qrFb3Vo', t: '동반자', a: '태진아', g: '50s', sec: 187, v: '9RTvvdWklCA', ch: 'Tae Jin A - Topic', m: ['memory'] },
-    { id: 'EZlKyYFj_vs', t: '해뜰날', a: '송대관', g: '50s', sec: 141, v: 'VfR-ja6g5Bk', ch: 'MR 노래방', m: ['party'] },
-    { id: '3tv1xgC4jFs', t: '무시로', a: '나훈아', g: '50s', sec: 157, v: '3RVupEjkVc4', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'b0JtUOHSYMs', t: '둥지', a: '남진', g: '50s', sec: 209, v: 'OpSGrLPfFbQ', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'm1z0Ogpgzis', t: '동백 아가씨', a: '이미자', g: '50s', sec: 197, v: '2cKR_LY-nuI', ch: '은성 반주기', m: ['memory'] },
-    { id: 'h0bwxqNYnxs', t: '안동역에서', a: '진성', g: '50s', sec: 223, v: '_SbL5IdeE1s', ch: '어깨너머 통기타', m: ['party'] },
-    { id: '_IPWuF7KIwI', t: '어머나', a: '장윤정', g: '50s', sec: 197, v: 'P3Gde3RwTzA', ch: '어깨너머 통기타', m: ['party'] },
-    { id: 'jNao8I3mkgs', t: '이제 나만 믿어요', a: '임영웅', g: '50s', sec: 250, v: 'sLqZxb4xjJw', ch: 'MR. Acoustic', m: ['ballad', 'love'] },
-    { id: 'li8kYprWNxo', t: '사랑은 늘 도망가', a: '임영웅', g: '50s', sec: 246, v: 'LKQ-18LoFQk', ch: '어깨너머 통기타', m: ['ballad', 'love'] },
-    { id: '8mbcgRgaFP4', t: '남자의 인생', a: '나훈아', g: '50s', sec: 233, v: '0hzE0L9B5KA', ch: '어깨너머 통기타', m: ['memory'] },
-    { id: 'VzzBZ980Ue8', t: '열두 줄', a: '김용임', g: '50s', sec: 228, v: 'ov66WRHmvFY', ch: '어깨너머 통기타', m: ['memory'] },
+    { id: 'LZI_qrFb3Vo', t: '동반자', a: '태진아', g: '50s', sec: 187, v: '9RTvvdWklCA', ch: 'Tae Jin A - Topic', m: ['memory'] , alt: ['NZYFcGsUYrk', 'Qr_Ia15FHlg'] },
+    { id: 'EZlKyYFj_vs', t: '해뜰날', a: '송대관', g: '50s', sec: 141, v: 'VfR-ja6g5Bk', ch: 'MR 노래방', m: ['party'] , alt: ['z9HjyW4Q2bM', 'dBRuIyqzsho'] },
+    { id: '3tv1xgC4jFs', t: '무시로', a: '나훈아', g: '50s', sec: 157, v: '3RVupEjkVc4', ch: '어깨너머 통기타', m: ['memory'] , alt: ['BtZ8xHDTnRY'] },
+    { id: 'b0JtUOHSYMs', t: '둥지', a: '남진', g: '50s', sec: 209, v: 'OpSGrLPfFbQ', ch: '어깨너머 통기타', m: ['memory'] , alt: ['N16sa-3nD8U', 'ATHYKmv-uvc'] },
+    { id: 'm1z0Ogpgzis', t: '동백 아가씨', a: '이미자', g: '50s', sec: 197, v: '2cKR_LY-nuI', ch: '은성 반주기', m: ['memory'] , alt: ['0IIofcipGpA', 'EoX0-Jj3DTw'] },
+    { id: 'h0bwxqNYnxs', t: '안동역에서', a: '진성', g: '50s', sec: 223, v: '_SbL5IdeE1s', ch: '어깨너머 통기타', m: ['party'] , alt: ['6odeiCTXKss', '9Rl1tyT0lBk'] },
+    { id: '_IPWuF7KIwI', t: '어머나', a: '장윤정', g: '50s', sec: 197, v: 'P3Gde3RwTzA', ch: '어깨너머 통기타', m: ['party'] , alt: ['l-a9_sScLwo'] },
+    { id: 'jNao8I3mkgs', t: '이제 나만 믿어요', a: '임영웅', g: '50s', sec: 250, v: 'sLqZxb4xjJw', ch: 'MR. Acoustic', m: ['ballad', 'love'] , alt: ['Ru6u8Yz6E1I'] },
+    { id: 'li8kYprWNxo', t: '사랑은 늘 도망가', a: '임영웅', g: '50s', sec: 246, v: 'LKQ-18LoFQk', ch: '어깨너머 통기타', m: ['ballad', 'love'] , alt: ['c7T3Qq3gJDY'] },
+    { id: '8mbcgRgaFP4', t: '남자의 인생', a: '나훈아', g: '50s', sec: 233, v: '0hzE0L9B5KA', ch: '어깨너머 통기타', m: ['memory'] , alt: ['j6kIYd55STA', 'tnZhIFhen2Q'] },
+    { id: 'VzzBZ980Ue8', t: '열두 줄', a: '김용임', g: '50s', sec: 228, v: 'ov66WRHmvFY', ch: '어깨너머 통기타', m: ['memory'] , alt: ['kuv_KX9JdeI'] },
 
     /* 가족 · 행사 */
-    { id: 'F2WbRcu4WcM', t: '애국가', a: '의식곡', g: 'family', sec: 235, v: 'N3cPl0uZTh4', ch: 'MR', m: ['family'] },
+    { id: 'F2WbRcu4WcM', t: '애국가', a: '의식곡', g: 'family', sec: 235, v: 'N3cPl0uZTh4', ch: 'MR', m: ['family'] , alt: ['EmH6J19NUS4'] },
     { id: 'FZ-QsOQflmY', t: '생일 축하합니다', a: '축하곡', g: 'family', sec: 36, v: 'Xf5w8beE8Ow', ch: 'MR', m: ['family'] },
-    { id: '_HRC3HGoXu0', t: '고향의 봄', a: '동요', g: 'family', sec: 130, v: 'Q3hQBIpvgD0', ch: 'MR', m: ['family'] }
+    { id: '_HRC3HGoXu0', t: '고향의 봄', a: '동요', g: 'family', sec: 130, v: 'Q3hQBIpvgD0', ch: 'MR', m: ['family'] },
+
+    /* 동요 — 초등 아이들이 바로 부를 수 있는 곡 (2026-12-12 IFrame 재생 실측 확인) */
+    { id: 'jpiRD0djMHg', t: '산토끼', a: '동요', g: 'family', sec: 69, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['yWZJoAwN4Sg'] },
+    { id: 'sCNieaRlhXM', t: '곰 세 마리', a: '동요', g: 'family', sec: 68, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['vyzfd5Ochhg'] },
+    { id: 'SB4g_wf6l5Q', t: '학교종', a: '동요', g: 'family', sec: 26, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['WQg_LIgQ8jA'] },
+    { id: 'O1AH5ABs8MA', t: '나비야', a: '동요', g: 'family', sec: 85, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['vOxg_fR91Cs'] },
+    { id: '6jllQ5eC5iI', t: '솜사탕', a: '동요', g: 'family', sec: 107, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['68Z3Ja5fxE4'] },
+    { id: 'cXKqG_5oCzc', t: '작은 별', a: '동요', g: 'family', sec: 80, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['7HvHFb5nsYg'] },
+    { id: 'SKmLakHmuIg', t: '똑같아요', a: '동요', g: 'family', sec: 66, v: '', ch: 'MUZEMAKER KIDS', m: ['family'], alt: ['4bRb67Kz1W8'] },
+    { id: '8m_xhVPhto0', t: '숲 속을 걸어요', a: '동요', g: 'family', sec: 81, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['xzUihm6reH0'] },
+    { id: '90PmTSLRZpk', t: '파란 마음 하얀 마음', a: '동요', g: 'family', sec: 96, v: '', ch: '어깨너머 통기타', m: ['family'], alt: ['yt-yvjXab2Q'] },
+    { id: 'wE0jqWtLv9k', t: '아기상어 (상어 가족)', a: '동요', g: 'family', sec: 93, v: '', ch: 'Enjoy Your Life!', m: ['family'], alt: ['Rvjj5fa28eI'] }
   ];
 
   var CHANNELS = {
@@ -477,10 +489,32 @@
 
   function query() { return $('#q').value.trim(); }
 
+  /* 초성 검색 — 'ㅅㅌㄲ'만 쳐도 산토끼를 찾습니다. */
+  var CHO = ['ㄱ','ㄲ','ㄴ','ㄷ','ㄸ','ㄹ','ㅁ','ㅂ','ㅃ','ㅅ','ㅆ','ㅇ','ㅈ','ㅉ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+  function chosung(str) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xAC00 && c <= 0xD7A3) out += CHO[Math.floor((c - 0xAC00) / 588)];
+    }
+    return out;
+  }
+  /* 검색은 낱말 단위입니다 — '산토끼 동요'처럼 두 낱말을 넣어도 찾습니다.
+     예전에는 공백을 지운 '산토끼동요' 한 덩어리로 비교해서 아예 결과가 없었습니다. */
+  function matchesQuery(s, q) {
+    if (!q) return true;
+    var hay = norm(s.t) + '|' + norm(s.a) + '|' + norm(s.ch) + '|' + norm(s.t + s.a);
+    var words = String(q).split(/\s+/).filter(Boolean);
+    var all = words.length > 0 && words.every(function (w) { return hay.indexOf(norm(w)) >= 0; });
+    if (all) return true;
+    var jamo = q.replace(/\s+/g, '');
+    return /^[ㄱ-ㅎ]+$/.test(jamo) && chosung(s.t).indexOf(jamo) >= 0;
+  }
+
   function filtered() {
-    var q = norm(query());
+    var q = query();
     var list = CATALOG.filter(function (s) {
-      if (q) return norm(s.t).indexOf(q) >= 0 || norm(s.a).indexOf(q) >= 0 || norm(s.ch).indexOf(q) >= 0;
+      if (q) return matchesQuery(s, q);
       if (st.mood !== 'all' && s.m.indexOf(st.mood) < 0) return false;
       if (st.group !== 'all' && s.g !== st.group) return false;
       return true;
@@ -511,16 +545,16 @@
         '</div></li>';
     }).join('') : '<li class="empty tjempty">' +
         '<b class="etitle">‘' + esc(q || mood.label) + '’는 아직 목록에 없어요</b>' +
-        '<p class="esub">TJ노래방 채널에서 곡을 찾고, 재생되는 영상 주소를 붙여넣으면 바로 부를 수 있어요. TJ 공식 영상은 화면 재생이 막혀(오류 150) 담기지 않습니다.</p>' +
-        '<a class="tjlink" href="' + CHANNELS.tj.search + encodeURIComponent(q || '노래방') + '" target="_blank" rel="noopener">TJ노래방 채널에서 ‘' + esc(q || '노래방') + '’ 찾기</a>' +
+        '<p class="esub">이 앱은 <b>화면 재생이 확인된 반주</b>만 담습니다. 유튜브에서 마음에 드는 반주를 찾아 주소만 붙여넣으면 바로 부를 수 있어요. TJ·금영 공식 영상은 화면 재생이 막혀(오류 150) 앱에서 틀 수 없습니다.</p>' +
+        '<a class="ytlink" href="' + CHANNELS.yt.search + encodeURIComponent((q ? q + ' ' : '') + '반주 MR') + '" target="_blank" rel="noopener">유튜브에서 ‘' + esc(q || '노래방') + '’ 반주 찾기<svg class="i sm"><use href="#i-ext"/></svg></a>' +
         '<div class="links">' +
           '<button class="mini" data-do="paste">주소 붙여넣기</button>' +
-          '<a class="mini" href="' + CHANNELS.yt.search + encodeURIComponent((q ? q + ' ' : '') + '노래방 MR') + '" target="_blank" rel="noopener">유튜브 전체</a>' +
+          '<a class="mini" href="' + CHANNELS.tj.search + encodeURIComponent(q || '노래방') + '" target="_blank" rel="noopener">TJ노래방 채널</a>' +
         '</div></li>';
 
     $('#listNote').textContent = items.length
       ? '총 ' + CATALOG.length + '곡 · 2026-12-12 화면 재생 실측 확인 · TJ 공식 채널 영상은 재생 차단(오류 150)으로 제외'
-      : '목록에 없어도 TJ노래방 채널에서 찾아 주소만 붙여넣으면 부를 수 있습니다.';
+      : '목록에 없어도 유튜브에서 찾아 주소만 붙여넣으면 부를 수 있어요.';
   }
 
   function updateNowMarkers() {

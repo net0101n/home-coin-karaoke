@@ -186,6 +186,9 @@ body.searching .moods,body.searching .ages{display:none}
 .empty .esub{max-width:34ch;margin:6px auto 0;font-size:11.5px;line-height:1.75;color:var(--ink-4);word-break:keep-all}
 .empty .tjlink{display:flex;align-items:center;justify-content:center;gap:7px;max-width:340px;height:46px;margin:14px auto 0;border-radius:12px;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
 .empty .tjlink:active{background:var(--accent-ink)}
+.empty .ytlink{display:flex;align-items:center;justify-content:center;gap:7px;max-width:340px;height:48px;margin:14px auto 0;border-radius:12px;background:var(--ink);color:#fff;font-size:12.5px;font-weight:700;text-decoration:none;letter-spacing:-.02em}
+.empty .ytlink:active{background:#000}
+.empty .ytlink .i{width:12px;height:12px;opacity:.7}
 
 .fineprint{margin:14px 2px 0;font-size:10.5px;line-height:1.8;color:var(--ink-4)}
 
